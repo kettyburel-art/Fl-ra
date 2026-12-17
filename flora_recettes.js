@@ -4120,5 +4120,122 @@ const RECETTES = [
       'Laissez refroidir avant de couper en parts.'
     ]
   }
-];
 
+  ,{
+    id: 177, cat: 'diner', premium: false,
+    emoji: '🍲', nom: 'Soupe veloutée potimarron, lentilles corail et curcuma',
+    temps: '30 min', calories: 320, diff: 'Facile',
+    tags: ['sg', 'sl', 'vg'],
+    benefices: 'Fer végétal des lentilles corail et magnésium des graines de courge, deux alliés des jambes sans repos. Le curcuma apporte son effet anti-inflammatoire, et le citron aide l absorption du fer.',
+    ingredients: [
+      '1 petit potimarron',
+      '150g lentilles corail',
+      '1 oignon',
+      '2 gousses d ail',
+      '1 c.à.c de curcuma',
+      '1 c.à.c de gingembre frais râpé',
+      '75cl d eau',
+      '1 c.à.s de graines de courge',
+      'Persil frais, citron',
+      'Huile d olive, sel, poivre'
+    ],
+    etapes: [
+      'Faire revenir oignon et ail dans l huile d olive.',
+      'Ajouter le potimarron en cubes, les lentilles rincées, les épices et l eau.',
+      'Cuire 20 minutes à feu doux.',
+      'Mixer, ajouter un filet de citron et du persil.',
+      'Servir avec les graines de courge.'
+    ]
+  }
+  ,{
+    id: 178, cat: 'dejeuner', premium: true,
+    emoji: '🍛', nom: 'Curry de pois chiches, épinards et patate douce',
+    temps: '35 min', calories: 450, diff: 'Facile',
+    tags: ['sg', 'sl', 'vg'],
+    benefices: 'Fer et magnésium des pois chiches et des épinards, vitamine C du citron pour mieux absorber le fer. Un plat complet et réconfortant pour les journées froides.',
+    ingredients: [
+      '400g pois chiches cuits',
+      '200g épinards frais',
+      '1 patate douce',
+      '1 oignon',
+      '20cl lait de coco',
+      '1 c.à.s de curry doux',
+      '1 c.à.c de cumin',
+      'Citron, persil frais',
+      'Riz basmati ou millet pour servir'
+    ],
+    etapes: [
+      'Faire revenir l oignon avec le curry et le cumin.',
+      'Ajouter la patate douce en cubes et le lait de coco, cuire 15 minutes.',
+      'Ajouter pois chiches et épinards, cuire encore 5 minutes.',
+      'Citron et persil avant de servir, avec riz ou millet.'
+    ]
+  }
+  ,{
+    id: 179, cat: 'diner', premium: false,
+    emoji: '🐟', nom: 'Saumon au four, brocoli rôti et quinoa citronné',
+    temps: '25 min', calories: 520, diff: 'Facile',
+    tags: ['sg', 'sl'],
+    benefices: 'Oméga-3 EPA et DHA du saumon, anti-inflammatoires puissants. Magnésium du quinoa et du sésame pour détendre les muscles le soir.',
+    ingredients: [
+      '2 pavés de saumon',
+      '1 brocoli',
+      '150g quinoa',
+      '1 citron',
+      '1 gousse d ail',
+      '1 c.à.s de graines de sésame',
+      'Huile d olive, sel, poivre'
+    ],
+    etapes: [
+      'Préchauffer le four à 200°C.',
+      'Rôtir le brocoli en fleurettes avec huile d olive et ail, 15 minutes.',
+      'Ajouter le saumon sur la plaque pour les 12 dernières minutes.',
+      'Cuire le quinoa, le mélanger avec citron et sésame.',
+      'Servir ensemble, filet de citron sur le saumon.'
+    ]
+  }
+  ,{
+    id: 180, cat: 'diner', premium: true,
+    emoji: '🥘', nom: 'Dahl de lentilles vertes aux légumes d hiver',
+    temps: '40 min', calories: 410, diff: 'Facile',
+    tags: ['sg', 'sl', 'vg'],
+    benefices: 'Fer et fibres des lentilles vertes, légumes d hiver riches en minéraux. Le gingembre et le curcuma soutiennent l effet anti-inflammatoire.',
+    ingredients: [
+      '200g lentilles vertes',
+      '2 carottes',
+      '1 panais',
+      '1 oignon',
+      '2 gousses d ail',
+      'Gingembre frais, curcuma, cumin, coriandre',
+      '20cl lait de coco (option)',
+      'Citron, persil frais'
+    ],
+    etapes: [
+      'Faire revenir oignon, ail et épices.',
+      'Ajouter lentilles rincées, légumes en cubes et eau à hauteur.',
+      'Cuire 30 minutes à feu doux.',
+      'Finir au lait de coco, citron et persil.'
+    ]
+  }
+  ,{
+    id: 181, cat: 'petit-dejeuner', premium: false,
+    emoji: '🥣', nom: 'Porridge d hiver au sarrasin, pomme et noix',
+    temps: '10 min', calories: 340, diff: 'Très facile',
+    tags: ['sg', 'sl', 'vg'],
+    benefices: 'Magnésium des noix et du sarrasin, oméga-3 végétaux des graines de chia. Un petit déjeuner chaud et rassasiant pour bien démarrer la journée.',
+    ingredients: [
+      '60g flocons de sarrasin ou de millet',
+      '25cl lait végétal',
+      '1 pomme râpée',
+      '1 c.à.c de cannelle',
+      '1 poignée de noix concassées',
+      '1 c.à.s de graines de chia'
+    ],
+    etapes: [
+      'Cuire les flocons dans le lait végétal 5 minutes en remuant.',
+      'Ajouter pomme râpée et cannelle.',
+      'Servir avec noix et graines de chia.'
+    ]
+  }
+
+];
