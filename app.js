@@ -837,7 +837,7 @@ let currentWeekOffset = 0;
 // ============================
 // INIT
 // ============================
-window.addEventListener('load', function() {
+document.addEventListener('DOMContentLoaded', function() {
   try {
     loadState();
   } catch(e) {
@@ -847,7 +847,14 @@ window.addEventListener('load', function() {
   setTimeout(function() {
     try {
       const splash = document.getElementById('splash');
-      if (splash) splash.classList.add('hidden');
+      if (splash) {
+        // Fondu court, puis retrait
+        splash.style.animation = 'none';
+        splash.style.transition = 'opacity .25s ease';
+        splash.style.pointerEvents = 'none';
+        setTimeout(function() { splash.style.opacity = '0'; }, 20);
+        setTimeout(function() { splash.classList.add('hidden'); }, 300);
+      }
       if (!profile.name) {
         const onb = document.getElementById('onboarding');
         if (onb) onb.classList.remove('hidden');
@@ -860,7 +867,7 @@ window.addEventListener('load', function() {
       const appEl = document.getElementById('app');
       if (appEl) appEl.classList.remove('hidden');
     }
-  }, 2100);
+  }, (profile && profile.name) ? 250 : 1800); // écran d'accueil complet à la première visite seulement
 });
 
 function loadState() {
@@ -2967,8 +2974,6 @@ function initApp() {
   safeRun('loadMyRecettes', typeof loadMyRecettes === 'function' ? loadMyRecettes : null);
   safeRun('mergeMyRecettesIntoGlobal', typeof mergeMyRecettesIntoGlobal === 'function' ? mergeMyRecettesIntoGlobal : null);
   safeRun('updateDashboard', updateDashboard);
-  safeRun('renderRecettes', renderRecettes);
-  safeRun('renderAgenda', renderAgenda);
   safeRun('loadProfil', loadProfil);
   safeRun('setJournalDate', setJournalDate);
   safeRun('updateRecipeCounters', typeof updateRecipeCounters === 'function' ? updateRecipeCounters : null);
@@ -3065,6 +3070,7 @@ function showPage(page) {
 // DASHBOARD
 // ============================
 function updateDashboard() {
+  if (typeof renderNuit === 'function') renderNuit();
   const name = (profile && profile.name) || 'vous';
   const hour = new Date().getHours();
   let greeting = 'Bonsoir';
@@ -3139,7 +3145,7 @@ function renderWeekChart() {
     const dayLabel = JOURS[(d.getDay() + 6) % 7];
 
     const energie = entry ? entry.energie : 0;
-    const heightPx = entry ? Math.max(3, Math.round((energie / 10) * maxH)) : 3;
+    const heightPx = entry ? Math.max(3, Math.round(((energie || 0) / 10) * maxH)) : 3;
 
     const wrap = document.createElement('div');
     wrap.className = 'chart-bar-wrap';
@@ -3488,6 +3494,7 @@ let currentJournalDate = new Date();
 // État du journal (currentJournalDate déjà déclaré plus haut)
 let _journalCycles = [];
 let _journalLevers = 0;
+let _journalCyclesDefaut = true; // horaires 23h-7h proposés, pas encore confirmés
 let _journalQualite = 0;
 let _journalMood = null;
 let _journalSieste = 0;
@@ -3533,6 +3540,10 @@ function fmtMin(min) {
 // Helper: générer options time
 function timeOpts(selected) {
   let html = '';
+  // Heure exacte hors des quarts d'heure (ex. 02:19) : l'afficher telle quelle
+  if (selected && ['00','15','30','45'].indexOf(String(selected).slice(3)) < 0) {
+    html += '<option value="' + selected + '" selected>' + String(selected).replace(':', 'h') + '</option>';
+  }
   for (let h = 0; h < 24; h++) {
     for (let m = 0; m < 60; m += 15) {
       const v = String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0');
@@ -3561,6 +3572,7 @@ function setJournalDate() {
     : currentJournalDate.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const el = document.getElementById('journal-entry-date');
   if (el) el.textContent = lbl;
+  if (typeof renderNuit === 'function') renderNuit();
   const next = document.getElementById('journal-next-btn');
   if (next) {
     next.disabled = isToday;
@@ -3591,6 +3603,7 @@ function loadJournalEntry() {
   const dk = dateKey(currentJournalDate);
   const entry = journal && journal[dk];
 
+  _journalCyclesDefaut = !(entry && entry.cycles2) || !!entry.sommeilNonNote;
   if (entry && entry.cycles2) {
     try {
       _journalCycles = JSON.parse(JSON.stringify(entry.cycles2));
@@ -3751,7 +3764,7 @@ function renderJournalToday() {
     { v:60, l:'1h' },
     { v:90, l:'1h30' },
     { v:120, l:'2h' }
-  ].map(o => '<option value="' + o.v + '"' + (o.v === _journalSieste ? ' selected' : '') + '>' + o.l + '</option>').join('');
+  ].concat([0,15,20,30,45,60,90,120].indexOf(_journalSieste) < 0 ? [{ v:_journalSieste, l:fmtMin(_journalSieste) }] : []).map(o => '<option value="' + o.v + '"' + (o.v === _journalSieste ? ' selected' : '') + '>' + o.l + '</option>').join('');
 
   let siesteInfo = 'Pas de sieste aujourd\'hui';
   if (_journalSieste > 0) {
@@ -3818,6 +3831,10 @@ function renderJournalToday() {
     '<div class="journal-block">' +
       '<div class="jblock-title">🌙 Cycles de sommeil</div>' +
       '<p style="font-size:0.78rem;color:#8a9e96;margin:-8px 0 12px;font-style:italic;">Ajoutez autant de cycles que nécessaire</p>' +
+      (_journalCyclesDefaut
+        ? '<div style="background:var(--cream-dark);color:var(--text-mid);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:0.82rem;line-height:1.45;">Horaires pas encore notés : change les heures ci-dessous, sinon cette nuit restera « non notée ».<br>' +
+          '<button onclick="confirmerHorairesNuit()" style="margin-top:8px;padding:8px 14px;border:none;border-radius:99px;background:var(--green-deep);color:#fffdf3;font-size:0.8rem;cursor:pointer;">✓ J\'ai vraiment dormi de 23 h à 7 h</button></div>'
+        : '') +
       cyclesHTML +
       '<button onclick="addJCycle()" style="width:100%;border:2px dashed #ede8e0;background:transparent;color:#8a9e96;border-radius:14px;padding:12px;font-size:0.88rem;cursor:pointer;margin:4px 0 16px;font-family:DM Sans,sans-serif;">+ Ajouter un cycle</button>' +
       // Totaux
@@ -3919,6 +3936,7 @@ function renderJournalToday() {
 
 // === Handlers ===
 function addJCycle() {
+  _journalCyclesDefaut = false;
   const last = _journalCycles[_journalCycles.length - 1];
   _journalCycles.push({ couche: last.leve, leve: last.leve });
   renderJournalToday();
@@ -3929,11 +3947,18 @@ function removeJCycle(i) {
   var c = _journalCycles[i] || {};
   var detail = (c.couche && c.leve) ? ' (' + c.couche + ' → ' + c.leve + ')' : '';
   if (!confirm('Supprimer ce cycle de sommeil' + detail + ' ?')) return;
+  _journalCyclesDefaut = false;
   _journalCycles.splice(i, 1);
   renderJournalToday();
 }
 
+function confirmerHorairesNuit() {
+  _journalCyclesDefaut = false;
+  renderJournalToday();
+}
+
 function updateJCycle(i, field, val) {
+  _journalCyclesDefaut = false;
   _journalCycles[i][field] = val;
   renderJournalToday();
 }
@@ -4008,7 +4033,14 @@ function saveJournal() {
   const notesEl = document.getElementById('journal-notes-new');
   if (notesEl) _journalNotes = notesEl.value;
 
+  // Horaires jamais confirmés : ne rien inventer
+  if (_journalCyclesDefaut) totalSleep = 0;
+  // Nuit suivie avec les boutons et horaires non modifiés : garder la durée calculée
+  const avant = journal[dk];
+  if (avant && avant.nuitLog && JSON.stringify(avant.cycles2) === JSON.stringify(_journalCycles)) totalSleep = avant.totalSleep;
+
   journal[dk] = Object.assign(journal[dk] || {}, {
+    sommeilNonNote: _journalCyclesDefaut,
     cycles2: _journalCycles,
     levers2: _journalLevers,
     qualite2: _journalQualite,
@@ -4069,6 +4101,12 @@ function switchJTab(tab, btn) {
   if (tab === 'historique') renderHistorique();
 }
 
+// Sommeil d'une entrée en minutes, ou undefined si la nuit n'a pas été notée
+function sommeilNote(e) {
+  if (e.sommeilNonNote) return undefined;
+  if (typeof e.totalSleep === 'number') return e.totalSleep;
+  return e.duree ? e.duree * 60 : undefined;
+}
 // Moyenne des seules valeurs réellement notées (une donnée absente ne compte pas comme 0)
 function moyenneNotee(entries, lire) {
   var s = 0, n = 0;
@@ -4124,9 +4162,9 @@ function renderJournalStats() {
 
   const n = entries.length;
   // Sommeil
-  const totalSleeps = entries.map(e => e.totalSleep || (e.duree ? e.duree * 60 : 0));
-  const avgSleep = moyenneNotee(entries, function(e) { return e.sommeilApprox ? undefined : (e.totalSleep || (e.duree ? e.duree * 60 : 0)); });
-  const bestNight = Math.max.apply(null, totalSleeps);
+  const totalSleeps = entries.map(sommeilNote).filter(t => typeof t === 'number');
+  const avgSleep = moyenneNotee(entries, function(e) { return e.sommeilApprox ? undefined : sommeilNote(e); });
+  const bestNight = totalSleeps.length ? Math.max.apply(null, totalSleeps) : 0;
   const goodNights = totalSleeps.filter(t => t >= 420).length;
 
   const avgQualite = entries.reduce((s,e) => s + (e.qualite2 || e.qualite || 0), 0) / (entries.filter(e => e.qualite2 || e.qualite).length || 1);
@@ -4934,7 +4972,7 @@ function exportJournalPDF() {
 
     var totalSleep = e.totalSleep || (e.duree ? e.duree * 60 : 0);
     var levers = (typeof e.levers2 === 'number') ? e.levers2 : (e.levers || 0);
-    var sommeilTxt = (e.sommeilApprox ? '≈ ' : '') + fmtSleep(totalSleep);
+    var sommeilTxt = e.sommeilNonNote ? 'non noté' : (typeof e.totalSleep === 'number' && !e.totalSleep ? 'Pas dormi' : (e.sommeilApprox ? '≈ ' : '') + fmtSleep(totalSleep));
     if (levers > 0) sommeilTxt += '<br><small style="color:#8a9e96;">' + levers + ' lever' + (levers > 1 ? 's' : '') + '</small>';
 
     var dr = (e.douleurs && typeof e.douleurs.reveil === 'number') ? e.douleurs.reveil : '—';
@@ -4949,7 +4987,7 @@ function exportJournalPDF() {
               : (e.meds && e.meds.length ? e.meds.join(', ') : '—');
     var symp = (e.symptomes && e.symptomes.length) ? e.symptomes.join(', ')
               : (e.symptoms && e.symptoms.length ? e.symptoms.join(', ') : '—');
-    var notes = e.notes2 || e.notes || '';
+    var notes = [nuitEnTexte(e), e.notes2 || e.notes || ''].filter(Boolean).join(' — ');
     var sieste = e.sieste ? (e.sieste + ' min') : '';
 
     rows += '<tr style="border-bottom:1px solid #e8e8e0;">';
@@ -4968,7 +5006,8 @@ function exportJournalPDF() {
   var sleepCount = 0, totalSleepSum = 0, qualSum = 0, qualCount = 0, douleurSum = 0, douleurCount = 0;
   entries.forEach(function(p) {
     var e = p[1];
-    if (!e.sommeilApprox) { totalSleepSum += (e.totalSleep || (e.duree ? e.duree * 60 : 0)); sleepCount++; }
+    var sn = sommeilNote(e);
+    if (!e.sommeilApprox && typeof sn === 'number') { totalSleepSum += sn; sleepCount++; }
     var q = e.qualite2 || e.qualite || 0;
     if (q) { qualSum += q; qualCount++; }
     var dm = douleurMoy(e);
@@ -5081,7 +5120,7 @@ function renderHistorique() {
     const stars = e.qualite ? '★'.repeat(e.qualite) + '☆'.repeat(5 - e.qualite) : '';
     const sleepLabel = e.coucher && e.lever
       ? `${e.coucher}→${e.lever} (${e.duree}h, ${e.cycles || '?'} cycles)`
-      : (e.sommeilApprox ? '≈ ' : '') + Math.floor(e.duree || 0) + 'h' + ('0' + Math.round(((e.duree || 0) % 1) * 60)).slice(-2);
+      : e.sommeilNonNote ? 'nuit non notée' : e.totalSleep === 0 ? 'pas dormi' : (e.sommeilApprox ? '≈ ' : '') + Math.floor(e.duree || 0) + 'h' + ('0' + Math.round(((e.duree || 0) % 1) * 60)).slice(-2);
     return `
       <div class="hist-entry">
         <div class="hist-date">${label}</div>
@@ -5092,6 +5131,7 @@ function renderHistorique() {
           ${e.sjsr > 0 ? `<span class="hist-stat">🦵 SJSR ${e.sjsr}/5</span>` : ''}
           ${e.symptoms && e.symptoms.length ? `<span class="hist-stat">🔹 ${e.symptoms.slice(0,2).join(', ')}</span>` : ''}
         </div>
+        ${nuitEnTexte(e) ? `<div style="font-size:0.8rem;color:var(--text-mid);margin-top:8px;">${escapeHtml(nuitEnTexte(e))}</div>` : ''}
         ${e.notes ? `<div style="font-size:0.8rem;color:var(--text-mid);margin-top:8px;font-style:italic;">"${escapeHtml(e.notes)}"</div>` : ''}
       </div>`;
   }).join('');
@@ -10794,4 +10834,384 @@ function injectKettyRecettesV1Once() {
   } else {
     bind();
   }
+})();
+
+
+// ============================================================
+// SUIVI DE NUIT EN DIRECT — « Je me couche / Je me lève / Je me recouche »
+// L'heure s'enregistre toute seule. Reste sur l'appareil (localStorage).
+// ============================================================
+var NUIT_CLE = 'flora_nuit';
+var _nuitEcran = null; // null | 'dormi' (question en cours) | 'heure'
+
+function nuitLire() {
+  try { return JSON.parse(localStorage.getItem(NUIT_CLE) || 'null'); } catch(e) { return null; }
+}
+function nuitEcrire(n) {
+  try {
+    if (n) localStorage.setItem(NUIT_CLE, JSON.stringify(n));
+    else localStorage.removeItem(NUIT_CLE);
+  } catch(e) { console.error('[Flōra] nuit:', e); }
+}
+function nuitHeure(ts) {
+  var d = new Date(ts);
+  return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+function nuitJoli(hhmm) {
+  var p = String(hhmm).split(':');
+  return parseInt(p[0], 10) + ' h' + (p[1] === '00' ? '' : ' ' + p[1]);
+}
+function nuitDuree(ms) {
+  var m = Math.max(0, Math.round(ms / 60000));
+  if (m < 1) return 'à l\'instant';
+  return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : '');
+}
+
+// Texte lisible du déroulé, pour l'historique et le PDF
+function nuitEnTexte(e) {
+  if (!e) return '';
+  var t = (e.nuitLog || []).map(function(s, i) {
+    var r = (i ? 'Recouchée ' : 'Couchée ') + nuitJoli(s.c) + ', levée ' + nuitJoli(s.l);
+    if (s.s === -1) r += ' (pas dormi)';
+    else if (s.s === 0) r += ' (endormie vite)';
+    else if (s.s > 0) r += ' (endormie après environ ' + (s.s < 60 ? s.s + ' min' : s.s / 60 + ' h') + (s.s === 120 ? ' ou plus' : '') + ')';
+    return r;
+  });
+  if (e.siesteLog) t = t.concat(e.siesteLog);
+  return t.length ? t.join('. ') + '.' : '';
+}
+
+function nuitCoucher() {
+  var n = nuitLire(), h = new Date().getHours();
+  if (!n || n.etat === 'finie') n = { segs: [], sieste: h >= 11 && h < 19 };
+  n.avant = null;
+  var copie = JSON.parse(JSON.stringify(n));
+  n.avant = copie.segs.length ? copie : null;
+  n.etat = 'couchee';
+  n.segs.push({ c: Date.now() });
+  _nuitEcran = null;
+  nuitEcrire(n); renderNuit();
+}
+
+function nuitLever(fini) {
+  var n = nuitLire();
+  if (!n || n.etat !== 'couchee') return;
+  var copie = JSON.parse(JSON.stringify(n)); copie.avant = null;
+  n.avant = copie;
+  n.etat = 'levee';
+  n.fini = !!fini;
+  n.segs[n.segs.length - 1].l = Date.now();
+  _nuitEcran = 'dormi';
+  nuitEcrire(n); renderNuit();
+}
+
+// s : -1 pas dormi · 0 vite · 30/60/120 minutes avant de dormir · null ne sait pas
+function nuitDormi(s) {
+  var n = nuitLire();
+  if (!n || !n.segs.length) return;
+  n.segs[n.segs.length - 1].s = s;
+  _nuitEcran = null;
+  nuitEcrire(n);
+  if (n.fini || n.sieste) nuitFinir(); else renderNuit();
+}
+
+function nuitAnnuler() {
+  var n = nuitLire();
+  if (!n) return;
+  if (n.etat === 'finie') {
+    // Remettre l'entrée du journal comme avant l'enregistrement
+    if (n.entreeAvant) journal[n.jour] = n.entreeAvant; else delete journal[n.jour];
+    saveState();
+    nuitRafraichirJournal(n.jour);
+  }
+  _nuitEcran = null;
+  nuitEcrire(n.avant || null);
+  if (typeof updateDashboard === 'function') updateDashboard();
+  renderNuit();
+}
+
+function nuitCorrigerHeure(val) {
+  var n = nuitLire();
+  if (!n || !val) return;
+  var i = n.segs.length - 1, s = n.segs[i], champ = n.etat === 'couchee' ? 'c' : 'l';
+  var p = val.split(':'), d = new Date();
+  d.setHours(parseInt(p[0], 10), parseInt(p[1], 10), 0, 0);
+  if (d.getTime() > Date.now()) d.setDate(d.getDate() - 1);
+  var mini = champ === 'l' ? s.c : (i > 0 ? n.segs[i - 1].l : 0);
+  if (d.getTime() < mini) {
+    alert('Cette heure est avant l\'étape précédente (' + nuitJoli(nuitHeure(mini)) + ').');
+    return;
+  }
+  s[champ] = d.getTime();
+  _nuitEcran = (champ === 'l' && s.s === undefined) ? 'dormi' : null;
+  nuitEcrire(n); renderNuit();
+}
+function nuitOuvrirHeure() { _nuitEcran = _nuitEcran === 'heure' ? null : 'heure'; renderNuit(); }
+
+function nuitTerminer() { // depuis « levée » : la nuit s'arrête au dernier lever
+  var n = nuitLire();
+  if (!n) return;
+  if (n.segs[n.segs.length - 1].s === undefined) { n.fini = true; nuitEcrire(n); _nuitEcran = 'dormi'; renderNuit(); return; }
+  nuitFinir();
+}
+
+function nuitFinir() {
+  var n = nuitLire();
+  if (!n || !n.segs.length) return;
+  var jour = dateKey(new Date(n.segs[n.segs.length - 1].l));
+  var e = journal[jour] || null;
+  var copie = JSON.parse(JSON.stringify(n)); copie.avant = null; copie.fini = false;
+  var total = 0, approx = false, cycles = [];
+  n.segs.forEach(function(s) {
+    var min = Math.round((s.l - s.c) / 60000), attente = s.s > 0 ? s.s : 0;
+    if (s.s === -1) return;
+    if (s.s === null || s.s === undefined || s.s === 120) approx = true;
+    total += Math.max(0, min - attente);
+    cycles.push({ couche: nuitHeure(Math.min(s.l, s.c + attente * 60000)), leve: nuitHeure(s.l) });
+  });
+  n.entreeAvant = e ? JSON.parse(JSON.stringify(e)) : null;
+  e = e || {};
+
+  if (n.sieste) {
+    e.sieste = (e.sieste || 0) + total;
+    e.siesteLog = (e.siesteLog || []).concat(n.segs.map(function(s) {
+      return 'Sieste de ' + nuitJoli(nuitHeure(s.c)) + ' à ' + nuitJoli(nuitHeure(s.l)) + (s.s === -1 ? ' (pas dormi)' : '');
+    }));
+    if (!e.cycles2) { e.cycles2 = [{ couche: '23:00', leve: '07:00' }]; e.sommeilNonNote = true; e.totalSleep = 0; e.duree = 0; }
+  } else {
+    var log = n.segs.map(function(s) {
+      return { c: nuitHeure(s.c), l: nuitHeure(s.l), s: s.s === undefined ? null : s.s };
+    });
+    var suite = !!(e.nuitLog && e.nuitLog.length); // recouchée après avoir clos la nuit, le même matin
+    if (suite) {
+      log = e.nuitLog.concat(log);
+      total += e.totalSleep || 0;
+      approx = approx || !!e.sommeilApprox;
+      if (e.totalSleep) cycles = (e.cycles2 || []).concat(cycles);
+    }
+    if (!cycles.length) cycles = [{ couche: log[log.length - 1].l, leve: log[log.length - 1].l }];
+    e.nuitLog = log;
+    e.cycles2 = cycles;
+    e.totalSleep = total;
+    e.duree = total / 60;
+    e.levers2 = log.length - 1;
+    e.sommeilApprox = approx;
+    e.sommeilNonNote = false;
+  }
+  e.ts = Date.now();
+  journal[jour] = e;
+  saveState();
+  n.etat = 'finie'; n.jour = jour; n.total = n.sieste ? total : e.totalSleep; n.approx = approx; n.avant = copie; n.finTs = Date.now();
+  _nuitEcran = null;
+  nuitEcrire(n);
+  nuitRafraichirJournal(jour);
+  if (typeof updateDashboard === 'function') updateDashboard();
+  renderNuit();
+}
+
+function nuitRafraichirJournal(jour) {
+  if (dateKey(currentJournalDate) !== jour) return;
+  // Ne remplacer que le sommeil : le reste du formulaire peut être en cours de saisie
+  var e = journal[jour];
+  if (e && e.cycles2) {
+    _journalCycles = JSON.parse(JSON.stringify(e.cycles2));
+    _journalLevers = e.levers2 || 0;
+    _journalSieste = e.sieste || 0;
+    _journalCyclesDefaut = !!e.sommeilNonNote;
+  } else {
+    _journalCycles = [{ couche: '23:00', leve: '07:00' }];
+    _journalLevers = 0; _journalSieste = 0; _journalCyclesDefaut = true;
+  }
+  var notes = document.getElementById('journal-notes-new');
+  if (notes) { _journalNotes = notes.value; renderJournalToday(); }
+}
+
+function nuitCompleter() {
+  var n = nuitLire(), p = n.jour.split('-');
+  currentJournalDate = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  openQuickJournal();
+}
+
+function nuitHTML() {
+  var n = nuitLire(), h = new Date().getHours(), html = '', i;
+  if (n && n.etat === 'finie' && Date.now() - n.finTs > 6 * 3600000) n = null;
+  function btn(action, txt, second) {
+    return '<button class="nuit-btn' + (second ? ' nuit-btn-2' : '') + '" onclick="' + action + '">' + txt + '</button>';
+  }
+  function lien(action, txt) { return '<button class="nuit-lien" onclick="' + action + '">' + txt + '</button>'; }
+  var jourSieste = h >= 11 && h < 19;
+
+  if (!n) {
+    return btn('nuitCoucher()', jourSieste ? '😴 Je fais une sieste' : '🌙 Je me couche');
+  }
+  var der = n.segs[n.segs.length - 1];
+  if (n.etat === 'finie') {
+    html += '<div class="nuit-titre">' + (n.sieste ? 'Sieste enregistrée' : 'Nuit enregistrée') + ' ✓</div>' +
+      '<div class="nuit-info">' + (n.total ? (n.approx ? 'Environ ' : '') + nuitDuree(n.total * 60000) + ' de sommeil' : 'Pas dormi') + '</div>' +
+      '<div class="nuit-rangee">' + btn('nuitCoucher()', jourSieste ? '😴 Je fais une sieste' : '🛏️ Je me recouche', true) +
+      btn('nuitCompleter()', '⚡ Noter douleur et humeur') + '</div>' +
+      '<div class="nuit-liens">' + lien('nuitAnnuler()', '↩︎ Annuler') + '</div>';
+    return html;
+  }
+  if (_nuitEcran === 'dormi' || (n.etat === 'levee' && n.fini && der.s === undefined)) {
+    var min = Math.round((der.l - der.c) / 60000);
+    html += '<div class="nuit-titre">Tu as pu dormir ?</div><div class="nuit-info">Au lit de ' + nuitJoli(nuitHeure(der.c)) + ' à ' + nuitJoli(nuitHeure(der.l)) + '</div><div class="nuit-choix">';
+    var choix = [[-1, 'Pas dormi'], [0, 'Endormie vite'], [30, 'Après 30 min'], [60, 'Après 1 h'], [120, 'Après 2 h ou plus'], ['null', 'Je ne sais pas']];
+    for (i = 0; i < choix.length; i++) {
+      if (typeof choix[i][0] === 'number' && choix[i][0] > 0 && choix[i][0] >= min) continue;
+      html += btn('nuitDormi(' + choix[i][0] + ')', choix[i][1], true);
+    }
+    return html + '</div><div class="nuit-liens">' + lien('nuitAnnuler()', '↩︎ Annuler') + '</div>';
+  }
+  var ts = n.etat === 'couchee' ? der.c : der.l;
+  html += '<div class="nuit-titre">' + (n.etat === 'couchee' ? (n.sieste ? '😴 En sieste' : '🌙 Au lit') : '🚶 Levée') + ' depuis ' + nuitJoli(nuitHeure(ts)) + '</div>' +
+    '<div class="nuit-info">' + nuitDuree(Date.now() - ts) + (n.segs.length > 1 ? ' · ' + (n.segs.length - (n.etat === 'couchee' ? 1 : 0)) + ' lever' + (n.segs.length - (n.etat === 'couchee' ? 1 : 0) > 1 ? 's' : '') + ' cette nuit' : '') + '</div>';
+  if (_nuitEcran === 'heure') {
+    html += '<div class="nuit-rangee"><input type="time" id="nuit-heure" class="field" aria-label="Heure exacte" value="' + nuitHeure(ts) + '">' +
+      btn('nuitCorrigerHeure(document.getElementById(\'nuit-heure\').value)', 'Valider') + '</div>';
+  } else if (n.etat === 'couchee') {
+    html += n.sieste ? btn('nuitLever(true)', '☀️ Je me lève')
+      : '<div class="nuit-rangee">' + btn('nuitLever(false)', '🚶 Je me lève') + btn('nuitLever(true)', '☀️ Debout pour la journée', true) + '</div>';
+  } else {
+    html += '<div class="nuit-rangee">' + btn('nuitCoucher()', '🛏️ Je me recouche') + btn('nuitTerminer()', '☀️ Ma nuit est finie', true) + '</div>';
+  }
+  return html + '<div class="nuit-liens">' + lien('nuitOuvrirHeure()', '✏️ Corriger l\'heure') + lien('nuitAnnuler()', '↩︎ Annuler') + '</div>';
+}
+
+function renderNuit() {
+  if (!document.getElementById('nuit-style')) {
+    var st = document.createElement('style');
+    st.id = 'nuit-style';
+    st.textContent =
+      '.nuit-carte{background:var(--white);border:1.5px solid var(--cream-dark);border-radius:22px;padding:16px;margin:0 0 16px;box-shadow:0 6px 16px var(--shadow);text-align:center;}' +
+      '.nuit-titre{font-weight:700;font-size:1.05rem;color:var(--text-dark);}' +
+      '.nuit-info{font-size:.88rem;color:var(--text-mid);margin:3px 0 12px;}' +
+      '.nuit-rangee{display:flex;gap:10px;align-items:stretch;}' +
+      '.nuit-choix{display:grid;grid-template-columns:1fr 1fr;gap:10px;}' +
+      '.nuit-btn{flex:1;width:100%;min-height:56px;padding:10px 12px;border:none;border-radius:18px;background:#4a6b3a;color:#fffdf3;font-family:inherit;font-weight:700;font-size:.98rem;line-height:1.25;cursor:pointer;}' +
+      '.nuit-btn:active{transform:scale(.98);}' +
+      '.nuit-btn-2{background:var(--green-pale);color:var(--text-dark);}' +
+      '.nuit-btn:focus-visible,.nuit-lien:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}' +
+      '.nuit-liens{display:flex;justify-content:center;gap:18px;margin-top:8px;}' +
+      '.nuit-lien{background:none;border:none;color:var(--text-mid);font-family:inherit;font-size:.86rem;min-height:44px;padding:4px 8px;cursor:pointer;}' +
+      '.nuit-rangee .field{flex:1;min-width:0;font-size:1.2rem;text-align:center;margin:0;}';
+    document.head.appendChild(st);
+  }
+  var lieux = [['nuit-accueil', document.querySelector('#page-accueil .page-hero'), 'afterend'], ['nuit-journal', document.querySelector('#jtab-today .journal-date-nav'), 'beforebegin']];
+  lieux.forEach(function(l) {
+    var el = document.getElementById(l[0]);
+    if (!el && l[1]) {
+      l[1].insertAdjacentHTML(l[2], '<div class="nuit-carte" id="' + l[0] + '"></div>');
+      el = document.getElementById(l[0]);
+    }
+    // Un seul exemplaire actif (évite deux champs « heure » identiques)
+    var page = el && el.closest('.page');
+    if (el) el.innerHTML = page && page.classList.contains('hidden') ? '' : nuitHTML();
+  });
+}
+setInterval(function() { // « au lit depuis… » reste à jour
+  if (!document.hidden && _nuitEcran === null && nuitLire()) renderNuit();
+}, 60000);
+
+// App restée ouverte toute la nuit : passer au nouveau jour au réveil
+var _jourVu = dateKey(new Date());
+document.addEventListener('visibilitychange', function() {
+  if (document.hidden || !profile || !profile.name) return;
+  var auj = dateKey(new Date());
+  if (auj !== _jourVu) {
+    if (dateKey(currentJournalDate) === _jourVu) {
+      currentJournalDate = new Date();
+      setJournalDate(); loadJournalEntry(); renderJournalToday();
+    }
+    _jourVu = auj;
+    updateDashboard();
+  } else { renderNuit(); }
+});
+
+// ============================================================
+// BOUTON RETOUR DU TÉLÉPHONE
+// Ferme la fenêtre ouverte, sinon revient à la page précédente.
+// ============================================================
+(function() {
+  var FENETRES = [
+    ['flora-routine-modal', 'closeRoutine'], ['flora-etirement-modal', 'closeEtirementDetail'],
+    ['flora-repas-libre-modal', 'closeRepasLibre'], ['repas-libre-modal', 'closeRepasLibreModal'],
+    ['repas-recette-modal', 'closeRepasRecetteSelector'], ['ticket-import-modal', 'closeTicketImportModal'],
+    ['quick-journal-modal', 'closeQuickJournal'], ['my-recipe-modal', 'closeMyRecipeModal'],
+    ['placard-add-modal', 'closePlacardAddModal'], ['login-modal', 'closeLogin'],
+    ['premium-modal', 'closePremium'], ['recette-modal', 'closeModal']
+  ];
+  var cur = { d: 0, page: 'accueil', ov: 0 }, ignorer = 0, prevu = false, scrolls = {};
+
+  function ouvertes() {
+    return FENETRES.filter(function(f) {
+      var el = document.getElementById(f[0]);
+      return el && !el.classList.contains('hidden') && getComputedStyle(el).display !== 'none';
+    });
+  }
+  function pageActive() {
+    var p = document.querySelector('.page.active');
+    return p ? p.id.replace('page-', '') : 'accueil';
+  }
+  function reculer(nb) { ignorer++; history.go(-nb); }
+
+  function sync() {
+    prevu = false;
+    if (ignorer) return;
+    var app = document.getElementById('app');
+    if (!app || app.classList.contains('hidden')) return;
+    var page = pageActive(), ov = ouvertes().length;
+    if (page === cur.page && ov === cur.ov) return;
+    if (page === 'accueil' && ov === 0) {           // retour à la racine
+      var d = cur.d;
+      cur = { d: 0, page: 'accueil', ov: 0 };
+      if (d) reculer(d);
+    } else if (page === cur.page && ov < cur.ov) {  // fenêtre fermée avec son bouton
+      var k = cur.ov - ov;
+      cur = { d: cur.d - k, page: page, ov: ov };
+      reculer(k);
+    } else if (page !== cur.page && cur.ov > ov) {  // une fenêtre a mené à une autre page
+      cur = { d: cur.d, page: page, ov: ov };
+      history.replaceState(cur, '');
+    } else {
+      cur = { d: cur.d + 1, page: page, ov: ov };
+      history.pushState(cur, '');
+    }
+  }
+  function prevoir() { if (!prevu) { prevu = true; setTimeout(sync, 0); } }
+
+  var showPageOrigine = window.showPage;
+  window.showPage = function(page) {
+    var m = document.getElementById('main-content');
+    if (m) scrolls[pageActive()] = m.scrollTop;
+    showPageOrigine(page);
+    if (m) m.scrollTo({ top: 0, behavior: 'instant' });
+    prevoir();
+  };
+
+  window.addEventListener('popstate', function(e) {
+    if (ignorer) { ignorer--; prevoir(); return; }
+    var but = e.state && e.state.page ? e.state : { d: 0, page: 'accueil', ov: 0 };
+    var ouv = ouvertes();
+    while (ouv.length > but.ov) {
+      var f = ouv.shift(), el = document.getElementById(f[0]);
+      try { if (typeof window[f[1]] === 'function') window[f[1]](); } catch(err) { console.warn('[Flōra] retour:', err); }
+      el = document.getElementById(f[0]);
+      if (el && !el.classList.contains('hidden')) el.classList.add('hidden');
+    }
+    if (pageActive() !== but.page) {
+      showPageOrigine(but.page);
+      var m = document.getElementById('main-content');
+      if (m) m.scrollTo({ top: scrolls[but.page] || 0, behavior: 'instant' });
+    }
+    cur = { d: but.d, page: pageActive(), ov: ouvertes().length };
+    history.replaceState(cur, '');
+  });
+
+  document.addEventListener('click', prevoir);
+  document.addEventListener('keyup', prevoir);
+  document.addEventListener('DOMContentLoaded', function() {
+    history.replaceState(cur, '');
+    new MutationObserver(prevoir).observe(document.body, { childList: true });
+  });
 })();
