@@ -4069,6 +4069,23 @@ function switchJTab(tab, btn) {
   if (tab === 'historique') renderHistorique();
 }
 
+// Moyenne des seules valeurs réellement notées (une donnée absente ne compte pas comme 0)
+function moyenneNotee(entries, lire) {
+  var s = 0, n = 0;
+  entries.forEach(function(e) {
+    var v = lire(e);
+    if (typeof v === 'number' && !isNaN(v)) { s += v; n++; }
+  });
+  return n ? s / n : null;
+}
+function douleurMoyenne(e) {
+  if (e.douleurs) {
+    var m = moyenneNotee(['reveil', 'jour', 'nuit'], function(k) { return e.douleurs[k]; });
+    return m === null ? undefined : m;
+  }
+  return e.douleur;
+}
+
 // Statistiques
 function renderJournalStats() {
   const container = document.getElementById('stats-journal-container');
@@ -4108,19 +4125,20 @@ function renderJournalStats() {
   const n = entries.length;
   // Sommeil
   const totalSleeps = entries.map(e => e.totalSleep || (e.duree ? e.duree * 60 : 0));
-  const avgSleep = totalSleeps.reduce((a,b) => a+b, 0) / n;
+  const avgSleep = moyenneNotee(entries, function(e) { return e.sommeilApprox ? undefined : (e.totalSleep || (e.duree ? e.duree * 60 : 0)); });
   const bestNight = Math.max.apply(null, totalSleeps);
   const goodNights = totalSleeps.filter(t => t >= 420).length;
 
-  const avgQualite = entries.reduce((s,e) => s + (e.qualite2 || e.qualite || 0), 0) / n;
-  const avgLevers = entries.reduce((s,e) => s + (e.levers2 || e.levers || 0), 0) / n;
+  const avgQualite = entries.reduce((s,e) => s + (e.qualite2 || e.qualite || 0), 0) / (entries.filter(e => e.qualite2 || e.qualite).length || 1);
+  const avgLevers = moyenneNotee(entries, function(e) { return typeof e.levers2 === 'number' ? e.levers2 : e.levers; });
   const avgSieste = entries.reduce((s,e) => s + (e.sieste || 0), 0) / n;
 
   // Douleurs
-  const avgDR = entries.reduce((s,e) => s + ((e.douleurs && e.douleurs.reveil) || 0), 0) / n;
-  const avgDJ = entries.reduce((s,e) => s + ((e.douleurs && e.douleurs.jour) || 0), 0) / n;
-  const avgDN = entries.reduce((s,e) => s + ((e.douleurs && e.douleurs.nuit) || 0), 0) / n;
-  const avgDG = (avgDR + avgDJ + avgDN) / 3;
+  const avgDR = moyenneNotee(entries, function(e) { return e.douleurs ? e.douleurs.reveil : undefined; });
+  const avgDJ = moyenneNotee(entries, function(e) { return e.douleurs ? e.douleurs.jour : undefined; });
+  const avgDN = moyenneNotee(entries, function(e) { return e.douleurs ? e.douleurs.nuit : undefined; });
+  const avgDG = moyenneNotee([avgDR, avgDJ, avgDN], function(v) { return v; });
+  const fmtD = function(v) { return v === null ? '—' : v.toFixed(1) + '/10'; };
 
   // Humeur
   const moodEmoji = { epuisee:'😫', fatiguee:'😔', correcte:'😐', bien:'🙂', reposee:'😊', excellente:'🤩' };
@@ -4159,7 +4177,7 @@ function renderJournalStats() {
           '<div style="font-size:0.62rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">QUALITÉ ⭐</div>' +
         '</div>' +
         '<div style="background:#f7f3ee;border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:Playfair Display,serif;font-size:1.25rem;font-weight:600;color:#2d4a3e;">' + avgLevers.toFixed(1) + 'x</div>' +
+          '<div style="font-family:Playfair Display,serif;font-size:1.25rem;font-weight:600;color:#2d4a3e;">' + (avgLevers === null ? '—' : avgLevers.toFixed(1) + 'x') + '</div>' +
           '<div style="font-size:0.62rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">LEVERS /<br>NUIT</div>' +
         '</div>' +
       '</div>' +
@@ -4174,20 +4192,20 @@ function renderJournalStats() {
       '<div style="font-size:0.72rem;font-weight:700;color:#8a9e96;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:12px;">🦵 Douleurs SJSR</div>' +
       '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;">' +
         '<div style="background:#fef6f4;border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:Playfair Display,serif;font-size:1.25rem;font-weight:600;color:#c0614a;">' + avgDR.toFixed(1) + '/10</div>' +
+          '<div style="font-family:Playfair Display,serif;font-size:1.25rem;font-weight:600;color:#c0614a;">' + fmtD(avgDR) + '</div>' +
           '<div style="font-size:0.62rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">🌅 AU<br>RÉVEIL</div>' +
         '</div>' +
         '<div style="background:#fef6f4;border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:Playfair Display,serif;font-size:1.25rem;font-weight:600;color:#c0614a;">' + avgDJ.toFixed(1) + '/10</div>' +
+          '<div style="font-family:Playfair Display,serif;font-size:1.25rem;font-weight:600;color:#c0614a;">' + fmtD(avgDJ) + '</div>' +
           '<div style="font-size:0.62rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">☀️ EN<br>JOURNÉE</div>' +
         '</div>' +
         '<div style="background:#fef6f4;border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:Playfair Display,serif;font-size:1.25rem;font-weight:600;color:#c0614a;">' + avgDN.toFixed(1) + '/10</div>' +
+          '<div style="font-family:Playfair Display,serif;font-size:1.25rem;font-weight:600;color:#c0614a;">' + fmtD(avgDN) + '</div>' +
           '<div style="font-size:0.62rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">🌙 LA<br>NUIT</div>' +
         '</div>' +
       '</div>' +
       '<div style="background:#fef6f4;border-radius:14px;padding:10px 16px;text-align:center;">' +
-        '<div style="font-family:Playfair Display,serif;font-size:1.25rem;font-weight:600;color:#c0614a;">' + avgDG.toFixed(1) + '/10</div>' +
+        '<div style="font-family:Playfair Display,serif;font-size:1.25rem;font-weight:600;color:#c0614a;">' + fmtD(avgDG) + '</div>' +
         '<div style="font-size:0.62rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">📊 MOYENNE GLOBALE</div>' +
       '</div>' +
     '</div>' +
@@ -4308,12 +4326,9 @@ function renderJournalCalendar() {
   var totalJours = lastOfMonth.getDate();
 
   function douleurMoy(e) {
-    if (e.douleurs) {
-      return ((e.douleurs.reveil || 0) + (e.douleurs.jour || 0) + (e.douleurs.nuit || 0)) / 3;
-    }
-    return e.douleur || 0;
+    return douleurMoyenne(e);
   }
-  var avgDouleur = nSaisis ? entriesMois.reduce(function(s, e) { return s + douleurMoy(e); }, 0) / nSaisis : 0;
+  var avgDouleur = moyenneNotee(entriesMois, douleurMoy) || 0;
   var avgQual = 0, qCount = 0;
   entriesMois.forEach(function(e) {
     var q = e.qualite2 || e.qualite || 0;
@@ -4383,6 +4398,7 @@ function renderJournalCalendar() {
       var moodEmoji = { epuisee:'😫', fatiguee:'😔', correcte:'😐', bien:'🙂', reposee:'😊', excellente:'🤩' };
       emoji = moodEmoji[entry.mood] || '';
     }
+    if (entry && !emoji) emoji = '🌙';
 
     var clickAttr = clickable ? ' onclick="openJournalDay(\'' + k + '\')"' : '';
     var cursorStyle = clickable ? 'cursor:pointer;' : 'cursor:default;';
@@ -4897,13 +4913,8 @@ function exportJournalPDF() {
   }
 
   function douleurMoy(e) {
-    if (e.douleurs) {
-      var dr = e.douleurs.reveil || 0;
-      var dj = e.douleurs.jour   || 0;
-      var dn = e.douleurs.nuit   || 0;
-      return Math.round(((dr + dj + dn) / 3) * 10) / 10;
-    }
-    return e.douleur || 0;
+    var m = douleurMoyenne(e);
+    return typeof m === 'number' ? Math.round(m * 10) / 10 : 0;
   }
 
   var moodEmoji = {
@@ -4919,16 +4930,16 @@ function exportJournalPDF() {
     var label = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
 
     var qual = e.qualite2 || e.qualite || 0;
-    var stars = '★'.repeat(qual) + '☆'.repeat(Math.max(0, 5 - qual));
+    var stars = qual ? '★'.repeat(qual) + '☆'.repeat(Math.max(0, 5 - qual)) : '';
 
     var totalSleep = e.totalSleep || (e.duree ? e.duree * 60 : 0);
     var levers = (typeof e.levers2 === 'number') ? e.levers2 : (e.levers || 0);
-    var sommeilTxt = fmtSleep(totalSleep);
+    var sommeilTxt = (e.sommeilApprox ? '≈ ' : '') + fmtSleep(totalSleep);
     if (levers > 0) sommeilTxt += '<br><small style="color:#8a9e96;">' + levers + ' lever' + (levers > 1 ? 's' : '') + '</small>';
 
-    var dr = (e.douleurs && e.douleurs.reveil) || 0;
-    var dj = (e.douleurs && e.douleurs.jour)   || 0;
-    var dn = (e.douleurs && e.douleurs.nuit)   || 0;
+    var dr = (e.douleurs && typeof e.douleurs.reveil === 'number') ? e.douleurs.reveil : '—';
+    var dj = (e.douleurs && typeof e.douleurs.jour === 'number') ? e.douleurs.jour : '—';
+    var dn = (e.douleurs && typeof e.douleurs.nuit === 'number') ? e.douleurs.nuit : '—';
     var dMoy = douleurMoy(e);
     var dColor = dMoy > 5 ? '#c0614a' : (dMoy > 2 ? '#d4a574' : '#3d6b58');
 
@@ -4948,22 +4959,22 @@ function exportJournalPDF() {
     rows +=   '<td style="padding:10px 8px;text-align:center;color:' + dColor + ';font-weight:600;">' + (dMoy ? dMoy + '/10' : '—') + '<br><small style="color:#8a9e96;font-weight:400;">R:' + dr + ' J:' + dj + ' N:' + dn + '</small></td>';
     rows +=   '<td style="padding:10px 8px;font-size:0.82em;color:#4a5e54;">' + escapeHtmlSafe(symp) + '</td>';
     rows +=   '<td style="padding:10px 8px;font-size:0.82em;color:#4a5e54;">' + escapeHtmlSafe(meds) + '</td>';
-    rows +=   '<td style="padding:10px 8px;font-size:0.8em;font-style:italic;color:#8a9e96;max-width:220px;">' + escapeHtmlSafe(notes) + '</td>';
+    rows +=   '<td style="padding:10px 8px;font-size:0.88em;color:#1e2d26;min-width:260px;">' + escapeHtmlSafe(notes) + '</td>';
     rows += '</tr>';
   });
 
   // 4. Statistiques résumé
   var n = entries.length;
-  var totalSleepSum = 0, qualSum = 0, qualCount = 0, douleurSum = 0, douleurCount = 0;
+  var sleepCount = 0, totalSleepSum = 0, qualSum = 0, qualCount = 0, douleurSum = 0, douleurCount = 0;
   entries.forEach(function(p) {
     var e = p[1];
-    totalSleepSum += (e.totalSleep || (e.duree ? e.duree * 60 : 0));
+    if (!e.sommeilApprox) { totalSleepSum += (e.totalSleep || (e.duree ? e.duree * 60 : 0)); sleepCount++; }
     var q = e.qualite2 || e.qualite || 0;
     if (q) { qualSum += q; qualCount++; }
     var dm = douleurMoy(e);
     if (dm) { douleurSum += dm; douleurCount++; }
   });
-  var avgSleepMin = totalSleepSum / n;
+  var avgSleepMin = sleepCount ? totalSleepSum / sleepCount : 0;
   var avgQual = qualCount ? (qualSum / qualCount).toFixed(1) : '—';
   var avgDouleur = douleurCount ? (douleurSum / douleurCount).toFixed(1) : '—';
   var streak = (typeof getStreak === 'function') ? getStreak() : 0;
@@ -5017,7 +5028,8 @@ function exportJournalPDF() {
   html +=   '<tbody>' + rows + '</tbody>';
   html += '</table>';
 
-  html += '<div class="legende"><strong>Légende douleurs :</strong> R = au réveil · J = en journée · N = pendant la nuit · Échelle 0-10. ';
+  html += '<div class="legende"><strong>Légende douleurs :</strong> R = au réveil · J = en journée · N = pendant la nuit · Échelle 0-10 · — = non noté. ';
+  html += '<strong>≈</strong> : horaires incomplets, nuit non comptée dans le sommeil moyen. ';
   html += '<strong>Qualité du sommeil :</strong> 1 à 5 étoiles.</div>';
 
   html += '<div class="footer">Flōra — Application bien-être SJSR/TDAH anti-inflammatoire · kettyburel-art.github.io/Fl-ra/<br>';
@@ -5042,6 +5054,15 @@ function exportJournalPDF() {
 
 function renderHistorique() {
   const container = document.getElementById('historique-list');
+  if (container && !document.getElementById('journal-data-bar')) {
+    container.insertAdjacentHTML('beforebegin',
+      '<div id="journal-data-bar" style="display:flex;gap:8px;margin-bottom:14px;">' +
+        '<label class="btn-primary" style="flex:1;padding:12px 8px;font-size:0.85rem;text-align:center;cursor:pointer;">📥 Importer' +
+          '<input type="file" accept=".json,application/json" onchange="importFloraData(this)" style="position:absolute;width:1px;height:1px;opacity:0;">' +
+        '</label>' +
+        '<button class="btn-primary" style="flex:1;padding:12px 8px;font-size:0.85rem;" onclick="exportFloraData()">💾 Sauvegarder</button>' +
+      '</div>');
+  }
   const entries   = Object.entries(journal).sort((a, b) => b[0].localeCompare(a[0]));
 
   if (!entries.length) {
@@ -5057,17 +5078,17 @@ function renderHistorique() {
   container.innerHTML = entries.map(([date, e]) => {
     const d     = new Date(date + 'T12:00:00');
     const label = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
-    const stars = '★'.repeat(e.qualite) + '☆'.repeat(5 - e.qualite);
+    const stars = e.qualite ? '★'.repeat(e.qualite) + '☆'.repeat(5 - e.qualite) : '';
     const sleepLabel = e.coucher && e.lever
       ? `${e.coucher}→${e.lever} (${e.duree}h, ${e.cycles || '?'} cycles)`
-      : `${e.duree}h`;
+      : (e.sommeilApprox ? '≈ ' : '') + Math.floor(e.duree || 0) + 'h' + ('0' + Math.round(((e.duree || 0) % 1) * 60)).slice(-2);
     return `
       <div class="hist-entry">
         <div class="hist-date">${label}</div>
         <div class="hist-stats">
           <span class="hist-stat">🌙 ${sleepLabel} ${stars}</span>
-          <span class="hist-stat">⚡ ${e.energie}/10</span>
-          <span class="hist-stat">💢 douleur ${e.douleur}/10</span>
+          ${e.energie && !e.cycles2 ? `<span class="hist-stat">⚡ ${e.energie}/10</span>` : ''}
+          ${typeof e.douleur === 'number' ? `<span class="hist-stat">💢 douleur ${e.douleur}/10</span>` : ''}
           ${e.sjsr > 0 ? `<span class="hist-stat">🦵 SJSR ${e.sjsr}/5</span>` : ''}
           ${e.symptoms && e.symptoms.length ? `<span class="hist-stat">🔹 ${e.symptoms.slice(0,2).join(', ')}</span>` : ''}
         </div>
@@ -8308,9 +8329,11 @@ function importFloraData(input) {
         confirmMsg += '⚠️ Données actuelles sur cet appareil :\n';
         confirmMsg += '   • ' + currentJournalCount + ' entrée' + (currentJournalCount > 1 ? 's' : '') + ' de journal\n';
         confirmMsg += '   • ' + currentAgendaCount + ' jour' + (currentAgendaCount > 1 ? 's' : '') + ' d\'agenda\n\n';
-        confirmMsg += 'Les données seront FUSIONNÉES (les entrées du même jour seront remplacées).';
+        confirmMsg += parsed._meta.mode === 'completer'
+          ? 'Les jours déjà remplis dans ton app seront conservés tels quels.'
+          : 'Les données seront FUSIONNÉES (les entrées du même jour seront remplacées).';
       } else {
-        confirmMsg += 'Aucune donnée actuelle — l\'import remplacera votre profil vide.';
+        confirmMsg += 'Aucune donnée de journal sur cet appareil pour le moment.';
       }
       
       if (!confirm(confirmMsg)) {
@@ -8328,6 +8351,9 @@ function importFloraData(input) {
           if (key === 'flora_journal' || key === 'flora_agenda') {
             const existing = JSON.parse(localStorage.getItem(key) || '{}');
             const merged = Object.assign({}, existing, value);
+            if (parsed._meta.mode === 'completer') {
+              Object.keys(existing).forEach(function(k) { merged[k] = existing[k]; });
+            }
             localStorage.setItem(key, JSON.stringify(merged));
           } 
           // Pour le reste : remplacement direct
