@@ -376,7 +376,11 @@
   }
   window.floraIlluSrc = function (r) {
     var key = r.id + '|' + r.cat + '|' + r.nom;
-    if (!cache[key]) cache[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(build(r)).replace(/'/g, '%27');
+    if (!cache[key]) {
+      var svg = build(r);
+      try { cache[key] = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); }
+      catch (e) { cache[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg).replace(/'/g, '%27'); }
+    }
     return cache[key];
   };
   window.floraIllu = function (r) {

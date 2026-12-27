@@ -3,14 +3,16 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#2d4a3e" />
+<meta name="theme-color" content="#8fc6e3" />
 <meta name="description" content="Flōra — Bien-être anti-inflammatoire, journal et nutrition personnalisés pour SJSR et TDAH" />
 <title>Flōra</title>
 <link rel="manifest" href="manifest.json" />
 <link rel="apple-touch-icon" href="icon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
 <link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="flora_modals.css" />
 <link rel="stylesheet" href="flora-ghibli.css" />
 <!-- Analytics — Plausible (RGPD, sans cookies) -->
 <script defer data-domain="kettyburel-art.github.io" src="https://plausible.io/js/script.js"></script>
@@ -48,7 +50,7 @@
       <div class="onboard-art">✨</div>
       <h2>Parlez-nous de vous</h2>
       <input class="field" type="text" id="ob-name" placeholder="Votre prénom" autocomplete="given-name" />
-      <select class="field" id="ob-goal">
+      <select class="field" id="ob-goal" aria-label="Objectif principal">
         <option value="">Mon objectif principal…</option>
         <option value="sommeil">Améliorer mon sommeil</option>
         <option value="douleur">Réduire la douleur chronique</option>
@@ -266,7 +268,7 @@
     <!-- ============== JOURNAL ============== -->
     <section id="page-journal" class="page hidden">
       <div class="page-header-inner">
-        <button class="back-btn" onclick="showPage('accueil')">←</button>
+        <button class="back-btn" onclick="showPage('accueil')" aria-label="Retour">←</button>
         <h2>Journal</h2>
       </div>
 
@@ -282,17 +284,12 @@
       <div id="jtab-today">
         <!-- Navigation date -->
         <div class="journal-date-nav">
-          <button class="date-nav-btn" onclick="changeJournalDay(-1)">←</button>
+          <button class="date-nav-btn" onclick="changeJournalDay(-1)" aria-label="Jour précédent">←</button>
           <div class="journal-date" id="journal-entry-date"></div>
-          <button class="date-nav-btn" onclick="changeJournalDay(1)" id="journal-next-btn">→</button>
+          <button class="date-nav-btn" onclick="changeJournalDay(1)" aria-label="Jour suivant" id="journal-next-btn">→</button>
         </div>
         <!-- Container rempli dynamiquement -->
         <div id="journal-today-container"></div>
-        <!-- Save button + confirm -->
-        <button class="btn-primary full-width" onclick="saveJournal()" style="margin-top:16px;">
-          💾 Enregistrer l'entrée
-        </button>
-        <div class="save-confirm hidden" id="save-confirm">✅ Entrée sauvegardée !</div>
       </div>
 
       <!-- Onglet Stats -->
@@ -322,7 +319,7 @@
     <!-- ============== RECETTES ============== -->
     <section id="page-recettes" class="page hidden">
       <div class="page-header-inner">
-        <button class="back-btn" onclick="showPage('accueil')">←</button>
+        <button class="back-btn" onclick="showPage('accueil')" aria-label="Retour">←</button>
         <h2>Recettes & Compléments</h2>
       </div>
 
@@ -335,7 +332,7 @@
       <!-- TAB RECETTES -->
       <div id="recettes-tab-content">
         <div class="search-bar">
-          <input type="text" id="recette-search" placeholder="🔍 Rechercher une recette…" oninput="filterRecettes()" />
+          <input type="text" id="recette-search" aria-label="Rechercher une recette" placeholder="🔍 Rechercher une recette…" oninput="filterRecettes()" />
         </div>
         <div class="filter-chips" id="cat-filters">
           <span class="chip active" onclick="filterCat('', this)">Toutes</span>
@@ -376,7 +373,7 @@
     <!-- ============== AGENDA ============== -->
     <section id="page-agenda" class="page hidden">
       <div class="page-header-inner">
-        <button class="back-btn" onclick="showPage('accueil')">←</button>
+        <button class="back-btn" onclick="showPage('accueil')" aria-label="Retour">←</button>
         <h2>Agenda alimentaire</h2>
       </div>
 
@@ -388,9 +385,9 @@
 
       <!-- Navigation période -->
       <div class="agenda-month-nav">
-        <button class="agenda-nav-btn" onclick="changeAgendaPeriod(-1)">‹</button>
+        <button class="agenda-nav-btn" onclick="changeAgendaPeriod(-1)" aria-label="Période précédente">‹</button>
         <span id="agenda-period-label" class="agenda-period-label"></span>
-        <button class="agenda-nav-btn" onclick="changeAgendaPeriod(1)">›</button>
+        <button class="agenda-nav-btn" onclick="changeAgendaPeriod(1)" aria-label="Période suivante">›</button>
       </div>
 
       <!-- Container principal (rempli par renderAgendaMonth/Week) -->
@@ -403,13 +400,12 @@
     <!-- ============== GÉNÉRATEUR ============== -->
     <section id="page-generateur" class="page hidden">
       <div class="page-header-inner">
-        <button class="back-btn" onclick="showPage('accueil')">←</button>
+        <button class="back-btn" onclick="showPage('accueil')" aria-label="Retour">←</button>
         <h2>Générateur de menus</h2>
       </div>
 
       <div class="journal-tabs" style="margin-bottom:20px;">
         <button class="jtab active" onclick="switchGenTab('semaine',this)">📅 Semaine</button>
-        <button class="jtab" onclick="switchGenTab('mensuel',this)">📆 Plan mensuel</button>
         <button class="jtab" onclick="switchGenTab('brunch',this)">🥂 Brunch</button>
       </div>
 
@@ -418,7 +414,7 @@
         <div class="gen-options">
           <div class="gen-option-row">
             <label>Durée</label>
-            <select class="field" id="gen-duree">
+            <select class="field" id="gen-duree" aria-label="Durée du menu">
               <option value="3">3 jours</option>
               <option value="7" selected>1 semaine</option>
               <option value="14">2 semaines</option>
@@ -426,7 +422,7 @@
           </div>
           <div class="gen-option-row">
             <label>Priorité</label>
-            <select class="field" id="gen-priorite">
+            <select class="field" id="gen-priorite" aria-label="Priorité nutritionnelle">
               <option value="anti-inflammatoire">Anti-inflammatoire</option>
               <option value="energie">Boost énergie</option>
               <option value="sommeil">Favoriser le sommeil</option>
@@ -474,7 +470,7 @@
     <!-- ============== PROFIL ============== -->
     <section id="page-profil" class="page hidden">
       <div class="page-header-inner">
-        <button class="back-btn" onclick="showPage('accueil')">←</button>
+        <button class="back-btn" onclick="showPage('accueil')" aria-label="Retour">←</button>
         <h2>Mon profil</h2>
       </div>
 
@@ -494,11 +490,11 @@
         <div class="settings-title">Informations</div>
         <div class="settings-row">
           <label>Prénom</label>
-          <input class="field inline" type="text" id="p-name" />
+          <input class="field inline" type="text" id="p-name" aria-label="Prénom" />
         </div>
         <div class="settings-row">
           <label>Objectif</label>
-          <select class="field inline" id="p-goal">
+          <select class="field inline" id="p-goal" aria-label="Objectif principal">
             <option value="sommeil">Améliorer mon sommeil</option>
             <option value="douleur">Réduire la douleur</option>
             <option value="energie">Retrouver de l'énergie</option>
@@ -568,7 +564,7 @@
     <!-- ============== À PROPOS ============== -->
     <section id="page-apropos" class="page hidden">
       <div class="page-header-inner">
-        <button class="back-btn" onclick="showPage('profil')">←</button>
+        <button class="back-btn" onclick="showPage('profil')" aria-label="Retour">←</button>
         <h2>À propos</h2>
       </div>
       <div class="journal-block">
@@ -625,13 +621,13 @@
     <!-- ============== PLACARD ============== -->
     <section id="page-placard" class="page hidden">
       <div class="page-header-inner">
-        <button class="back-btn" onclick="showPage('accueil')">←</button>
+        <button class="back-btn" onclick="showPage('accueil')" aria-label="Retour">←</button>
         <h2>Mon Placard 🗄️</h2>
       </div>
 
       <!-- Recherche placard -->
       <div class="search-bar" style="position:relative;">
-        <input type="text" id="placard-search" placeholder="🔍 Rechercher un ingrédient…" oninput="filterPlacardItems(this.value)" />
+        <input type="text" id="placard-search" aria-label="Rechercher un ingrédient" placeholder="🔍 Rechercher un ingrédient…" oninput="filterPlacardItems(this.value)" />
         <button id="placard-clear-btn" onclick="clearPlacardSearch()" style="display:none;position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:1.1rem;color:var(--text-light);cursor:pointer;">✕</button>
       </div>
 
@@ -694,7 +690,7 @@
     <!-- ============== BATCH ============== -->
     <section id="page-batch" class="page hidden">
       <div class="page-header-inner">
-        <button class="back-btn" onclick="showPage('accueil')">←</button>
+        <button class="back-btn" onclick="showPage('accueil')" aria-label="Retour">←</button>
         <h2>Batch Cooking 🍳</h2>
       </div>
 
@@ -736,7 +732,7 @@
         </div>
         <div id="batch-steps-container"></div>
         <div id="batch-weekly-summary" class="hidden">
-          <div class="journal-block" style="background:var(--green-deep);color:var(--white);text-align:center;">
+          <div class="journal-block" style="background:var(--accent-fond);color:var(--white);text-align:center;">
             <div style="font-size:2rem;">🎉</div>
             <div style="font-family:var(--font-display);font-size:1.1rem;margin:8px 0;">Batch terminé !</div>
             <button class="btn-primary" style="background:var(--white);color:var(--green-deep);margin-top:8px;" onclick="importBatchToAgenda()">
@@ -750,7 +746,7 @@
     <!-- ============== INSIGHTS (optionnel — page utilisée par renderInsights si la fonction existe) ============== -->
     <section id="page-insights" class="page hidden">
       <div class="page-header-inner">
-        <button class="back-btn" onclick="showPage('accueil')">←</button>
+        <button class="back-btn" onclick="showPage('accueil')" aria-label="Retour">←</button>
         <h2>Insights — Corrélations</h2>
       </div>
       <div id="insights-container"></div>
@@ -759,7 +755,7 @@
     <!-- ============== ÉTIREMENTS SJSR ============== -->
     <section id="page-etirements" class="page hidden">
       <div class="page-header-inner">
-        <button class="back-btn" onclick="showPage('accueil')">←</button>
+        <button class="back-btn" onclick="showPage('accueil')" aria-label="Retour">←</button>
         <h2>Étirements SJSR</h2>
       </div>
       <div id="etirements-container"></div>
@@ -768,7 +764,7 @@
     <!-- ============== BADGES ============== -->
     <section id="page-badges" class="page hidden">
       <div class="page-header-inner">
-        <button class="back-btn" onclick="showPage('profil')">←</button>
+        <button class="back-btn" onclick="showPage('profil')" aria-label="Retour">←</button>
         <h2>Mes badges</h2>
       </div>
       <div id="badges-container"></div>
@@ -777,7 +773,7 @@
     <!-- ============== MES RECETTES ============== -->
     <section id="page-mes-recettes" class="page hidden">
       <div class="page-header-inner">
-        <button class="back-btn" onclick="showPage('profil')">←</button>
+        <button class="back-btn" onclick="showPage('profil')" aria-label="Retour">←</button>
         <h2>Mes recettes</h2>
       </div>
       <div id="my-recettes-container"></div>
@@ -846,7 +842,7 @@
     <!-- ============== SUIVI DOULEURS (Admin uniquement) ============== -->
     <section id="page-douleurs" class="page hidden">
       <div class="page-header-inner">
-        <button class="back-btn" onclick="showPage('accueil')">←</button>
+        <button class="back-btn" onclick="showPage('accueil')" aria-label="Retour">←</button>
         <h2>🩺 Suivi douleurs</h2>
       </div>
 

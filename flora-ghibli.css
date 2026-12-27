@@ -3,7 +3,6 @@
    Ciel aquarelle, collines vertes, papier crème, encre brune.
    Fichier de surcouche : à charger APRÈS style.css.
    ================================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap');
 
 /* ---------- 1. PALETTE ---------- */
 :root {
@@ -213,7 +212,6 @@ input:focus, textarea:focus, select:focus, .field:focus {
 [data-theme="dark"] #app,
 [data-theme="dark"] #main-content { background-color: var(--cream); }
 [data-theme="dark"] #app-header { background: var(--stars), linear-gradient(180deg, #141a33, #243056); }
-[data-theme="dark"] #app-header,
 [data-theme="dark"] #app-header * { color: #f3ecd9; }
 [data-theme="dark"] .page-hero {
   background:
@@ -221,7 +219,6 @@ input:focus, textarea:focus, select:focus, .field:focus {
     radial-gradient(circle at 85% 20%, #fff7d6 0 16px, rgba(255,240,190,.25) 17px 36px, transparent 50px),
     var(--stars),
     linear-gradient(180deg, var(--sky-top), var(--sky-low));
-  filter: saturate(.85);
   border-color: rgba(255,255,255,.12);
 }
 [data-theme="dark"] .page-hero .hero-text,
@@ -236,13 +233,22 @@ input:focus, textarea:focus, select:focus, .field:focus {
 [data-theme="dark"] #bottom-nav { background: #1d253c; border-top-color: #34405f; }
 
 /* ---------- 11. ACCESSIBILITÉ ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  #app-header { background-size: 200% 100%, 100% 100%; animation: flora-clouds 60s linear infinite; }
+/* Nuages de l'en-tête : une seule couche déplacée par la puce graphique */
+#app-header { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--sky-top) 0%, #b7dcec 100%); }
+#app-header::before {
+  content: '';
+  position: absolute; top: 0; bottom: 0; left: 0;
+  width: 200%;
+  background: var(--clouds) 0 0 / 50% 100% repeat-x;
+  pointer-events: none;
+  will-change: transform;
+  animation: flora-clouds 60s linear infinite;
 }
-@keyframes flora-clouds {
-  from { background-position: 0 0, 0 0; }
-  to   { background-position: -200% 0, 0 0; }
-}
+#app-header > * { position: relative; z-index: 1; }
+[data-theme="dark"] #app-header { background: linear-gradient(180deg, #141a33, #243056); }
+[data-theme="dark"] #app-header::before { background: var(--stars) 0 0 / 50% 100% repeat-x; animation: none; }
+@keyframes flora-clouds { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { #app-header::before { animation: none; } }
 @media (prefers-reduced-motion: reduce) {
   .card:hover, .recette-card:hover { transform: none; }
 }
@@ -309,86 +315,45 @@ input:focus, textarea:focus, select:focus, .field:focus {
 .page-hero .hero-text,
 .page-hero .hero-badge { position: relative; z-index: 1; }
 
-/* Herbes au vent */
-.fs-blade {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: fs-wind 3.2s ease-in-out infinite alternate;
-}
-@keyframes fs-wind {
-  from { transform: rotate(-5deg); }
-  to   { transform: rotate(6deg); }
-}
-
-/* Fleurs : balancement doux */
-.fs-sway {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: fs-sway 4.5s ease-in-out infinite alternate;
-}
-@keyframes fs-sway {
-  from { transform: rotate(-3deg); }
-  to   { transform: rotate(4deg); }
-}
-
-/* Fleurs : pousse à l'ouverture de l'accueil */
-.fs-grow  { transform-box: fill-box; transform-origin: 50% 100%; }
-.fs-bloom { transform-box: fill-box; transform-origin: 50% 50%; }
-.fs-play .fs-grow  { animation: fs-grow 1.6s cubic-bezier(.2,.8,.3,1) both; }
-.fs-play .fs-bloom { animation: fs-bloom .9s cubic-bezier(.3,1.6,.5,1) both; }
-@keyframes fs-grow  { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes fs-bloom { from { transform: scale(0) rotate(-40deg); } to { transform: scale(1) rotate(0); } }
-
-/* Oiseaux qui traversent le ciel */
-.fs-bird {
-  opacity: 0;
-  animation: fs-fly 22s linear infinite;
-}
+/* Chaque élément est une couche déplacée par la puce graphique : le processeur se repose */
+.flora-scene > * { position: absolute; pointer-events: none; }
+.page-hero .flora-scene svg { width: 100%; height: 100%; overflow: visible; }
+.fs-herbe { left: -3%; width: 106%; height: 48px; bottom: -2px; transform-origin: 50% 100%; will-change: transform; animation: fs-wind 3.4s ease-in-out infinite alternate; }
+@keyframes fs-wind { from { transform: skewX(-7deg); } to { transform: skewX(8deg); } }
+.fs-fleur { bottom: -1px; width: 26px; height: 46px; margin-left: -13px; transform-origin: 50% 100%; will-change: transform; animation: fs-sway 4.5s ease-in-out infinite alternate; }
+@keyframes fs-sway { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+.fs-grow { width: 100%; height: 100%; transform-origin: 50% 100%; }
+.fs-play .fs-grow { animation: fs-grow 1.6s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes fs-grow { from { transform: scale(.3, 0); } 70% { transform: scale(.9, 1.05); } to { transform: none; } }
+.fs-bird { left: 0; width: 22px; height: 12px; opacity: 0; will-change: transform; animation: fs-fly 24s linear infinite; }
 @keyframes fs-fly {
-  0%   { transform: translate(-40px, 0);   opacity: 0; }
-  3%   { opacity: 1; }
-  25%  { transform: translate(200px, -8px); }
-  47%  { opacity: 1; }
-  50%  { transform: translate(440px, 4px); opacity: 0; }
-  100% { transform: translate(440px, 4px); opacity: 0; }
+  0% { transform: translate(-40px, 0); opacity: 0; }
+  3% { opacity: 1; }
+  25% { transform: translate(50vw, -8px); }
+  47% { opacity: 1; }
+  50%, 100% { transform: translate(105vw, 4px); opacity: 0; }
 }
-.fs-wing {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: fs-flap .45s ease-in-out infinite alternate;
-}
-@keyframes fs-flap { from { transform: scaleY(1); } to { transform: scaleY(-.5); } }
-
-/* Nuages qui dérivent */
-.fs-cloud { animation: fs-drift 80s linear infinite; }
-@keyframes fs-drift {
-  from { transform: translateX(-60px); }
-  to   { transform: translateX(460px); }
-}
-
-/* Lucioles (mode nuit) */
-.fs-night { display: none; }
-[data-theme="dark"] .fs-night { display: inline; }
-[data-theme="dark"] .fs-day   { display: none; }
-.fs-fly {
-  filter: drop-shadow(0 0 3px #ffe98a);
-  animation: fs-glow 5s ease-in-out infinite;
-}
+.fs-wing { width: 100%; height: 100%; animation: fs-flap .45s ease-in-out infinite alternate; }
+@keyframes fs-flap { from { transform: scaleY(1); } to { transform: scaleY(-.4); } }
+.fs-cloud { left: 0; width: 90px; height: 34px; will-change: transform; animation: fs-drift 80s linear infinite; }
+@keyframes fs-drift { from { transform: translateX(-100px); } to { transform: translateX(105vw); } }
+.fs-fly { display: none; width: 5px; height: 5px; border-radius: 50%; background: #fff1a8; box-shadow: 0 0 6px 2px rgba(255, 233, 138, .7); will-change: transform, opacity; animation: fs-glow 5s ease-in-out infinite; }
 @keyframes fs-glow {
-  0%, 100% { opacity: 0;  transform: translate(0, 0); }
-  30%      { opacity: 1; }
-  50%      { opacity: .9; transform: translate(6px, -8px); }
-  70%      { opacity: .2; transform: translate(-4px, -14px); }
+  0%, 100% { opacity: 0; transform: translate(0, 0); }
+  30% { opacity: 1; }
+  50% { opacity: .9; transform: translate(6px, -8px); }
+  70% { opacity: .2; transform: translate(-4px, -14px); }
 }
-
-/* Respect du réglage « réduire les animations » du téléphone */
+.fs-ombre { display: none; inset: 45% 0 0; background: linear-gradient(to top, rgba(12, 18, 40, .62), rgba(12, 18, 40, .3) 60%, transparent); }
+[data-theme="dark"] .fs-fly, [data-theme="dark"] .fs-ombre { display: block; }
+[data-theme="dark"] .fs-bird, [data-theme="dark"] .fs-cloud { display: none; }
+.fs-pause * { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
   .flora-scene * { animation: none !important; }
-  .fs-bird, .fs-fly { display: none; }
+  .fs-bird, .fs-fly { display: none !important; }
 }
 
 /* Nuit : herbes, fleurs et collines dans la pénombre */
-[data-theme="dark"] .fs-ground { filter: brightness(.62) saturate(.85); }
 [data-theme="dark"] .page-hero {
   background:
     linear-gradient(to top, rgba(12, 18, 40, .55), rgba(12, 18, 40, .15) 46%, transparent 60%),
@@ -452,3 +417,52 @@ input:focus, textarea:focus, select:focus, .field:focus {
   padding: 0; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
 }
+
+/* ================================================================
+   15. FLUIDITÉ ET LISIBILITÉ
+   ================================================================ */
+:root { --accent: #3f6a4c; --accent-fond: #4a6b3a; --text-light: #6b5d4b; }
+[data-theme="dark"] { --accent: #b9dc9a; --accent-fond: #4a6b3a; --text-light: #b3ac99; --green-deep: #b9dc9a; }
+/* Pas de flou plein écran derrière les fenêtres : très coûteux sur téléphone */
+.modal-overlay, .quick-modal-overlay, .modal-fav-btn, .recette-fav-btn, .recette-lock-overlay { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+#main-content { overscroll-behavior: contain; scroll-behavior: auto; }
+button, .chip, .card, .recette-card, .placard-item, [onclick] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* Zones à toucher plus grandes */
+.placard-item { min-height: 38px; display: inline-flex; align-items: center; }
+.placard-item .placard-item-del { min-width: 30px; min-height: 30px; }
+.search-bar input { min-height: 44px; }
+button:focus-visible, .chip:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+/* Les cartes hors écran ne sont ni calculées ni dessinées */
+#recettes-grid .recette-card { content-visibility: auto; contain-intrinsic-size: auto 280px; }
+/* Nuit : les fonds verts restent foncés, avec un texte clair */
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .chip.active,
+[data-theme="dark"] .jtab.active,
+[data-theme="dark"] .recipe-steps li::before,
+[data-theme="dark"] .agenda-day-header,
+[data-theme="dark"] .quick-btn-save,
+[data-theme="dark"] .quick-save-toast,
+[data-theme="dark"] .journal-nudge-done,
+[data-theme="dark"] .cycle-btn.active,
+[data-theme="dark"] .sleep-chip.active,
+[data-theme="dark"] .placard-add-icon,
+[data-theme="dark"] .budget-chip.active,
+[data-theme="dark"] .batch-btn-done,
+[data-theme="dark"] .step-number,
+[data-theme="dark"] .recette-sample-badge { background: #4a6b3a !important; color: #fffdf3 !important; border-color: #6f8f58 !important; }
+/* Boutons de période du bilan : ils n'avaient plus aucun style */
+.insights-period-btn { padding: 10px 16px; min-height: 44px; border-radius: 999px; border: 1.5px solid var(--cream-dark); background: var(--white); color: var(--text-dark); font-family: var(--font-body); font-weight: 600; cursor: pointer; }
+.insights-period-btn.active, [data-theme="dark"] .insights-period-btn.active { background: #4a6b3a; color: #fffdf3; border-color: #4a6b3a; }
+[data-theme="dark"] .insights-period-btn { background: var(--white); color: var(--text-dark); }
+.batch-jour-btn, .batch-duree-btn { min-height: 44px; }
+[data-theme="dark"] .agenda-toggle-btn.active, .agenda-toggle-btn.active { color: #fffdf3 !important; }
+:root { --selection: #d7ebc4; --texte-sur-fond: #fffdf3; }
+[data-theme="dark"] { --selection: #3f5a3a; }
+[data-theme="dark"] .back-btn { background: #2f3a5c; color: #f3ecd9; }
+[data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea,
+[data-theme="dark"] .journal-date-nav button, [data-theme="dark"] .agenda-nav button { background-color: #1b2340; color: #f3ecd9; }
+[data-theme="dark"] .placard-item { background: #1b2340; border-color: #3a4770; }
+[data-theme="dark"] .quick-mode-btn { background: #3a3350 !important; color: #ffe3b8 !important; border-color: #6b5a78 !important; }
+[data-theme="dark"] .quick-mode-btn * { color: #ffe3b8 !important; }
+:where([data-theme="dark"]) button { color: #f3ecd9; }
+.etirement-duree { color: var(--text-light) !important; }

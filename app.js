@@ -96,59 +96,59 @@ window.floraSafeRemove = function(key) {
 
     /* === JOURNAL === */
     .journal-date-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px}
-    .date-nav-btn{background:#fff;border:1.5px solid #ede8e0;border-radius:50%;width:38px;height:38px;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#4a5e54}
+    .date-nav-btn{background:var(--white);border:1.5px solid var(--cream-dark);border-radius:50%;width:38px;height:38px;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--text-mid)}
     .date-nav-btn:disabled{opacity:.3;cursor:not-allowed}
-    .journal-date{text-align:center;font-family:'Playfair Display',Georgia,serif;font-size:1rem;color:#4a5e54;font-style:italic;flex:1}
-    .field{width:100%;padding:10px 12px;border:1.5px solid #ede8e0;border-radius:14px;font-size:0.95rem;font-family:'DM Sans',sans-serif;background:#fff;outline:none;box-sizing:border-box}
+    .journal-date{text-align:center;font-family:var(--font-display);font-size:1rem;color:var(--text-mid);font-style:italic;flex:1}
+    .field{width:100%;padding:10px 12px;border:1.5px solid var(--cream-dark);border-radius:14px;font-size:0.95rem;font-family:var(--font-body);background:var(--white);outline:none;box-sizing:border-box}
 
     /* === AGENDA TOGGLE === */
-    .agenda-view-toggle{display:flex;gap:8px;margin-bottom:16px;background:#f7f3ee;padding:5px;border-radius:99px}
-    .agenda-toggle-btn{flex:1;padding:9px 10px;border:none;background:transparent;font-size:0.85rem;color:#4a5e54;cursor:pointer;border-radius:99px;font-family:'DM Sans',sans-serif;font-weight:500;transition:all 0.18s}
-    .agenda-toggle-btn.active{background:#2d4a3e;color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(45,74,62,0.2)}
+    .agenda-view-toggle{display:flex;gap:8px;margin-bottom:16px;background:var(--cream);padding:5px;border-radius:99px}
+    .agenda-toggle-btn{flex:1;padding:9px 10px;border:none;background:transparent;font-size:0.85rem;color:var(--text-mid);cursor:pointer;border-radius:99px;font-family:var(--font-body);font-weight:500;transition:all 0.18s}
+    .agenda-toggle-btn.active{background:var(--accent-fond);color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(45,74,62,0.2)}
 
     /* === AGENDA NAV === */
-    .agenda-month-nav{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:14px;padding:10px 14px;margin-bottom:16px;box-shadow:0 2px 8px rgba(45,74,62,0.08);gap:8px}
-    .agenda-nav-btn{background:#f7f3ee;border:none;border-radius:50%;width:36px;height:36px;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#2d4a3e;flex-shrink:0}
-    .agenda-period-label{flex:1;text-align:center;font-family:'Playfair Display',Georgia,serif;font-size:1.05rem;color:#2d4a3e;font-style:italic;text-transform:capitalize}
+    .agenda-month-nav{display:flex;align-items:center;justify-content:space-between;background:var(--white);border-radius:14px;padding:10px 14px;margin-bottom:16px;box-shadow:0 2px 8px rgba(45,74,62,0.08);gap:8px}
+    .agenda-nav-btn{background:var(--cream);border:none;border-radius:50%;width:36px;height:36px;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-dark);flex-shrink:0}
+    .agenda-period-label{flex:1;text-align:center;font-family:var(--font-display);font-size:1.05rem;color:var(--text-dark);font-style:italic;text-transform:capitalize}
 
     /* === CALENDRIER MENSUEL === */
     .cal-headers{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:8px;padding:0 4px}
-    .cal-header-cell{text-align:center;font-size:0.7rem;font-weight:700;color:#8a9e96;text-transform:uppercase;letter-spacing:0.05em;padding:4px 0}
+    .cal-header-cell{text-align:center;font-size:0.7rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;padding:4px 0}
     .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:0 4px}
-    .cal-cell{aspect-ratio:1/1;background:#fff;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;box-shadow:0 1px 3px rgba(45,74,62,0.06);transition:all 0.18s;min-width:0;padding:4px;box-sizing:border-box}
+    .cal-cell{aspect-ratio:1/1;background:var(--white);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;box-shadow:0 1px 3px rgba(45,74,62,0.06);transition:all 0.18s;min-width:0;padding:4px;box-sizing:border-box}
     .cal-cell:hover{transform:scale(1.05);box-shadow:0 2px 8px rgba(45,74,62,0.15)}
     .cal-cell-empty{background:transparent;box-shadow:none;cursor:default;pointer-events:none}
-    .cal-day-num{font-family:'Playfair Display',Georgia,serif;font-size:0.95rem;font-weight:600;color:#1e2d26;line-height:1}
-    .cal-cell.cal-today{background:#2d4a3e}
+    .cal-day-num{font-family:var(--font-display);font-size:0.95rem;font-weight:600;color:var(--text-dark);line-height:1}
+    .cal-cell.cal-today{background:var(--accent-fond)}
     .cal-cell.cal-today .cal-day-num{color:#fff}
     .cal-cell.cal-selected{background:#a0735c;transform:scale(1.05)}
     .cal-cell.cal-selected .cal-day-num{color:#fff}
-    .cal-cell.cal-has-meals:not(.cal-today):not(.cal-selected){background:#f7f3ee}
+    .cal-cell.cal-has-meals:not(.cal-today):not(.cal-selected){background:var(--cream)}
     .cal-dots{display:flex;gap:3px;margin-top:3px}
     .cal-dot{width:5px;height:5px;border-radius:50%;display:inline-block}
-    .cal-dot-meal{background:#3d6b58}
+    .cal-dot-meal{background:var(--accent-fond)}
     .cal-dot-journal{background:#f0b429}
-    .cal-cell.cal-today .cal-dot,.cal-cell.cal-selected .cal-dot{background:#fff}
+    .cal-cell.cal-today .cal-dot,.cal-cell.cal-selected .cal-dot{background:var(--white)}
 
     /* === DRAWER JOUR === */
     #agenda-day-drawer{margin-top:20px}
     #agenda-day-drawer.hidden{display:none}
-    .drawer-card{background:#fff;border-radius:22px;padding:18px;box-shadow:0 4px 16px rgba(45,74,62,0.12);border:2px solid #c8e6d4}
-    .drawer-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #ede8e0}
-    .drawer-day{font-family:'Playfair Display',Georgia,serif;font-size:1.15rem;font-weight:600;color:#2d4a3e;text-transform:capitalize}
-    .drawer-sub{font-size:0.78rem;color:#8a9e96;margin-top:2px}
-    .drawer-close{background:#f7f3ee;border:none;border-radius:50%;width:32px;height:32px;font-size:0.9rem;cursor:pointer;color:#4a5e54;flex-shrink:0}
+    .drawer-card{background:var(--white);border-radius:22px;padding:18px;box-shadow:0 4px 16px rgba(45,74,62,0.12);border:2px solid #c8e6d4}
+    .drawer-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--cream-dark)}
+    .drawer-day{font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:var(--text-dark);text-transform:capitalize}
+    .drawer-sub{font-size:0.78rem;color:var(--text-light);margin-top:2px}
+    .drawer-close{background:var(--cream);border:none;border-radius:50%;width:32px;height:32px;font-size:0.9rem;cursor:pointer;color:var(--text-mid);flex-shrink:0}
     .drawer-meals{display:flex;flex-direction:column;gap:10px}
-    .drawer-meal{background:#f7f3ee;border-radius:14px;padding:12px 14px;cursor:pointer;position:relative;transition:all 0.18s}
+    .drawer-meal{background:var(--cream);border-radius:14px;padding:12px 14px;cursor:pointer;position:relative;transition:all 0.18s}
     .drawer-meal:hover{background:#c8e6d4}
-    .drawer-meal-empty{border:2px dashed #ede8e0;background:#fff}
-    .drawer-meal-empty:hover{border-color:#3d6b58;background:#f7f3ee}
-    .drawer-meal-label{font-size:0.7rem;font-weight:700;color:#8a9e96;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px}
+    .drawer-meal-empty{border:2px dashed var(--cream-dark);background:var(--white)}
+    .drawer-meal-empty:hover{border-color:#3d6b58;background:var(--cream)}
+    .drawer-meal-label{font-size:0.7rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px}
     .drawer-meal-content{display:flex;align-items:center;gap:10px}
     .drawer-meal-emoji{font-size:1.3rem}
-    .drawer-meal-name{font-size:0.92rem;color:#1e2d26;font-weight:500}
-    .drawer-meal-empty-text{font-size:0.88rem;color:#8a9e96;font-style:italic}
-    .drawer-meal-clear{position:absolute;top:8px;right:8px;background:none;border:none;color:#8a9e96;font-size:0.85rem;cursor:pointer;padding:4px 8px}
+    .drawer-meal-name{font-size:0.92rem;color:var(--text-dark);font-weight:500}
+    .drawer-meal-empty-text{font-size:0.88rem;color:var(--text-light);font-style:italic}
+    .drawer-meal-clear{position:absolute;top:8px;right:8px;background:none;border:none;color:var(--text-light);font-size:0.85rem;cursor:pointer;padding:4px 8px}
 
         /* === DRAWER STYLE SÉRÉNITÉ === */
     .serenite-drawer{background:#fdf6f0;border-radius:24px;padding:0;box-shadow:0 -4px 20px rgba(45,74,62,0.15);overflow:hidden;margin-top:16px}
@@ -156,8 +156,8 @@ window.floraSafeRemove = function(key) {
     .serenite-drawer-handle{width:40px;height:4px;background:rgba(160,115,92,0.3);border-radius:99px;margin:0 auto 14px}
     .serenite-drawer-titles{padding-right:40px}
     .serenite-day-label{font-size:0.7rem;font-weight:600;color:#a0735c;letter-spacing:0.08em;margin-bottom:4px}
-    .serenite-drawer-title{font-family:'Playfair Display',Georgia,serif;font-size:1.5rem;color:#2d4a3e;font-weight:600;line-height:1.2}
-    .serenite-drawer-close{position:absolute;top:16px;right:16px;background:rgba(160,115,92,0.1);border:none;border-radius:50%;width:34px;height:34px;font-size:0.9rem;cursor:pointer;color:#4a5e54;display:flex;align-items:center;justify-content:center}
+    .serenite-drawer-title{font-family:var(--font-display);font-size:1.5rem;color:var(--text-dark);font-weight:600;line-height:1.2}
+    .serenite-drawer-close{position:absolute;top:16px;right:16px;background:rgba(160,115,92,0.1);border:none;border-radius:50%;width:34px;height:34px;font-size:0.9rem;cursor:pointer;color:var(--text-mid);display:flex;align-items:center;justify-content:center}
 
     .rappel-tdah{margin:14px 18px 0;padding:12px 14px;background:#f0e8f5;border-radius:14px;display:flex;gap:12px;align-items:center}
     .rappel-icon{font-size:1.4rem;flex-shrink:0}
@@ -167,7 +167,7 @@ window.floraSafeRemove = function(key) {
 
     .meals-list{padding:14px 18px 20px;display:flex;flex-direction:column;gap:14px}
 
-    .meal-card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 8px rgba(45,74,62,0.06)}
+    .meal-card{background:var(--white);border-radius:18px;padding:16px;box-shadow:0 2px 8px rgba(45,74,62,0.06)}
     .meal-card-empty{cursor:pointer;border:2px dashed rgba(160,115,92,0.2);background:#fdfcfa;box-shadow:none}
     .meal-card-empty:hover{border-color:#3d6b58;background:#fdf6f0}
 
@@ -179,7 +179,7 @@ window.floraSafeRemove = function(key) {
 
     .meal-empty-cta{padding:14px;text-align:center;color:#a0735c;font-style:italic;font-size:0.92rem}
 
-    .meal-recipe-name{font-family:'Playfair Display',Georgia,serif;font-size:1.25rem;color:#2d4a3e;font-weight:600;line-height:1.3;margin-bottom:14px;cursor:pointer}
+    .meal-recipe-name{font-family:var(--font-display);font-size:1.25rem;color:var(--text-dark);font-weight:600;line-height:1.3;margin-bottom:14px;cursor:pointer}
     .meal-recipe-name:hover{color:#a0735c}
 
     .meal-ingredients{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
@@ -191,26 +191,26 @@ window.floraSafeRemove = function(key) {
     .meal-benefice{background:#f8f5f0;border-left:3px solid #c8a98a;padding:10px 12px;border-radius:8px;font-size:0.85rem;color:#5a4e44;line-height:1.5;font-style:italic}
 
         /* === COMPLÉMENTS === */
-    .comp-card{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 6px rgba(45,74,62,0.06);cursor:pointer;transition:all 0.2s}
+    .comp-card{background:var(--white);border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 6px rgba(45,74,62,0.06);cursor:pointer;transition:all 0.2s}
     .comp-card:hover{box-shadow:0 3px 10px rgba(45,74,62,0.12)}
     .comp-header{display:flex;align-items:center;gap:12px}
     .comp-icon-circle{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
-    .comp-name{font-family:'Playfair Display',Georgia,serif;font-size:1.05rem;font-weight:600;color:#2d4a3e;line-height:1.2;margin-bottom:3px}
-    .comp-benefit{font-size:0.82rem;color:#4a5e54;line-height:1.35}
+    .comp-name{font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:var(--text-dark);line-height:1.2;margin-bottom:3px}
+    .comp-benefit{font-size:0.82rem;color:var(--text-mid);line-height:1.35}
     .comp-arrow{color:#a0735c;font-size:1.2rem;transition:transform 0.2s;flex-shrink:0}
     .comp-card.expanded .comp-arrow{transform:rotate(90deg)}
     .comp-details{max-height:0;overflow:hidden;transition:max-height 0.3s ease;margin-top:0}
-    .comp-card.expanded .comp-details{max-height:500px;margin-top:14px;padding-top:14px;border-top:1px solid #ede8e0}
+    .comp-card.expanded .comp-details{max-height:500px;margin-top:14px;padding-top:14px;border-top:1px solid var(--cream-dark)}
     .comp-detail-row{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-bottom:1px solid #f5efe8}
     .comp-detail-row:last-child{border-bottom:none}
-    .comp-detail-label{font-size:0.7rem;font-weight:700;color:#8a9e96;text-transform:uppercase;letter-spacing:0.05em}
-    .comp-detail-val{font-size:0.85rem;color:#1e2d26;line-height:1.4}
-    .comp-science{margin-top:10px;background:#f7f3ee;border-radius:10px;padding:10px 12px;font-size:0.78rem;color:#5a4e44;font-style:italic;line-height:1.4}
+    .comp-detail-label{font-size:0.7rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em}
+    .comp-detail-val{font-size:0.85rem;color:var(--text-dark);line-height:1.4}
+    .comp-science{margin-top:10px;background:var(--cream);border-radius:10px;padding:10px 12px;font-size:0.78rem;color:#5a4e44;font-style:italic;line-height:1.4}
 
     /* === ANCIENS STYLES JOURNAL (sliders, mood, etc.) === */
     .slider-douleur-j{width:100%;height:8px;border-radius:99px;background:linear-gradient(to right,#4caf50 0%,#ff9800 50%,#f44336 100%);outline:none;cursor:pointer;-webkit-appearance:none;appearance:none}
-    .slider-douleur-j::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2.5px solid #2d4a3e;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}
-    .slider-douleur-j::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2.5px solid #2d4a3e;cursor:pointer}
+    .slider-douleur-j::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--white);border:2.5px solid #2d4a3e;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+    .slider-douleur-j::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--white);border:2.5px solid #2d4a3e;cursor:pointer}
 
     /* === DARK MODE OVERRIDES — surcharge des styles injectés === */
     [data-theme="dark"] .comp-name { color: #f5efe8 !important; }
@@ -253,13 +253,13 @@ window.floraSafeRemove = function(key) {
       align-items: center;
       gap: 4px;
       padding: 8px 12px;
-      background: #fff;
-      border: 1.5px solid #ede8e0;
+      background:var(--white);
+      border: 1.5px solid var(--cream-dark);
       border-radius: 99px;
-      font-family: 'DM Sans', sans-serif;
+      font-family:var(--font-body);
       font-size: 0.82rem;
       font-weight: 500;
-      color: #4a5e54;
+      color:var(--text-mid);
       cursor: pointer;
       transition: all 0.15s ease;
       white-space: nowrap;
@@ -272,7 +272,7 @@ window.floraSafeRemove = function(key) {
     .symptome-chip.active {
       background: #2d4a3e22;
       border-color: #2d4a3e;
-      color: #2d4a3e;
+      color:var(--text-dark);
       font-weight: 600;
     }
     [data-theme="dark"] .symptome-chip {
@@ -289,18 +289,18 @@ window.floraSafeRemove = function(key) {
     .repas-mode-btn {
       flex: 0 1 auto;
       padding: 8px 14px;
-      background: #f7f3ee;
-      border: 1.5px solid #ede8e0;
+      background:var(--cream);
+      border: 1.5px solid var(--cream-dark);
       border-radius: 99px;
-      font-family: 'DM Sans', sans-serif;
+      font-family:var(--font-body);
       font-size: 0.82rem;
       font-weight: 500;
-      color: #2d4a3e;
+      color:var(--text-dark);
       cursor: pointer;
       transition: all 0.15s ease;
       white-space: nowrap;
     }
-    .repas-mode-btn:hover { background: #ede8e0; }
+    .repas-mode-btn:hover { background:var(--cream-dark); }
     .repas-mode-btn:active { transform: scale(0.96); }
     [data-theme="dark"] .repas-mode-btn {
       background: #1a201d;
@@ -314,7 +314,7 @@ window.floraSafeRemove = function(key) {
       display: block;
       font-size: 0.75rem;
       font-weight: 600;
-      color: #2d4a3e;
+      color:var(--text-dark);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       margin-bottom: 6px;
@@ -323,25 +323,25 @@ window.floraSafeRemove = function(key) {
     .repas-libre-cat-title {
       font-size: 0.78rem;
       font-weight: 600;
-      color: #6c8278;
+      color:var(--text-light);
       margin-bottom: 6px;
     }
     .repas-libre-cat-items { display: flex; flex-wrap: wrap; gap: 6px; }
     .repas-libre-ing-chip {
       padding: 7px 11px;
-      background: #fff;
-      border: 1.5px solid #ede8e0;
+      background:var(--white);
+      border: 1.5px solid var(--cream-dark);
       border-radius: 99px;
-      font-family: 'DM Sans', sans-serif;
+      font-family:var(--font-body);
       font-size: 0.78rem;
-      color: #4a5e54;
+      color:var(--text-mid);
       cursor: pointer;
       transition: all 0.15s ease;
       white-space: nowrap;
     }
     .repas-libre-ing-chip:active { transform: scale(0.96); }
     .repas-libre-ing-chip.selected {
-      background: #2d4a3e;
+      background:var(--accent-fond);
       border-color: #2d4a3e;
       color: #fff;
       font-weight: 600;
@@ -351,7 +351,7 @@ window.floraSafeRemove = function(key) {
       flex-wrap: wrap;
       gap: 6px;
       padding: 10px;
-      background: #f7f3ee;
+      background:var(--cream);
       border-radius: 12px;
       min-height: 40px;
     }
@@ -360,7 +360,7 @@ window.floraSafeRemove = function(key) {
       align-items: center;
       gap: 4px;
       padding: 5px 10px;
-      background: #2d4a3e;
+      background:var(--accent-fond);
       color: #fff;
       border-radius: 99px;
       font-size: 0.76rem;
@@ -376,13 +376,13 @@ window.floraSafeRemove = function(key) {
       background: #e8f0ec;
       border-radius: 10px;
       font-size: 0.78rem;
-      color: #2d4a3e;
+      color:var(--text-dark);
       line-height: 1.4;
     }
     .repas-libre-empty {
       text-align: center;
       padding: 26px 16px;
-      background: #f7f3ee;
+      background:var(--cream);
       border-radius: 12px;
     }
     .repas-libre-save-toggle {
@@ -390,12 +390,12 @@ window.floraSafeRemove = function(key) {
       align-items: center;
       gap: 10px;
       padding: 12px;
-      background: #f7f3ee;
+      background:var(--cream);
       border-radius: 12px;
       cursor: pointer;
     }
     .repas-libre-save-label { display: flex; flex-direction: column; gap: 2px; }
-    .repas-libre-save-sub { font-size: 0.72rem; color: #8a9e96; }
+    .repas-libre-save-sub { font-size: 0.72rem; color:var(--text-light); }
 
     /* === FLORA MODAL OVERLAY (modales custom comme repas libre) === */
     .flora-modal-overlay {
@@ -410,7 +410,7 @@ window.floraSafeRemove = function(key) {
       width: 100%;
       max-width: 600px;
       margin: 0 auto;
-      background: #fff;
+      background:var(--white);
       border-radius: 24px 24px 0 0;
       max-height: 90vh;
       display: flex; flex-direction: column;
@@ -418,30 +418,30 @@ window.floraSafeRemove = function(key) {
     }
     .flora-modal-header {
       padding: 18px 20px 12px;
-      border-bottom: 1px solid #ede8e0;
+      border-bottom: 1px solid var(--cream-dark);
       display: flex; align-items: flex-start; justify-content: space-between;
       gap: 12px;
     }
     .flora-modal-overline {
       font-size: 0.72rem;
-      color: #6c8278;
+      color:var(--text-light);
       letter-spacing: 0.05em;
       text-transform: uppercase;
       font-weight: 600;
       margin-bottom: 2px;
     }
     .flora-modal-title {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family:var(--font-display);
       font-size: 1.2rem;
-      color: #2d4a3e;
+      color:var(--text-dark);
       margin: 0;
       font-weight: 600;
     }
     .flora-modal-close {
-      background: #f7f3ee; border: none;
+      background:var(--cream); border: none;
       width: 32px; height: 32px;
       border-radius: 50%;
-      font-size: 1rem; color: #4a5e54;
+      font-size: 1rem; color:var(--text-mid);
       cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
@@ -453,14 +453,14 @@ window.floraSafeRemove = function(key) {
     }
     .flora-modal-footer {
       padding: 12px 20px;
-      border-top: 1px solid #ede8e0;
+      border-top: 1px solid var(--cream-dark);
       display: flex; gap: 10px;
     }
     .flora-btn-primary, .flora-btn-secondary {
       flex: 1;
       padding: 12px 16px;
       border-radius: 99px;
-      font-family: 'DM Sans', sans-serif;
+      font-family:var(--font-body);
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
@@ -468,14 +468,14 @@ window.floraSafeRemove = function(key) {
       transition: all 0.15s ease;
     }
     .flora-btn-primary {
-      background: #2d4a3e;
+      background:var(--accent-fond);
       color: #fff;
     }
     .flora-btn-primary:disabled { background: #c4ccc8; cursor: not-allowed; }
     .flora-btn-secondary {
-      background: #f7f3ee;
-      color: #4a5e54;
-      border: 1.5px solid #ede8e0;
+      background:var(--cream);
+      color:var(--text-mid);
+      border: 1.5px solid var(--cream-dark);
     }
 
     /* === QUICK JOURNAL — moods & étoiles === */
@@ -495,7 +495,7 @@ window.floraSafeRemove = function(key) {
       background: #2d4a3e22;
     }
     .quick-mood-label {
-      font-size: 0.7rem; color: #6c8278;
+      font-size: 0.7rem; color:var(--text-light);
       text-align: center; margin-top: 2px;
     }
 
@@ -526,8 +526,8 @@ window.floraSafeRemove = function(key) {
     }
     .journal-nudge:not(:empty) { display: block; }
     .journal-nudge-soft {
-      background: #f7f3ee;
-      color: #4a5e54;
+      background:var(--cream);
+      color:var(--text-mid);
     }
     .journal-nudge-urgent {
       background: #fff4d6;
@@ -541,7 +541,7 @@ window.floraSafeRemove = function(key) {
 
     /* === Today meals block (accueil) === */
     .today-meals-block {
-      background: #fff;
+      background:var(--white);
       border-radius: 16px;
       padding: 14px 16px;
       margin: 12px 0;
@@ -561,24 +561,24 @@ window.floraSafeRemove = function(key) {
       background: linear-gradient(135deg, #2d4a3e, #4a6e5e);
       color: #fff;
       display: flex; align-items: center; justify-content: center;
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family:var(--font-display);
       font-size: 2rem;
       font-weight: 600;
       box-shadow: 0 4px 16px rgba(45,74,62,0.2);
     }
     .profil-name {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family:var(--font-display);
       font-size: 1.4rem;
-      color: #2d4a3e;
+      color:var(--text-dark);
       margin-bottom: 4px;
     }
     .profil-badge {
       display: inline-block;
       padding: 4px 12px;
-      background: #f7f3ee;
+      background:var(--cream);
       border-radius: 99px;
       font-size: 0.75rem;
-      color: #6c8278;
+      color:var(--text-light);
       font-weight: 500;
     }
     .profil-badge.premium {
@@ -588,7 +588,7 @@ window.floraSafeRemove = function(key) {
 
     /* === Settings === */
     .settings-group {
-      background: #fff;
+      background:var(--white);
       border-radius: 14px;
       padding: 16px;
       margin-bottom: 14px;
@@ -596,7 +596,7 @@ window.floraSafeRemove = function(key) {
     .settings-title {
       font-size: 0.82rem;
       font-weight: 600;
-      color: #2d4a3e;
+      color:var(--text-dark);
       margin-bottom: 12px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -610,7 +610,7 @@ window.floraSafeRemove = function(key) {
     }
     .settings-row label {
       font-size: 0.88rem;
-      color: #4a5e54;
+      color:var(--text-mid);
     }
     .field.inline {
       flex: 1; max-width: 60%;
@@ -624,7 +624,7 @@ window.floraSafeRemove = function(key) {
       cursor: pointer;
     }
     .toggle-row span:first-child {
-      font-size: 0.88rem; color: #4a5e54;
+      font-size: 0.88rem; color:var(--text-mid);
     }
     .toggle-input { display: none; }
     .toggle-slider {
@@ -640,13 +640,13 @@ window.floraSafeRemove = function(key) {
       position: absolute;
       top: 2px; left: 2px;
       width: 20px; height: 20px;
-      background: #fff;
+      background:var(--white);
       border-radius: 50%;
       transition: transform 0.2s ease;
       box-shadow: 0 1px 3px rgba(0,0,0,0.2);
     }
     .toggle-input:checked + .toggle-slider {
-      background: #2d4a3e;
+      background:var(--accent-fond);
     }
     .toggle-input:checked + .toggle-slider::after {
       transform: translateX(20px);
@@ -683,8 +683,20 @@ const JOURS_FULL = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi',
 const REPAS = [
   { label: 'Petit-déj', slug: 'petitdej', cat: 'petit-dejeuner' },
   { label: 'Déjeuner',  slug: 'dejeuner', cat: 'dejeuner' },
-  { label: 'Dîner',     slug: 'diner',    cat: 'diner' }
+  { label: 'Dîner',     slug: 'diner',    cat: 'diner' },
+  { label: 'Collation', slug: 'snack',    cat: 'snack' }
 ];
+
+// Recette ou repas libre correspondant à une case de l'agenda
+function trouverRepas(id) {
+  if (!id) return null;
+  if (typeof id === 'object') id = id.recetteId;
+  if (typeof id === 'string' && id.indexOf('custom_') === 0) {
+    var m = getCustomMeal(id);
+    return m ? { id: id, nom: m.nom || 'Repas libre', emoji: '✨', cat: 'dejeuner', temps: 'Repas libre', ingredients: m.ingredients || [], isMyRecipe: true, libre: true } : null;
+  }
+  return RECETTES.find(function(x) { return x.id === id; }) || null;
+}
 
 const RECETTES_PAR_CAT = {
   'petit-dejeuner': () => RECETTES.filter(r => r.cat === 'petit-dejeuner'),
@@ -910,16 +922,24 @@ function loadState() {
     console.warn('[Flōra] Migration legacy:', e);
   }
 
+  // Chaque donnée est lue séparément : si l'une est abîmée, les autres restent intactes
+  // et une copie de secours de la version illisible est conservée.
+  profile      = lireDonnee('flora_profile');
+  journal      = lireDonnee('flora_journal');
+  agenda       = lireDonnee('flora_agenda');
+  placardItems = lireDonnee('flora_placard');
+  try { isPremium = localStorage.getItem('flora_premium') === 'true'; } catch(e) {}
+}
+
+function lireDonnee(cle) {
+  var brut = null;
   try {
-    profile      = JSON.parse(localStorage.getItem('flora_profile') || '{}');
-    journal      = JSON.parse(localStorage.getItem('flora_journal') || '{}');
-    agenda       = JSON.parse(localStorage.getItem('flora_agenda')  || '{}');
-    placardItems = JSON.parse(localStorage.getItem('flora_placard') || '{}');
-    isPremium    = localStorage.getItem('flora_premium') === 'true';
-  } catch(e) {
-    console.warn('[Flōra] Erreur loadState:', e);
-    profile = {}; journal = {}; agenda = {}; placardItems = {};
-  }
+    brut = localStorage.getItem(cle);
+    var v = JSON.parse(brut || '{}');
+    if (v && typeof v === 'object' && !Array.isArray(v)) return v;
+  } catch(e) { console.error('[Flōra] Donnée illisible : ' + cle, e); }
+  try { if (brut) localStorage.setItem(cle + '_secours', brut); } catch(e) {}
+  return {};
 }
 
 function saveState() {
@@ -1119,7 +1139,7 @@ function askNotificationPermission() {
   if (Notification.permission !== 'denied') {
     // Afficher d'abord un message doux avant la demande système
     const banner = document.createElement('div');
-    banner.style.cssText = 'position:fixed;bottom:80px;left:16px;right:16px;background:var(--green-deep);color:var(--white);border-radius:var(--radius-lg);padding:16px 18px;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.25);';
+    banner.style.cssText = 'position:fixed;bottom:80px;left:16px;right:16px;background:var(--accent-fond);color:var(--white);border-radius:var(--radius-lg);padding:16px 18px;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.25);';
     banner.innerHTML = `
       <div style="font-weight:600;margin-bottom:6px;">🌙 Rappels bien-être</div>
       <div style="font-size:0.82rem;opacity:.85;margin-bottom:12px;">Activez les rappels pour votre journal du soir (uniquement quand l'app est ouverte).</div>
@@ -1293,7 +1313,7 @@ async function doLogin() {
   const msg = document.createElement('div');
   const icon = account.role === 'admin' ? '👑' : account.role === 'beta' ? '🌿' : '✨';
   const roleLabel = account.role === 'admin' ? ' (Admin)' : account.role === 'beta' ? ' (Bêta testeur·se)' : ' Premium';
-  msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--green-deep);color:var(--white);padding:12px 24px;border-radius:99px;font-size:0.88rem;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.25);white-space:nowrap;';
+  msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--accent-fond);color:var(--white);padding:12px 24px;border-radius:99px;font-size:0.88rem;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.25);white-space:nowrap;';
   msg.textContent = icon + ' Bienvenue ' + account.name + ' !' + roleLabel;
   document.body.appendChild(msg);
   setTimeout(function() { msg.remove(); }, 3000);
@@ -1354,21 +1374,9 @@ function initLogin() {
   if (typeof updateTicketBtnVisibility === 'function') {
     updateTicketBtnVisibility();
   }
-  // Application unique du ticket Lidl du 7 mai 2026
-  if (typeof maybeApplyLidlTicket === 'function') {
-    maybeApplyLidlTicket();
-  }
   // Nettoyage doublons Autres achats (one-shot)
   if (typeof cleanAutresAchatsDuplicatesOnce === 'function') {
     cleanAutresAchatsDuplicatesOnce();
-  }
-  // Application ticket La Fourche du 9 mai 2026 (one-shot)
-  if (typeof applyLaFourcheTicketMay9_2026Once === 'function') {
-    applyLaFourcheTicketMay9_2026Once();
-  }
-  // Injection planning 12-18 mai 2026 (one-shot)
-  if (typeof applyPlanningMay12_2026Once === 'function') {
-    applyPlanningMay12_2026Once();
   }
   // Injection 14 recettes Ketty v1 (one-shot)
   if (typeof injectKettyRecettesV1Once === 'function') {
@@ -1813,6 +1821,10 @@ function loadPlacardCustom() {
   } catch (e) {
     floraPlacardCustom = {};
   }
+  // Catégories ajoutées (ex. ticket de courses) : les retrouver après rechargement
+  Object.keys(floraPlacardCustom || {}).forEach(function(cat) {
+    if (!PLACARD_CATEGORIES[cat]) PLACARD_CATEGORIES[cat] = [];
+  });
 }
 
 function savePlacardCustom() {
@@ -1839,7 +1851,7 @@ function renderPlacard() {
     var cat = entry[0];
     var items = entry[1].slice(); // copie
     var customItems = floraPlacardCustom[cat] || [];
-    var allItems = items.concat(customItems);
+    var allItems = items.concat(customItems).filter(function(x, i, t) { return t.indexOf(x) === i; });
 
     var itemsHTML = allItems.map(function(item) {
       var isCustom = customItems.indexOf(item) >= 0;
@@ -2726,7 +2738,7 @@ function filterRecettesByPlacard() {
 
   setTimeout(() => {
     const msg = document.createElement('div');
-    msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--green-deep);color:var(--white);padding:10px 18px;border-radius:99px;font-size:0.82rem;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.2);white-space:nowrap;';
+    msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--accent-fond);color:var(--white);padding:10px 18px;border-radius:99px;font-size:0.82rem;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.2);white-space:nowrap;';
     msg.textContent = `🗄️ ${matching.length} recette${matching.length > 1 ? 's' : ''} avec votre placard`;
     document.body.appendChild(msg);
     setTimeout(() => msg.remove(), 3000);
@@ -2930,7 +2942,7 @@ function importBatchToAgenda() {
   showPage('agenda');
 
   const msg = document.createElement('div');
-  msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--green-deep);color:var(--white);padding:10px 20px;border-radius:99px;font-size:0.85rem;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.2);';
+  msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--accent-fond);color:var(--white);padding:10px 20px;border-radius:99px;font-size:0.85rem;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.2);';
   msg.textContent = '✅ Semaine batch importée dans l\'agenda !';
   document.body.appendChild(msg);
   setTimeout(() => msg.remove(), 2500);
@@ -3044,7 +3056,7 @@ function showPage(page) {
   try {
     if (page === 'accueil')    { updateDashboard(); }
     if (page === 'journal')    { setJournalDate(); loadJournalEntry(); renderJournalToday(); }
-    if (page === 'recettes')   renderRecettes();
+    if (page === 'recettes' && _recettesCle !== recettesCle()) renderRecettes();
     if (page === 'agenda')     renderAgenda();
     if (page === 'profil')     { loadProfil(); if (typeof checkBadges === 'function') checkBadges(true); if (typeof updateMyRecipesSummary === 'function') updateMyRecipesSummary(); }
     if (page === 'badges' && typeof renderBadges === 'function')           renderBadges();
@@ -3107,7 +3119,7 @@ function updateDashboard() {
     const repas = [];
     Object.entries(agenda[today]).forEach(function(entry) {
       const recId = entry[1];
-      const rec = RECETTES.find(function(r) { return r.id === recId; });
+      const rec = trouverRepas(recId);
       if (rec) repas.push(rec.emoji + ' ' + (rec.nom || '').split('-')[0].trim());
     });
     if (repas.length) {
@@ -3185,9 +3197,7 @@ function renderTodayMeals() {
   if (entry) {
     slots.forEach(function(slot) {
       var v = entry[slot.key];
-      var rId = (typeof v === 'number') ? v : (v && v.recetteId);
-      if (!rId) return;
-      var r = RECETTES.find(function(x) { return x.id === rId; });
+      var r = trouverRepas(v);
       if (!r) return;
       items.push({ slot: slot, recette: r });
     });
@@ -3206,12 +3216,12 @@ function renderTodayMeals() {
   items.forEach(function(it) {
     var r = it.recette;
     var locked = r.premium && !isPremium;
-    var fnCall = locked ? 'openRecettePreview(' + r.id + ')' : 'openRecette(' + r.id + ')';
+    var fnCall = r.libre ? 'showPage(\'agenda\')' : locked ? 'openRecettePreview(' + r.id + ')' : 'openRecette(' + r.id + ')';
     html += '<div class="today-meal-item" onclick="' + fnCall + '">';
     html +=   '<div class="today-meal-emoji">' + recetteVisuel(r) + '</div>';
     html +=   '<div class="today-meal-info">';
     html +=     '<div class="today-meal-slot">' + it.slot.emoji + ' ' + it.slot.label + '</div>';
-    html +=     '<div class="today-meal-name">' + r.nom + '</div>';
+    html +=     '<div class="today-meal-name">' + escapeHtml(r.nom) + '</div>';
     html +=     '<div class="today-meal-meta">⏱ ' + r.temps + (r.calories ? ' · ' + r.calories + ' kcal' : '') + '</div>';
     html +=   '</div>';
     html +=   '<div class="today-meal-arrow">›</div>';
@@ -3695,22 +3705,22 @@ function renderJournalToday() {
   const cyclesHTML = _journalCycles.map((c, i) => {
     const dur = fmtMin(cycleDuration(c.couche, c.leve));
     return (
-      '<div style="background:#f7f3ee;border:1.5px solid #ede8e0;border-radius:14px;padding:14px 16px;margin-bottom:10px;">' +
-        '<div style="font-size:0.82rem;font-weight:600;color:#2d4a3e;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;">' +
+      '<div style="background:var(--cream);border:1.5px solid var(--cream-dark);border-radius:14px;padding:14px 16px;margin-bottom:10px;">' +
+        '<div style="font-size:0.82rem;font-weight:600;color:var(--text-dark);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;">' +
           '<span>🌙 Cycle ' + (i+1) + '</span>' +
-          (_journalCycles.length > 1 ? '<button onclick="removeJCycle(' + i + ')" style="background:none;border:none;color:#8a9e96;font-size:1rem;cursor:pointer;padding:0 4px;line-height:1;">✕</button>' : '') +
+          (_journalCycles.length > 1 ? '<button onclick="removeJCycle(' + i + ')" aria-label="Supprimer ce cycle" style="background:none;border:none;color:var(--text-light);font-size:1rem;cursor:pointer;padding:0 4px;line-height:1;">✕</button>' : '') +
         '</div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">' +
           '<div>' +
-            '<label style="font-size:0.7rem;color:#8a9e96;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:5px;">Couché</label>' +
-            '<select onchange="updateJCycle(' + i + ',\'couche\',this.value)" style="width:100%;padding:10px 12px;border:1.5px solid #ede8e0;border-radius:14px;font-size:1rem;font-weight:600;color:#2d4a3e;background:#fff;cursor:pointer;outline:none;font-family:DM Sans,sans-serif;">' + timeOpts(c.couche) + '</select>' +
+            '<label style="font-size:0.7rem;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:5px;">Couché</label>' +
+            '<select onchange="updateJCycle(' + i + ',\'couche\',this.value)" aria-label="Heure du coucher" style="width:100%;padding:10px 12px;border:1.5px solid var(--cream-dark);border-radius:14px;font-size:1rem;font-weight:600;color:var(--text-dark);background:var(--white);cursor:pointer;outline:none;font-family:var(--font-body);">' + timeOpts(c.couche) + '</select>' +
           '</div>' +
           '<div>' +
-            '<label style="font-size:0.7rem;color:#8a9e96;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:5px;">Levé</label>' +
-            '<select onchange="updateJCycle(' + i + ',\'leve\',this.value)" style="width:100%;padding:10px 12px;border:1.5px solid #ede8e0;border-radius:14px;font-size:1rem;font-weight:600;color:#2d4a3e;background:#fff;cursor:pointer;outline:none;font-family:DM Sans,sans-serif;">' + timeOpts(c.leve) + '</select>' +
+            '<label style="font-size:0.7rem;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:5px;">Levé</label>' +
+            '<select onchange="updateJCycle(' + i + ',\'leve\',this.value)" aria-label="Heure du lever" style="width:100%;padding:10px 12px;border:1.5px solid var(--cream-dark);border-radius:14px;font-size:1rem;font-weight:600;color:var(--text-dark);background:var(--white);cursor:pointer;outline:none;font-family:var(--font-body);">' + timeOpts(c.leve) + '</select>' +
           '</div>' +
         '</div>' +
-        '<div style="text-align:center;font-size:0.95rem;color:#3d6b58;font-weight:700;margin-top:10px;font-family:Playfair Display,serif;">⏱ ' + dur + '</div>' +
+        '<div style="text-align:center;font-size:0.95rem;color:var(--accent);font-weight:700;margin-top:10px;font-family:var(--font-display);">⏱ ' + dur + '</div>' +
       '</div>'
     );
   }).join('');
@@ -3734,7 +3744,7 @@ function renderJournalToday() {
   // Étoiles
   const starsHTML = [1,2,3,4,5].map(n => {
     const active = n <= _journalQualite;
-    return '<span onclick="setJStars(' + n + ')" style="font-size:2.2rem;cursor:pointer;color:' + (active ? '#f0b429' : '#ede8e0') + ';user-select:none;line-height:1;transition:color 0.15s;">★</span>';
+    return '<span onclick="setJStars(' + n + ')" style="font-size:2.2rem;cursor:pointer;color:' + (active ? '#f0b429' : 'var(--cream-dark)') + ';user-select:none;line-height:1;transition:color 0.15s;">★</span>';
   }).join('');
 
   // Humeur
@@ -3748,9 +3758,9 @@ function renderJournalToday() {
   ];
   const moodsHTML = moods.map(m => {
     const sel = _journalMood === m.v;
-    return '<button onclick="setJMood(\'' + m.v + '\')" style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px;background:' + (sel ? '#c8e6d4' : '#f7f3ee') + ';border:2px solid ' + (sel ? '#3d6b58' : '#ede8e0') + ';border-radius:14px;cursor:pointer;font-size:1.5rem;transition:all 0.18s;">' +
+    return '<button onclick="setJMood(\'' + m.v + '\')" style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px;background:' + (sel ? 'var(--selection)' : 'var(--cream)') + ';border:2px solid ' + (sel ? 'var(--accent)' : 'var(--cream-dark)') + ';border-radius:14px;cursor:pointer;font-size:1.5rem;transition:all 0.18s;">' +
       m.e +
-      '<span style="font-size:0.7rem;color:' + (sel ? '#2d4a3e' : '#4a5e54') + ';font-weight:' + (sel ? '600' : '500') + ';font-family:DM Sans,sans-serif;">' + m.l + '</span>' +
+      '<span style="font-size:0.7rem;color:' + (sel ? 'var(--text-dark)' : 'var(--text-mid)') + ';font-weight:' + (sel ? '600' : '500') + ';font-family:var(--font-body);">' + m.l + '</span>' +
     '</button>';
   }).join('');
 
@@ -3773,8 +3783,8 @@ function renderJournalToday() {
 
   // Douleurs
   function douleurLabel(v) {
-    if (v === 0) return { label: 'Aucune douleur', color: '#3d6b58' };
-    if (v <= 3) return { label: 'Légère', color: '#3d6b58' };
+    if (v === 0) return { label: 'Aucune douleur', color: 'var(--accent)' };
+    if (v <= 3) return { label: 'Légère', color: 'var(--accent)' };
     if (v <= 6) return { label: 'Modérée', color: '#d97706' };
     if (v <= 8) return { label: 'Intense', color: '#d97706' };
     return { label: 'Insupportable', color: '#c0614a' };
@@ -3790,17 +3800,17 @@ function renderJournalToday() {
     const v = _journalDouleurs[d.key] || 0;
     const dl = douleurLabel(v);
     const isLast = i === douleursDef.length - 1;
-    return '<div style="padding:14px 0;' + (isLast ? '' : 'border-bottom:1px solid #ede8e0;') + '">' +
+    return '<div style="padding:14px 0;' + (isLast ? '' : 'border-bottom:1px solid var(--cream-dark);') + '">' +
       '<div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;">' +
         '<span style="font-size:1.2rem;margin-top:2px;flex-shrink:0;">' + d.icon + '</span>' +
         '<div>' +
-          '<div style="font-weight:600;font-size:0.88rem;color:#1e2d26;">' + d.label + '</div>' +
-          '<div style="font-size:0.68rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:2px;">' + d.sub + '</div>' +
+          '<div style="font-weight:600;font-size:0.88rem;color:var(--text-dark);">' + d.label + '</div>' +
+          '<div style="font-size:0.68rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:2px;">' + d.sub + '</div>' +
         '</div>' +
       '</div>' +
-      '<div class="douleur-label-' + d.key + '" data-douleur-label="' + d.key + '" style="text-align:center;font-family:Playfair Display,serif;font-size:1.1rem;font-weight:600;margin:8px 0;color:' + dl.color + ';">' + v + ' — ' + dl.label + '</div>' +
+      '<div class="douleur-label-' + d.key + '" data-douleur-label="' + d.key + '" style="text-align:center;font-family:var(--font-display);font-size:1.1rem;font-weight:600;margin:8px 0;color:' + dl.color + ';">' + v + ' — ' + dl.label + '</div>' +
       '<input type="range" min="0" max="10" step="1" value="' + v + '" aria-label="Douleur ' + d.label + '" aria-valuetext="' + v + ' sur 10, ' + dl.label + '" oninput="updateJDouleur(\'' + d.key + '\',this.value)" style="width:100%;height:8px;border-radius:99px;background:linear-gradient(to right,#4caf50 0%,#ff9800 50%,#f44336 100%);outline:none;cursor:pointer;-webkit-appearance:none;appearance:none;" class="slider-douleur-j">' +
-      '<div style="display:flex;justify-content:space-between;font-size:0.68rem;color:#8a9e96;margin-top:5px;">' +
+      '<div style="display:flex;justify-content:space-between;font-size:0.68rem;color:var(--text-light);margin-top:5px;">' +
         '<span>0 · Aucune</span><span>5 · Modérée</span><span>10 · Insupportable</span>' +
       '</div>' +
     '</div>';
@@ -3810,13 +3820,13 @@ function renderJournalToday() {
   const medsList = ['Tramadol','Lyrica','Fer','Magnésium','Autre'];
   const medsHTML = medsList.map(m => {
     const active = _journalMeds.includes(m);
-    return '<span onclick="toggleJMed(\'' + m + '\')" style="padding:6px 14px;border-radius:99px;background:' + (active ? '#2d4a3e' : '#f7f3ee') + ';border:1.5px solid ' + (active ? '#2d4a3e' : '#ede8e0') + ';font-size:0.82rem;color:' + (active ? '#fff' : '#4a5e54') + ';cursor:pointer;user-select:none;">' + m + '</span>';
+    return '<span onclick="toggleJMed(\'' + m + '\')" style="padding:6px 14px;border-radius:99px;background:' + (active ? 'var(--accent-fond)' : 'var(--cream)') + ';border:1.5px solid ' + (active ? 'var(--accent-fond)' : 'var(--cream-dark)') + ';font-size:0.82rem;color:' + (active ? 'var(--texte-sur-fond)' : 'var(--text-mid)') + ';cursor:pointer;user-select:none;">' + m + '</span>';
   }).join('');
 
   const rituelsList = ['Infusion','Lait d\'or','Étirements','Lecture','Méditation'];
   const rituelsHTML = rituelsList.map(r => {
     const active = _journalRituels.includes(r);
-    return '<span onclick="toggleJRituel(\'' + r + '\')" style="padding:6px 14px;border-radius:99px;background:' + (active ? '#2d4a3e' : '#f7f3ee') + ';border:1.5px solid ' + (active ? '#2d4a3e' : '#ede8e0') + ';font-size:0.82rem;color:' + (active ? '#fff' : '#4a5e54') + ';cursor:pointer;user-select:none;">' + r + '</span>';
+    return '<span onclick="toggleJRituel(\'' + r + '\')" style="padding:6px 14px;border-radius:99px;background:' + (active ? 'var(--accent-fond)' : 'var(--cream)') + ';border:1.5px solid ' + (active ? 'var(--accent-fond)' : 'var(--cream-dark)') + ';font-size:0.82rem;color:' + (active ? 'var(--texte-sur-fond)' : 'var(--text-mid)') + ';cursor:pointer;user-select:none;">' + r + '</span>';
   }).join('');
 
   // Construire le HTML final
@@ -3830,38 +3840,38 @@ function renderJournalToday() {
     // CYCLES
     '<div class="journal-block">' +
       '<div class="jblock-title">🌙 Cycles de sommeil</div>' +
-      '<p style="font-size:0.78rem;color:#8a9e96;margin:-8px 0 12px;font-style:italic;">Ajoutez autant de cycles que nécessaire</p>' +
+      '<p style="font-size:0.78rem;color:var(--text-light);margin:-8px 0 12px;font-style:italic;">Ajoutez autant de cycles que nécessaire</p>' +
       (_journalCyclesDefaut
         ? '<div style="background:var(--cream-dark);color:var(--text-mid);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:0.82rem;line-height:1.45;">Horaires pas encore notés : change les heures ci-dessous, sinon cette nuit restera « non notée ».<br>' +
-          '<button onclick="confirmerHorairesNuit()" style="margin-top:8px;padding:8px 14px;border:none;border-radius:99px;background:var(--green-deep);color:#fffdf3;font-size:0.8rem;cursor:pointer;">✓ J\'ai vraiment dormi de 23 h à 7 h</button></div>'
+          '<button onclick="confirmerHorairesNuit()" style="margin-top:8px;padding:8px 14px;border:none;border-radius:99px;background:var(--accent-fond);color:#fffdf3;font-size:0.8rem;cursor:pointer;">✓ J\'ai vraiment dormi de 23 h à 7 h</button></div>'
         : '') +
       cyclesHTML +
-      '<button onclick="addJCycle()" style="width:100%;border:2px dashed #ede8e0;background:transparent;color:#8a9e96;border-radius:14px;padding:12px;font-size:0.88rem;cursor:pointer;margin:4px 0 16px;font-family:DM Sans,sans-serif;">+ Ajouter un cycle</button>' +
+      '<button onclick="addJCycle()" style="width:100%;border:2px dashed var(--cream-dark);background:transparent;color:var(--text-light);border-radius:14px;padding:12px;font-size:0.88rem;cursor:pointer;margin:4px 0 16px;font-family:var(--font-body);">+ Ajouter un cycle</button>' +
       // Totaux
-      '<div style="background:#f7f3ee;border-radius:14px;overflow:hidden;border:1px solid #ede8e0;">' +
-        '<div style="display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid #ede8e0;font-size:0.83rem;">' +
+      '<div style="background:var(--cream);border-radius:14px;overflow:hidden;border:1px solid var(--cream-dark);">' +
+        '<div style="display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--cream-dark);font-size:0.83rem;">' +
           '<span style="font-size:1rem;width:22px;">😴</span>' +
-          '<span style="flex:1;color:#4a5e54;">Sommeil total cumulé</span>' +
-          '<span style="font-weight:700;color:#3d6b58;font-family:Playfair Display,serif;font-size:0.95rem;">' + fmtMin(totalSleep) + '</span>' +
+          '<span style="flex:1;color:var(--text-mid);">Sommeil total cumulé</span>' +
+          '<span style="font-weight:700;color:var(--accent);font-family:var(--font-display);font-size:0.95rem;">' + fmtMin(totalSleep) + '</span>' +
         '</div>' +
-        '<div style="display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid #ede8e0;font-size:0.83rem;">' +
+        '<div style="display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--cream-dark);font-size:0.83rem;">' +
           '<span style="font-size:1rem;width:22px;">🛏</span>' +
-          '<span style="flex:1;color:#4a5e54;">Temps total au lit</span>' +
-          '<span style="font-weight:700;color:#1e2d26;font-size:0.9rem;">' + bedTimeStr + '</span>' +
+          '<span style="flex:1;color:var(--text-mid);">Temps total au lit</span>' +
+          '<span style="font-weight:700;color:var(--text-dark);font-size:0.9rem;">' + bedTimeStr + '</span>' +
         '</div>' +
         '<div style="display:flex;align-items:center;gap:8px;padding:9px 14px;font-size:0.83rem;">' +
           '<span style="font-size:1rem;width:22px;">🚶</span>' +
-          '<span style="flex:1;color:#4a5e54;">Nombre de levers</span>' +
-          '<span style="font-weight:700;color:#1e2d26;font-size:0.9rem;">' + _journalLevers + 'x</span>' +
+          '<span style="flex:1;color:var(--text-mid);">Nombre de levers</span>' +
+          '<span style="font-weight:700;color:var(--text-dark);font-size:0.9rem;">' + _journalLevers + 'x</span>' +
         '</div>' +
       '</div>' +
       // Levers nocturnes
-      '<div style="margin-top:14px;padding-top:14px;border-top:1px solid #ede8e0;">' +
-        '<div style="font-size:0.8rem;font-weight:600;color:#4a5e54;margin-bottom:8px;">🚶 Levers nocturnes</div>' +
+      '<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--cream-dark);">' +
+        '<div style="font-size:0.8rem;font-weight:600;color:var(--text-mid);margin-bottom:8px;">🚶 Levers nocturnes</div>' +
         '<div style="display:flex;align-items:center;gap:12px;">' +
-          '<button onclick="changeJLevers(-1)" style="width:36px;height:36px;border-radius:50%;background:#ede8e0;border:none;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">−</button>' +
-          '<span style="font-size:1.1rem;font-weight:700;color:#2d4a3e;min-width:28px;text-align:center;">' + _journalLevers + '</span>' +
-          '<button onclick="changeJLevers(1)" style="width:36px;height:36px;border-radius:50%;background:#ede8e0;border:none;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">+</button>' +
+          '<button onclick="changeJLevers(-1)" aria-label="Un lever de moins" style="width:36px;height:36px;border-radius:50%;background:var(--cream-dark);border:none;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">−</button>' +
+          '<span style="font-size:1.1rem;font-weight:700;color:var(--text-dark);min-width:28px;text-align:center;">' + _journalLevers + '</span>' +
+          '<button onclick="changeJLevers(1)" aria-label="Un lever de plus" style="width:36px;height:36px;border-radius:50%;background:var(--cream-dark);border:none;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">+</button>' +
         '</div>' +
       '</div>' +
     '</div>' +
@@ -3870,7 +3880,7 @@ function renderJournalToday() {
     '<div class="journal-block">' +
       '<div class="jblock-title">⭐ Qualité globale de la nuit</div>' +
       '<div style="display:flex;gap:10px;justify-content:center;margin:12px 0 6px;">' + starsHTML + '</div>' +
-      '<div style="display:flex;justify-content:space-between;font-size:0.72rem;color:#8a9e96;margin-top:4px;padding:0 4px;">' +
+      '<div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-light);margin-top:4px;padding:0 4px;">' +
         '<span>Très mauvaise</span><span>Moyenne</span><span>Excellente</span>' +
       '</div>' +
     '</div>' +
@@ -3883,9 +3893,9 @@ function renderJournalToday() {
 
     // SIESTE
     '<div class="journal-block">' +
-      '<div class="jblock-title">☀️ Sieste <span style="font-size:0.75rem;color:#8a9e96;font-weight:400;">(week-end & vacances)</span></div>' +
+      '<div class="jblock-title">☀️ Sieste <span style="font-size:0.75rem;color:var(--text-light);font-weight:400;">(week-end & vacances)</span></div>' +
       '<select onchange="updateJSieste(this.value)" class="field">' + siesteOpts + '</select>' +
-      '<div style="font-size:0.8rem;color:#8a9e96;font-style:italic;margin-top:6px;">' + siesteInfo + '</div>' +
+      '<div style="font-size:0.8rem;color:var(--text-light);font-style:italic;margin-top:6px;">' + siesteInfo + '</div>' +
     '</div>' +
 
     // DOULEURS
@@ -3989,8 +3999,8 @@ function updateJDouleur(key, val) {
 
   // Calcul label/couleur (même logique que dans renderJournalToday)
   let label, color;
-  if (v === 0)       { label = 'Aucune douleur'; color = '#3d6b58'; }
-  else if (v <= 3)   { label = 'Légère';         color = '#3d6b58'; }
+  if (v === 0)       { label = 'Aucune douleur'; color = 'var(--accent)'; }
+  else if (v <= 3)   { label = 'Légère';         color = 'var(--accent)'; }
   else if (v <= 6)   { label = 'Modérée';        color = '#d97706'; }
   else if (v <= 8)   { label = 'Intense';        color = '#d97706'; }
   else               { label = 'Insupportable';  color = '#c0614a'; }
@@ -4145,7 +4155,7 @@ function renderJournalStats() {
         const labels = ['14 nuits','Mensuel','Comparatif'];
         const val = p === 'compare' ? 'compare' : parseInt(p);
         const active = _statsPeriod === val;
-        return '<button onclick="setJStatsPeriod(\'' + p + '\')" style="flex:1;padding:9px 4px;border:1.5px solid #ede8e0;border-radius:14px;background:' + (active ? '#2d4a3e' : '#fff') + ';font-size:0.82rem;color:' + (active ? '#fff' : '#4a5e54') + ';cursor:pointer;font-family:DM Sans,sans-serif;font-weight:' + (active ? '600' : '400') + ';">' + labels[i] + '</button>';
+        return '<button onclick="setJStatsPeriod(\'' + p + '\')" style="flex:1;padding:9px 4px;border:1.5px solid var(--cream-dark);border-radius:14px;background:' + (active ? 'var(--accent-fond)' : 'var(--white)') + ';font-size:0.82rem;color:' + (active ? 'var(--texte-sur-fond)' : 'var(--text-mid)') + ';cursor:pointer;font-family:var(--font-body);font-weight:' + (active ? '600' : '400') + ';">' + labels[i] + '</button>';
       }).join('') +
     '</div>'
   );
@@ -4184,15 +4194,9 @@ function renderJournalStats() {
   const moodCount = {};
   moods.forEach(m => moodCount[m] = (moodCount[m] || 0) + 1);
   const sortedMoods = Object.entries(moodCount).sort((a,b) => b[1] - a[1]);
-  const topMood = sortedMoods.length ? moodEmoji[sortedMoods[0][0]] : '—';
+  const topMood = (sortedMoods.length && moodEmoji[sortedMoods[0][0]]) || '—';
 
-  const fmtH = m => {
-    if (!m) return '—';
-    const h = Math.floor(m / 60);
-    const min = Math.round(m % 60);
-    if (min === 0) return h + 'h';
-    return h + '.' + Math.round(min/6) + 'h';
-  };
+  const fmtH = m => fmtMin(m === null ? 0 : Math.round(m));
 
   const stars = avg => {
     if (!avg) return '—';
@@ -4203,71 +4207,71 @@ function renderJournalStats() {
   container.innerHTML = tabsHTML +
 
     // Sommeil
-    '<div style="background:#fff;border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(45,74,62,0.12);">' +
-      '<div style="font-size:0.72rem;font-weight:700;color:#8a9e96;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:12px;">😴 Sommeil</div>' +
+    '<div style="background:var(--white);border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(45,74,62,0.12);">' +
+      '<div style="font-size:0.72rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:12px;">😴 Sommeil</div>' +
       '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;">' +
-        '<div style="background:#f7f3ee;border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:Playfair Display,serif;font-size:1.25rem;font-weight:600;color:#2d4a3e;">' + fmtH(avgSleep) + '</div>' +
-          '<div style="font-size:0.62rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">DURÉE<br>MOYENNE</div>' +
+        '<div style="background:var(--cream);border-radius:14px;padding:12px 8px;text-align:center;">' +
+          '<div style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:var(--text-dark);">' + fmtH(avgSleep) + '</div>' +
+          '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">DURÉE<br>MOYENNE</div>' +
         '</div>' +
-        '<div style="background:#f7f3ee;border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:Playfair Display,serif;font-size:1rem;font-weight:600;color:#f0b429;">' + stars(avgQualite) + '</div>' +
-          '<div style="font-size:0.62rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">QUALITÉ ⭐</div>' +
+        '<div style="background:var(--cream);border-radius:14px;padding:12px 8px;text-align:center;">' +
+          '<div style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:#f0b429;">' + stars(avgQualite) + '</div>' +
+          '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">QUALITÉ ⭐</div>' +
         '</div>' +
-        '<div style="background:#f7f3ee;border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:Playfair Display,serif;font-size:1.25rem;font-weight:600;color:#2d4a3e;">' + (avgLevers === null ? '—' : avgLevers.toFixed(1) + 'x') + '</div>' +
-          '<div style="font-size:0.62rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">LEVERS /<br>NUIT</div>' +
+        '<div style="background:var(--cream);border-radius:14px;padding:12px 8px;text-align:center;">' +
+          '<div style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:var(--text-dark);">' + (avgLevers === null ? '—' : avgLevers.toFixed(1) + 'x') + '</div>' +
+          '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">LEVERS /<br>NUIT</div>' +
         '</div>' +
       '</div>' +
-      '<div style="background:#f7f3ee;border-radius:14px;padding:10px 16px;text-align:center;">' +
-        '<div style="font-family:Playfair Display,serif;font-size:1.25rem;font-weight:600;color:#2d4a3e;">' + Math.round(avgSieste) + ' min</div>' +
-        '<div style="font-size:0.62rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">SIESTE MOY. 💤</div>' +
+      '<div style="background:var(--cream);border-radius:14px;padding:10px 16px;text-align:center;">' +
+        '<div style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:var(--text-dark);">' + Math.round(avgSieste) + ' min</div>' +
+        '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">SIESTE MOY. 💤</div>' +
       '</div>' +
     '</div>' +
 
     // Douleurs
-    '<div style="background:#fff;border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(45,74,62,0.12);border:1px solid rgba(192,97,74,0.15);">' +
-      '<div style="font-size:0.72rem;font-weight:700;color:#8a9e96;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:12px;">🦵 Douleurs SJSR</div>' +
+    '<div style="background:var(--white);border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(45,74,62,0.12);border:1px solid rgba(192,97,74,0.15);">' +
+      '<div style="font-size:0.72rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:12px;">🦵 Douleurs SJSR</div>' +
       '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;">' +
         '<div style="background:#fef6f4;border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:Playfair Display,serif;font-size:1.25rem;font-weight:600;color:#c0614a;">' + fmtD(avgDR) + '</div>' +
-          '<div style="font-size:0.62rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">🌅 AU<br>RÉVEIL</div>' +
+          '<div style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:#c0614a;">' + fmtD(avgDR) + '</div>' +
+          '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">🌅 AU<br>RÉVEIL</div>' +
         '</div>' +
         '<div style="background:#fef6f4;border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:Playfair Display,serif;font-size:1.25rem;font-weight:600;color:#c0614a;">' + fmtD(avgDJ) + '</div>' +
-          '<div style="font-size:0.62rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">☀️ EN<br>JOURNÉE</div>' +
+          '<div style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:#c0614a;">' + fmtD(avgDJ) + '</div>' +
+          '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">☀️ EN<br>JOURNÉE</div>' +
         '</div>' +
         '<div style="background:#fef6f4;border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:Playfair Display,serif;font-size:1.25rem;font-weight:600;color:#c0614a;">' + fmtD(avgDN) + '</div>' +
-          '<div style="font-size:0.62rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">🌙 LA<br>NUIT</div>' +
+          '<div style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:#c0614a;">' + fmtD(avgDN) + '</div>' +
+          '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">🌙 LA<br>NUIT</div>' +
         '</div>' +
       '</div>' +
       '<div style="background:#fef6f4;border-radius:14px;padding:10px 16px;text-align:center;">' +
-        '<div style="font-family:Playfair Display,serif;font-size:1.25rem;font-weight:600;color:#c0614a;">' + fmtD(avgDG) + '</div>' +
-        '<div style="font-size:0.62rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">📊 MOYENNE GLOBALE</div>' +
+        '<div style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:#c0614a;">' + fmtD(avgDG) + '</div>' +
+        '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">📊 MOYENNE GLOBALE</div>' +
       '</div>' +
     '</div>' +
 
     // Bien-être
-    '<div style="background:#fff;border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(45,74,62,0.12);">' +
-      '<div style="font-size:0.72rem;font-weight:700;color:#8a9e96;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:12px;">✨ RESSENTI & BIEN-ÊTRE</div>' +
+    '<div style="background:var(--white);border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(45,74,62,0.12);">' +
+      '<div style="font-size:0.72rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:12px;">✨ RESSENTI & BIEN-ÊTRE</div>' +
       '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">' +
-        '<div style="background:#f7f3ee;border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:Playfair Display,serif;font-size:1.25rem;font-weight:600;color:#3d6b58;">' + fmtH(bestNight) + '</div>' +
-          '<div style="font-size:0.62rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">MEILLEURE<br>NUIT</div>' +
+        '<div style="background:var(--cream);border-radius:14px;padding:12px 8px;text-align:center;">' +
+          '<div style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:var(--accent);">' + fmtH(bestNight) + '</div>' +
+          '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">MEILLEURE<br>NUIT</div>' +
         '</div>' +
-        '<div style="background:#f7f3ee;border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:Playfair Display,serif;font-size:1.25rem;font-weight:600;color:#3d6b58;">' + goodNights + '</div>' +
-          '<div style="font-size:0.62rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">NUITS<br>≥ 7H ✅</div>' +
+        '<div style="background:var(--cream);border-radius:14px;padding:12px 8px;text-align:center;">' +
+          '<div style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:var(--accent);">' + goodNights + '</div>' +
+          '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">NUITS<br>≥ 7H ✅</div>' +
         '</div>' +
-        '<div style="background:#f7f3ee;border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:Playfair Display,serif;font-size:1.6rem;font-weight:600;">' + topMood + '</div>' +
-          '<div style="font-size:0.62rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">HUMEUR<br>RÉVEIL</div>' +
+        '<div style="background:var(--cream);border-radius:14px;padding:12px 8px;text-align:center;">' +
+          '<div style="font-family:var(--font-display);font-size:1.6rem;font-weight:600;">' + topMood + '</div>' +
+          '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">HUMEUR<br>RÉVEIL</div>' +
         '</div>' +
       '</div>' +
     '</div>' +
 
-    '<div style="font-size:0.75rem;color:#8a9e96;text-align:center;padding:8px 0;">' +
+    '<div style="font-size:0.75rem;color:var(--text-light);text-align:center;padding:8px 0;">' +
       n + ' entrée' + (n > 1 ? 's' : '') + ' sur ' + days + ' jours' +
     '</div>' +
     
@@ -4275,8 +4279,8 @@ function renderJournalStats() {
     '<button onclick="showPage(\'insights\')" class="insights-cta-btn">' +
       '<span style="font-size:1.4rem;">📊</span>' +
       '<span style="flex:1;text-align:left;padding:0 12px;">' +
-        '<span style="display:block;font-weight:600;font-size:0.95rem;color:#2d4a3e;">Voir mes insights complets</span>' +
-        '<span style="display:block;font-size:0.78rem;color:#4a5e54;margin-top:2px;">Corrélations alimentation ↔ symptômes</span>' +
+        '<span style="display:block;font-weight:600;font-size:0.95rem;color:var(--text-dark);">Voir mes insights complets</span>' +
+        '<span style="display:block;font-size:0.78rem;color:var(--text-mid);margin-top:2px;">Corrélations alimentation ↔ symptômes</span>' +
       '</span>' +
       '<span style="font-size:1.2rem;color:#a0735c;">›</span>' +
     '</button>';
@@ -4389,17 +4393,17 @@ function renderJournalCalendar() {
   var html = '';
 
   // Header navigation mois
-  html += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 2px 8px rgba(45,74,62,0.08);">';
-  html +=   '<button onclick="changeJournalCalendarMonth(-1)" style="background:none;border:none;font-size:1.4rem;color:#3d6b58;cursor:pointer;padding:4px 10px;" aria-label="Mois précédent">‹</button>';
-  html +=   '<div style="font-family:Playfair Display,Georgia,serif;font-size:1.05rem;font-weight:600;color:#2d4a3e;text-transform:capitalize;">' + monthLabel + '</div>';
-  html +=   '<button onclick="changeJournalCalendarMonth(1)" style="background:none;border:none;font-size:1.4rem;color:#3d6b58;cursor:pointer;padding:4px 10px;" aria-label="Mois suivant">›</button>';
+  html += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;background:var(--white);border-radius:14px;padding:10px 14px;box-shadow:0 2px 8px rgba(45,74,62,0.08);">';
+  html +=   '<button onclick="changeJournalCalendarMonth(-1)" style="background:none;border:none;font-size:1.4rem;color:var(--accent);cursor:pointer;padding:4px 10px;" aria-label="Mois précédent">‹</button>';
+  html +=   '<div style="font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:var(--text-dark);text-transform:capitalize;">' + monthLabel + '</div>';
+  html +=   '<button onclick="changeJournalCalendarMonth(1)" style="background:none;border:none;font-size:1.4rem;color:var(--accent);cursor:pointer;padding:4px 10px;" aria-label="Mois suivant">›</button>';
   html += '</div>';
 
   // En-têtes jours de la semaine
   var jours = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
   html += '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px;">';
   jours.forEach(function(j) {
-    html += '<div style="text-align:center;font-size:0.7rem;font-weight:700;color:#8a9e96;text-transform:uppercase;letter-spacing:0.05em;padding:4px 0;">' + j + '</div>';
+    html += '<div style="text-align:center;font-size:0.7rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;padding:4px 0;">' + j + '</div>';
   });
   html += '</div>';
 
@@ -4455,7 +4459,7 @@ function renderJournalCalendar() {
   html += '</div>';
 
   // Légende couleurs
-  html += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:10px 12px;background:#fff;border-radius:12px;font-size:0.72rem;color:#4a5e54;">';
+  html += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:10px 12px;background:var(--white);border-radius:12px;font-size:0.72rem;color:var(--text-mid);">';
   var legende = [
     { c: '#dcefe0', b: '#a8cfb1', label: 'Bon' },
     { c: '#f3e9c8', b: '#d9c97f', label: 'Correct' },
@@ -4472,25 +4476,25 @@ function renderJournalCalendar() {
   html += '</div>';
 
   // Stats du mois
-  html += '<div style="margin-top:14px;background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(45,74,62,0.08);">';
-  html +=   '<div style="font-size:0.72rem;font-weight:700;color:#8a9e96;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Bilan du mois</div>';
+  html += '<div style="margin-top:14px;background:var(--white);border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(45,74,62,0.08);">';
+  html +=   '<div style="font-size:0.72rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Bilan du mois</div>';
   html +=   '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;">';
-  html +=     '<div style="background:#f7f3ee;border-radius:10px;padding:10px 6px;text-align:center;">';
-  html +=       '<div style="font-family:Playfair Display,serif;font-size:1.15rem;font-weight:600;color:#2d4a3e;">' + nSaisis + '/' + totalJours + '</div>';
-  html +=       '<div style="font-size:0.62rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:3px;">JOURS<br>SAISIS</div>';
+  html +=     '<div style="background:var(--cream);border-radius:10px;padding:10px 6px;text-align:center;">';
+  html +=       '<div style="font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:var(--text-dark);">' + nSaisis + '/' + totalJours + '</div>';
+  html +=       '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:3px;">JOURS<br>SAISIS</div>';
   html +=     '</div>';
-  html +=     '<div style="background:#f7f3ee;border-radius:10px;padding:10px 6px;text-align:center;">';
-  html +=       '<div style="font-family:Playfair Display,serif;font-size:1.15rem;font-weight:600;color:#c0614a;">' + (avgDouleur ? (Math.round(avgDouleur * 10) / 10).toString().replace('.', ',') : '—') + '</div>';
-  html +=       '<div style="font-size:0.62rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:3px;">DOULEUR<br>MOY /10</div>';
+  html +=     '<div style="background:var(--cream);border-radius:10px;padding:10px 6px;text-align:center;">';
+  html +=       '<div style="font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:#c0614a;">' + (avgDouleur ? (Math.round(avgDouleur * 10) / 10).toString().replace('.', ',') : '—') + '</div>';
+  html +=       '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:3px;">DOULEUR<br>MOY /10</div>';
   html +=     '</div>';
-  html +=     '<div style="background:#f7f3ee;border-radius:10px;padding:10px 6px;text-align:center;">';
-  html +=       '<div style="font-family:Playfair Display,serif;font-size:1.15rem;font-weight:600;color:#f0b429;">' + (avgQual ? (Math.round(avgQual * 10) / 10).toString().replace('.', ',') : '—') + '</div>';
-  html +=       '<div style="font-size:0.62rem;color:#8a9e96;text-transform:uppercase;letter-spacing:0.04em;margin-top:3px;">QUALITÉ<br>MOY /5</div>';
+  html +=     '<div style="background:var(--cream);border-radius:10px;padding:10px 6px;text-align:center;">';
+  html +=       '<div style="font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:#f0b429;">' + (avgQual ? (Math.round(avgQual * 10) / 10).toString().replace('.', ',') : '—') + '</div>';
+  html +=       '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:3px;">QUALITÉ<br>MOY /5</div>';
   html +=     '</div>';
   html +=   '</div>';
   // Répartition des jours
   if (nSaisis > 0) {
-    html += '<div style="display:flex;gap:6px;font-size:0.72rem;color:#4a5e54;flex-wrap:wrap;">';
+    html += '<div style="display:flex;gap:6px;font-size:0.72rem;color:var(--text-mid);flex-wrap:wrap;">';
     html +=   '<span>🟢 ' + catCount.bon + ' bon' + (catCount.bon > 1 ? 's' : '') + '</span>';
     html +=   '<span>🟡 ' + catCount.correct + ' correct' + (catCount.correct > 1 ? 's' : '') + '</span>';
     html +=   '<span>🟠 ' + catCount.modere + ' modéré' + (catCount.modere > 1 ? 's' : '') + '</span>';
@@ -4499,7 +4503,7 @@ function renderJournalCalendar() {
   }
   html += '</div>';
 
-  html += '<div style="margin-top:10px;font-size:0.72rem;color:#8a9e96;text-align:center;font-style:italic;">Tape sur un jour pour ouvrir l\'entrée du journal</div>';
+  html += '<div style="margin-top:10px;font-size:0.72rem;color:var(--text-light);text-align:center;font-style:italic;">Tape sur un jour pour ouvrir l\'entrée du journal</div>';
 
   container.innerHTML = html;
 }
@@ -4828,7 +4832,7 @@ function renderBadges() {
   html += '<div style="background:linear-gradient(135deg,#2d4a3e,#3d6b58);color:#fff;border-radius:18px;padding:18px;margin-bottom:18px;">';
   html +=   '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">';
   html +=     '<div>';
-  html +=       '<div style="font-family:Playfair Display,Georgia,serif;font-size:1.3rem;">' + done + ' / ' + total + '</div>';
+  html +=       '<div style="font-family:var(--font-display);font-size:1.3rem;">' + done + ' / ' + total + '</div>';
   html +=       '<div style="font-size:0.8rem;opacity:0.85;">badges débloqués</div>';
   html +=     '</div>';
   html +=     '<div style="font-size:2.4rem;">🏅</div>';
@@ -4841,7 +4845,7 @@ function renderBadges() {
   // Liste par catégorie
   Object.keys(byCat).forEach(function(cat) {
     html += '<div style="margin-bottom:18px;">';
-    html +=   '<div style="font-size:0.72rem;font-weight:700;color:#8a9e96;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:10px;padding-left:4px;">' + cat + '</div>';
+    html +=   '<div style="font-size:0.72rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:10px;padding-left:4px;">' + cat + '</div>';
     html +=   '<div style="display:grid;grid-template-columns:1fr;gap:8px;">';
 
     byCat[cat].forEach(function(b) {
@@ -4851,18 +4855,18 @@ function renderBadges() {
         var dt = new Date(floraBadges[b.id].unlockedAt);
         unlockDate = ' · ' + dt.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
       }
-      var bg     = unlocked ? '#fff' : '#f7f3ee';
+      var bg     = unlocked ? 'var(--white)' : 'var(--cream)';
       var emo    = unlocked ? b.emoji : '🔒';
-      var titreCol  = unlocked ? '#2d4a3e' : '#a8a8a0';
-      var descCol   = unlocked ? '#4a5e54' : '#a8a8a0';
-      var border = unlocked ? '1px solid #dcefe0' : '1px solid #ede8e0';
-      var emoBg  = unlocked ? '#dcefe0' : '#ede8e0';
+      var titreCol  = unlocked ? 'var(--text-dark)' : 'var(--text-light)';
+      var descCol   = unlocked ? 'var(--text-mid)' : 'var(--text-light)';
+      var border = unlocked ? '1px solid var(--selection)' : '1px solid var(--cream-dark)';
+      var emoBg  = unlocked ? 'var(--selection)' : 'var(--cream-dark)';
 
       html += '<div style="background:' + bg + ';border:' + border + ';border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:14px;' + (unlocked ? 'box-shadow:0 2px 8px rgba(45,74,62,0.06);' : '') + '">';
       html +=   '<div style="width:46px;height:46px;background:' + emoBg + ';border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">' + emo + '</div>';
       html +=   '<div style="flex:1;min-width:0;">';
       html +=     '<div style="font-weight:600;color:' + titreCol + ';font-size:0.92rem;">' + b.titre;
-      if (unlocked) html += ' <span style="font-size:0.7rem;color:#8a9e96;font-weight:400;">' + unlockDate + '</span>';
+      if (unlocked) html += ' <span style="font-size:0.7rem;color:var(--text-light);font-weight:400;">' + unlockDate + '</span>';
       html +=     '</div>';
       html +=     '<div style="font-size:0.78rem;color:' + descCol + ';margin-top:2px;line-height:1.35;">' + (unlocked ? b.description : b.hint) + '</div>';
       html +=   '</div>';
@@ -4875,9 +4879,9 @@ function renderBadges() {
 
   // Petit message au pied
   if (done < total) {
-    html += '<div style="text-align:center;font-size:0.78rem;color:#8a9e96;font-style:italic;margin-top:14px;">Continue à prendre soin de toi à ton rythme 🌿</div>';
+    html += '<div style="text-align:center;font-size:0.78rem;color:var(--text-light);font-style:italic;margin-top:14px;">Continue à prendre soin de toi à ton rythme 🌿</div>';
   } else {
-    html += '<div style="text-align:center;font-size:0.85rem;color:#3d6b58;font-weight:600;margin-top:14px;">🎉 Tu as débloqué tous les badges ! Bravo.</div>';
+    html += '<div style="text-align:center;font-size:0.85rem;color:var(--accent);font-weight:600;margin-top:14px;">🎉 Tu as débloqué tous les badges ! Bravo.</div>';
   }
 
   container.innerHTML = html;
@@ -5145,6 +5149,16 @@ function recetteVisuel(r) {
   return typeof window.floraIllu === 'function' ? window.floraIllu(r) : escapeHtml(r.emoji || '🥗');
 }
 
+var _recettesCle = null;   // filtres du dernier affichage
+var _recettesSuite = null; // observateur d'affichage progressif
+var RECETTES_LOT = 12;
+
+function recettesCle() {
+  var s = document.getElementById('recette-search');
+  return JSON.stringify([s ? s.value : '', currentCatFilter, currentFavorisFilter ? Object.keys(floraFavoris) : 0, currentNutriFilter,
+    window._placardFilter || 0, isPremium, RECETTES.length, floraMyRecettes]);
+}
+
 function renderRecettes() {
   const searchEl = document.getElementById('recette-search');
   const search = (searchEl ? searchEl.value : '').toLowerCase();
@@ -5191,7 +5205,7 @@ function renderRecettes() {
     }
   }
 
-  grid.innerHTML = recettes.map(r => {
+  const carte = r => {
     const locked = r.premium && !isPremium;
 
     // Carte premium verrouillée — avec aperçu alléchant
@@ -5231,7 +5245,33 @@ function renderRecettes() {
           </div>
         </div>
       </div>`;
-  }).join('');
+  };
+
+  _recettesCle = recettesCle();
+  if (_recettesSuite) { _recettesSuite.disconnect(); _recettesSuite = null; }
+  grid.innerHTML = recettes.slice(0, RECETTES_LOT).map(carte).join('');
+
+  // La suite s'ajoute en descendant, un peu avant d'être visible
+  if (recettes.length > RECETTES_LOT) {
+    if ('IntersectionObserver' in window) {
+      let fait = RECETTES_LOT;
+      const borne = document.createElement('div');
+      borne.style.cssText = 'grid-column:1/-1;height:1px;';
+      grid.appendChild(borne);
+      _recettesSuite = new IntersectionObserver(function(vus) {
+        if (!vus.some(function(v) { return v.isIntersecting; })) return;
+        borne.insertAdjacentHTML('beforebegin', recettes.slice(fait, fait + RECETTES_LOT).map(carte).join(''));
+        fait += RECETTES_LOT;
+        // Ré-observer : si la borne est encore proche, le lot suivant part tout de suite
+        _recettesSuite.unobserve(borne);
+        if (fait < recettes.length) _recettesSuite.observe(borne);
+        else borne.remove();
+      }, { root: document.getElementById('main-content'), rootMargin: '1200px 0px' });
+      _recettesSuite.observe(borne);
+    } else {
+      grid.insertAdjacentHTML('beforeend', recettes.slice(RECETTES_LOT).map(carte).join(''));
+    }
+  }
 
   if (!recettes.length) {
     var emptyMsg = '';
@@ -5276,7 +5316,7 @@ function openRecettePreview(id) {
       <div class="modal-recipe-title">${r.nom}</div>
       <div class="recipe-meta-row">
         <span class="chip active">⏱ ${r.temps}</span>
-        <span class="chip">${r.calories} kcal</span>
+        ${r.calories ? `<span class="chip">${r.calories} kcal</span>` : ''}
         <span class="chip">${r.diff}</span>
         <span class="chip" style="background:var(--gold);color:var(--white);">⭐ Premium</span>
       </div>
@@ -5288,7 +5328,7 @@ function openRecettePreview(id) {
     </div>
 
     <!-- Ingrédients — aperçu partiel -->
-    <div class="recipe-section-title">Ingrédients (1 personne)</div>
+    <div class="recipe-section-title">Ingrédients (${r.portion || '1 personne'})</div>
     <ul class="recipe-ingredient-list">
       ${ingVisibles.map(i => `<li>${i}</li>`).join('')}
       ${ingCaches.length ? `
@@ -5404,7 +5444,7 @@ function openRecette(id) {
       <div class="recipe-meta-row">
         <span class="chip active">⏱ ${r.temps}</span>
         ${r.temps_actif ? `<span class="chip">✋ ${r.temps_actif} actif</span>` : ''}
-        <span class="chip">${r.calories} kcal</span>
+        ${r.calories ? `<span class="chip">${r.calories} kcal</span>` : ''}
         <span class="chip">${r.diff}</span>
         ${r.portion ? `<span class="chip">🍽 ${r.portion}</span>` : ''}
       </div>
@@ -5536,7 +5576,7 @@ function printRecette(id) {
     '<div class="subtitle">' + tagsHTML + '</div>' +
     '<div class="meta">' +
       '<span>⏱ <strong>' + escapeHtml(r.temps) + '</strong></span>' +
-      '<span>🔥 <strong>' + r.calories + ' kcal</strong></span>' +
+      (r.calories ? '<span>🔥 <strong>' + r.calories + ' kcal</strong></span>' : '') +
       '<span>📊 <strong>' + escapeHtml(r.diff) + '</strong></span>' +
     '</div>' +
     (r.benefices ? '<div class="benef">💡 ' + escapeHtml(r.benefices) + '</div>' : '') +
@@ -5556,13 +5596,13 @@ function printRecette(id) {
 function shareRecette(id) {
   const r = RECETTES.find(x => x.id === id);
   if (!r) return;
-  const text = `🌿 ${r.emoji} ${r.nom}\n⏱ ${r.temps} · ${r.calories} kcal\n\n${r.benefices}\n\nIngrédients :\n${r.ingredients.map(i=>'• '+i).join('\n')}\n\n👉 Flōra : https://kettyburel-art.github.io/Fl-ra/`;
+  const text = `🌿 ${r.emoji} ${r.nom}\n⏱ ${r.temps}${r.calories ? ' · ' + r.calories + ' kcal' : ''}\n\n${r.benefices}\n\nIngrédients :\n${r.ingredients.map(i=>'• '+i).join('\n')}\n\n👉 Flōra : https://kettyburel-art.github.io/Fl-ra/`;
   if (navigator.share) {
     navigator.share({ title: `Flōra — ${r.nom}`, text, url: 'https://kettyburel-art.github.io/Fl-ra/' }).catch(()=>{});
   } else {
     navigator.clipboard?.writeText(text).then(() => {
       const msg = document.createElement('div');
-      msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--green-deep);color:var(--white);padding:10px 20px;border-radius:99px;font-size:0.85rem;z-index:9999;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.2);';
+      msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--accent-fond);color:var(--white);padding:10px 20px;border-radius:99px;font-size:0.85rem;z-index:9999;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.2);';
       msg.textContent = '✅ Recette copiée !';
       document.body.appendChild(msg);
       setTimeout(() => msg.remove(), 2000);
@@ -5759,7 +5799,7 @@ function quickAddToAgenda(dk, slug, recId, overlayEl) {
   renderAgenda();
 
   const msg = document.createElement('div');
-  msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--green-deep);color:var(--white);padding:10px 20px;border-radius:99px;font-size:0.85rem;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.2);white-space:nowrap;';
+  msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--accent-fond);color:var(--white);padding:10px 20px;border-radius:99px;font-size:0.85rem;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.2);white-space:nowrap;';
   msg.textContent = '✅ Ajouté à l\'agenda !';
   document.body.appendChild(msg);
   setTimeout(() => msg.remove(), 2000);
@@ -5932,13 +5972,15 @@ function renderAgendaDayDrawer(dk) {
   const horaires = {
     petitdej: '7h – 8h',
     dejeuner: '12h – 13h30',
-    diner: '19h – 20h'
+    diner: '19h – 20h',
+    snack: 'vers 16h'
   };
 
   // Définition des repas avec icônes colorées (style Sérénité)
   const repasConfig = [
     { slug: 'petitdej', label: 'PETIT-DÉJEUNER', icon: '☀️', bg: '#fff4d6', cat: 'petit-dejeuner' },
     { slug: 'dejeuner', label: 'DÉJEUNER', icon: '🥗', bg: '#e8f5d9', cat: 'dejeuner' },
+    { slug: 'snack', label: 'COLLATION', icon: '🍎', bg: '#fde2d4', cat: 'snack' },
     { slug: 'diner', label: 'DÎNER · SOMMEIL', icon: '🌙', bg: '#fef8c8', cat: 'diner' }
   ];
 
@@ -5984,7 +6026,7 @@ function renderAgendaDayDrawer(dk) {
                 <div class="meal-card-title">${r.label} <span class="meal-libre-tag">✨ Libre</span></div>
                 <div class="meal-card-time">${horaires[r.slug]}</div>
               </div>
-              <button class="meal-clear-btn" onclick="event.stopPropagation();clearAgendaMeal('${dk}','${r.slug}');">✕</button>
+              <button class="meal-clear-btn" aria-label="Retirer ce repas" onclick="event.stopPropagation();clearAgendaMeal('${dk}','${r.slug}');">✕</button>
             </div>
             <div class="meal-recipe-name">${customMeal.nom}</div>
             ${ingredientsHTML ? '<div class="meal-ingredients">' + ingredientsHTML + '</div>' : ''}
@@ -6044,7 +6086,7 @@ function renderAgendaDayDrawer(dk) {
             <div class="meal-card-title">${r.label}</div>
             <div class="meal-card-time">${horaires[r.slug]} · <span style="color:#a0735c;">⏱ ${rec.temps}</span></div>
           </div>
-          <button class="meal-clear-btn" onclick="event.stopPropagation();clearAgendaMeal('${dk}','${r.slug}');">✕</button>
+          <button class="meal-clear-btn" aria-label="Retirer ce repas" onclick="event.stopPropagation();clearAgendaMeal('${dk}','${r.slug}');">✕</button>
         </div>
 
         <div class="meal-recipe-name" onclick="openRecette(${rec.id})">${rec.nom}</div>
@@ -6068,7 +6110,7 @@ function renderAgendaDayDrawer(dk) {
           <div class="serenite-day-label">${dayLbl.toUpperCase()}${isToday ? ' · AUJOURD\'HUI' : ''}</div>
           <div class="serenite-drawer-title">🌿 Bon repas</div>
         </div>
-        <button class="serenite-drawer-close" onclick="closeAgendaDayDrawer()">✕</button>
+        <button class="serenite-drawer-close" aria-label="Fermer" onclick="closeAgendaDayDrawer()">✕</button>
       </div>
 
       ${titlesResume ? `
@@ -6116,11 +6158,11 @@ function renderAgendaWeek() {
     const repasHTML = REPAS.map(function(r) {
       const slug = r.slug;
       const recId = dayData[slug];
-      const rec = recId ? RECETTES.find(function(x) { return x.id === recId; }) : null;
+      const rec = trouverRepas(recId);
       return '<div class="agenda-meal" onclick="editAgendaMeal(\''+k+'\',\''+slug+'\')">' +
         '<div class="meal-label">' + r.label + '</div>' +
-        '<div class="meal-content ' + (rec ? '' : 'meal-empty') + '">' + (rec ? rec.emoji + ' ' + rec.nom : '+ Ajouter') + '</div>' +
-        (rec ? '<button class="meal-edit-btn" onclick="event.stopPropagation();clearAgendaMeal(\''+k+'\',\''+slug+'\')">✕</button>' : '') +
+        '<div class="meal-content ' + (rec ? '' : 'meal-empty') + '">' + (rec ? rec.emoji + ' ' + escapeHtml(rec.nom) : '+ Ajouter') + '</div>' +
+        (rec ? '<button class="meal-edit-btn" aria-label="Retirer ce repas" onclick="event.stopPropagation();clearAgendaMeal(\''+k+'\',\''+slug+'\')">✕</button>' : '') +
       '</div>';
     }).join('');
 
@@ -6161,7 +6203,11 @@ function editAgendaMeal(dk, slug) {
     }
   }
 
-  const recs = RECETTES.filter(r => r.cat === cat && (!r.premium || isPremium));
+  const compatibles = { dejeuner: ['dejeuner', 'diner', 'brunch'], diner: ['diner', 'dejeuner'], 'petit-dejeuner': ['petit-dejeuner', 'brunch'] }[cat] || [cat];
+  const recs = RECETTES.filter(r => compatibles.indexOf(r.cat) >= 0 && (!r.premium || isPremium));
+  recs.sort(function(x, y) {
+    return (y.isMyRecipe ? 1 : 0) - (x.isMyRecipe ? 1 : 0) || compatibles.indexOf(x.cat) - compatibles.indexOf(y.cat);
+  });
   if (!recs.length) return;
 
   const modal   = document.getElementById('recette-modal');
@@ -6283,9 +6329,9 @@ if (typeof window.COMPLEMENTS_FLORA === 'undefined') {
       categorie: 'SJSR — relaxation musculaire',
       categorieCouleur: '#7a4e8a',
       pourquoi: 'Le magnésium détend les muscles et calme le système nerveux. Particulièrement utile la nuit pour réduire crampes et impatiences. Le bisglycinate est doux pour l\'estomac.',
-      posologie: '300 à 400 mg/jour, 1h avant le coucher.',
-      duree: 'En continu, sans risque pour la santé.',
-      precaution: 'Préférer bisglycinate ou malate (pas oxyde, mal absorbé). Associé à la vitamine B6 pour potentialiser l\'effet.',
+      posologie: 'Jusqu\'à 250 mg/jour en complément (limite de sécurité européenne, EFSA), 1h avant le coucher. Au-delà : seulement sur avis médical.',
+      duree: 'En cure, à revoir avec ton médecin.',
+      precaution: '⚠️ Avis médical indispensable en cas de maladie des reins. Peut donner la diarrhée et gêner l\'absorption de certains médicaments : demande à ton pharmacien. Préférer bisglycinate ou malate (pas oxyde, mal absorbé). Associé à la vitamine B6 pour potentialiser l\'effet.',
       sources: 'Hornyak M et al. — Sleep 1998'
     },
     {
@@ -6345,7 +6391,7 @@ if (typeof window.COMPLEMENTS_FLORA === 'undefined') {
       pourquoi: 'Acide aminé du thé vert qui apaise sans somnolence. Améliore la concentration en réduisant l\'anxiété de fond. Très bien tolérée.',
       posologie: '100 à 200 mg, 2 à 3 fois par jour selon besoins.',
       duree: 'En continu sans accoutumance.',
-      precaution: 'Aucune toxicité connue. Compatible avec la caféine pour un effet "focalisé calme".',
+      precaution: 'Généralement bien tolérée, mais peu d\'études sur le long terme. Compatible avec la caféine pour un effet "focalisé calme".',
       sources: 'Hidese S et al. — Nutrients 2019'
     },
     {
@@ -6370,32 +6416,32 @@ if (typeof window.renderComplementsList === 'undefined') {
     if (!container) return;
     var list = window.COMPLEMENTS_FLORA || [];
     if (!list.length) {
-      container.innerHTML = '<p style="text-align:center;color:#8a9e96;padding:24px;font-size:0.85rem;">Aucun complément à afficher.</p>';
+      container.innerHTML = '<p style="text-align:center;color:var(--text-light);padding:24px;font-size:0.85rem;">Aucun complément à afficher.</p>';
       return;
     }
-    container.innerHTML = list.map(function(c) {
+    container.innerHTML = '<div style="background:#fff4d6;color:#6d480f;border-left:4px solid #d4a843;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:0.85rem;line-height:1.5;"><strong>Tu prends un traitement ?</strong> Montre cette liste à ton médecin ou à ton pharmacien avant de commencer un complément : certains ne vont pas ensemble.</div>' + list.map(function(c) {
       return (
-        '<div style="background:#fff;border-radius:16px;padding:18px 16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(45,74,62,0.06);">' +
+        '<div style="background:var(--white);border-radius:16px;padding:18px 16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(45,74,62,0.06);">' +
           '<div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px;">' +
             '<div style="font-size:2rem;line-height:1;flex-shrink:0;">' + c.emoji + '</div>' +
             '<div style="flex:1;">' +
-              '<div style="font-family:Playfair Display,serif;font-size:1.15rem;font-weight:600;color:#2d4a3e;line-height:1.2;margin-bottom:4px;">' + escapeHtml(c.nom) + '</div>' +
+              '<div style="font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:var(--text-dark);line-height:1.2;margin-bottom:4px;">' + escapeHtml(c.nom) + '</div>' +
               '<div style="display:inline-block;font-size:0.7rem;color:' + (c.categorieCouleur || '#6c8278') + ';background:' + (c.categorieCouleur || '#6c8278') + '15;padding:3px 10px;border-radius:99px;font-weight:600;letter-spacing:0.02em;">' + escapeHtml(c.categorie) + '</div>' +
             '</div>' +
           '</div>' +
-          '<div style="font-size:0.85rem;color:#4a5e54;line-height:1.6;margin-bottom:10px;">' + escapeHtml(c.pourquoi) + '</div>' +
-          '<div style="background:#f7f3ee;border-radius:10px;padding:10px 12px;font-size:0.82rem;color:#2d4a3e;line-height:1.5;margin-bottom:8px;">' +
-            '<div style="font-weight:600;font-size:0.72rem;color:#6c8278;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">💊 Posologie</div>' +
+          '<div style="font-size:0.85rem;color:var(--text-mid);line-height:1.6;margin-bottom:10px;">' + escapeHtml(c.pourquoi) + '</div>' +
+          '<div style="background:var(--cream);border-radius:10px;padding:10px 12px;font-size:0.82rem;color:var(--text-dark);line-height:1.5;margin-bottom:8px;">' +
+            '<div style="font-weight:600;font-size:0.72rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">💊 Posologie</div>' +
             escapeHtml(c.posologie) +
           '</div>' +
-          '<div style="background:#f7f3ee;border-radius:10px;padding:10px 12px;font-size:0.82rem;color:#2d4a3e;line-height:1.5;margin-bottom:8px;">' +
-            '<div style="font-weight:600;font-size:0.72rem;color:#6c8278;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">⏳ Durée</div>' +
+          '<div style="background:var(--cream);border-radius:10px;padding:10px 12px;font-size:0.82rem;color:var(--text-dark);line-height:1.5;margin-bottom:8px;">' +
+            '<div style="font-weight:600;font-size:0.72rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">⏳ Durée</div>' +
             escapeHtml(c.duree) +
           '</div>' +
           '<div style="background:#fff4d6;border-left:3px solid #d4a843;border-radius:8px;padding:10px 12px;font-size:0.8rem;color:#8a5e1a;line-height:1.5;margin-bottom:8px;">' +
             escapeHtml(c.precaution) +
           '</div>' +
-          (c.sources ? '<div style="font-size:0.7rem;color:#8a9e96;font-style:italic;text-align:right;">Source : ' + escapeHtml(c.sources) + '</div>' : '') +
+          (c.sources ? '<div style="font-size:0.7rem;color:var(--text-light);font-style:italic;text-align:right;">Source : ' + escapeHtml(c.sources) + '</div>' : '') +
         '</div>'
       );
     }).join('');
@@ -6519,7 +6565,7 @@ function renderBrunchList() {
         <div class="card-icon">${r.emoji}${locked ? '' : ''}</div>
         <div class="card-body">
           <div class="card-title">${r.nom}</div>
-          <div class="card-sub">⏱ ${r.temps} · ${r.calories} kcal${r.premium ? ' · ⭐ Premium' : ''}</div>
+          <div class="card-sub">⏱ ${r.temps}${r.calories ? ' · ' + r.calories + ' kcal' : ''}${r.premium ? ' · ⭐ Premium' : ''}</div>
         </div>
         <div class="card-arrow">→</div>
       </div>
@@ -6807,7 +6853,7 @@ function generateMenu() {
     jours.forEach(function(j) { ['pDej','dej','din','snack'].forEach(function(k) { if (j[k]) allRecettes.push(j[k].id); }); });
     var nbDistinctes = Object.keys(allRecettes.reduce(function(o, id) { o[id] = 1; return o; }, {})).length;
 
-    bilanHtml = '<div style="background:#f1f8f1;border-left:4px solid #3d6b58;border-radius:8px;padding:12px 14px;margin:12px 0;font-size:0.82rem;color:#2d4a3e;">';
+    bilanHtml = '<div style="background:#f1f8f1;border-left:4px solid #3d6b58;border-radius:8px;padding:12px 14px;margin:12px 0;font-size:0.82rem;color:var(--text-dark);">';
     bilanHtml +=   '<div style="font-weight:600;margin-bottom:6px;">🌿 Bilan de la semaine</div>';
     bilanHtml +=   '<div>· ' + nbDistinctes + ' recettes différentes sur ' + allRecettes.length + ' repas</div>';
     bilanHtml +=   '<div>· ' + nbPG + ' dîner' + (nbPG > 1 ? 's' : '') + ' avec poisson gras (oméga-3)</div>';
@@ -6873,7 +6919,7 @@ function applyMenuToAgenda() {
 
   // Toast confirmation
   const msg = document.createElement('div');
-  msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--green-deep);color:var(--white);padding:10px 20px;border-radius:99px;font-size:0.85rem;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.2);white-space:nowrap;';
+  msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--accent-fond);color:var(--white);padding:10px 20px;border-radius:99px;font-size:0.85rem;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.2);white-space:nowrap;';
   msg.textContent = '✅ Menu importé dans l\'agenda !';
   document.body.appendChild(msg);
   setTimeout(() => msg.remove(), 2500);
@@ -7133,7 +7179,7 @@ function renderHabitudesBlock() {
           '<select onchange="updateCyclePhase(this.value)" class="field" style="font-size:0.85rem;padding:8px 10px;">' + phaseOpts + '</select>' +
           (_journalCycle.phase === 'regles' 
             ? '<select onchange="updateCycleFlux(this.value)" class="field" style="font-size:0.85rem;padding:8px 10px;">' + fluxOpts + '</select>'
-            : '<div style="display:flex;align-items:center;font-size:0.78rem;color:#8a9e96;font-style:italic;padding-left:10px;">Phase actuelle</div>'
+            : '<div style="display:flex;align-items:center;font-size:0.78rem;color:var(--text-light);font-style:italic;padding-left:10px;">Phase actuelle</div>'
           ) +
         '</div>' +
       '</div>';
@@ -7144,9 +7190,9 @@ function renderHabitudesBlock() {
     
     // HYDRATATION
     '<div class="habitude-row">' +
-      '<div class="habitude-label">💧 Hydratation <span style="font-weight:400;color:#8a9e96;">(verres d\'eau)</span></div>' +
+      '<div class="habitude-label">💧 Hydratation <span style="font-weight:400;color:var(--text-light);">(verres d\'eau)</span></div>' +
       '<div style="display:flex;gap:5px;justify-content:flex-start;flex-wrap:wrap;margin-bottom:4px;">' + verresHTML + '</div>' +
-      '<div style="font-size:0.78rem;color:#3d6b58;font-weight:500;">' + eauLabel + '</div>' +
+      '<div style="font-size:0.78rem;color:var(--accent);font-weight:500;">' + eauLabel + '</div>' +
     '</div>' +
     
     // CAFÉINE
@@ -7154,15 +7200,15 @@ function renderHabitudesBlock() {
       '<div class="habitude-label">☕ Caféine</div>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
         '<div>' +
-          '<label style="font-size:0.7rem;color:#8a9e96;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:5px;">Tasses</label>' +
-          '<div style="display:flex;align-items:center;gap:8px;background:#f7f3ee;border-radius:14px;padding:6px;">' +
-            '<button onclick="changeCafTasses(-1)" style="width:30px;height:30px;border-radius:50%;background:#fff;border:none;font-size:1rem;cursor:pointer;">−</button>' +
-            '<span style="flex:1;text-align:center;font-weight:700;color:#2d4a3e;">' + cafTassesLabel + '</span>' +
-            '<button onclick="changeCafTasses(1)" style="width:30px;height:30px;border-radius:50%;background:#fff;border:none;font-size:1rem;cursor:pointer;">+</button>' +
+          '<label style="font-size:0.7rem;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:5px;">Tasses</label>' +
+          '<div style="display:flex;align-items:center;gap:8px;background:var(--cream);border-radius:14px;padding:6px;">' +
+            '<button onclick="changeCafTasses(-1)" aria-label="Une tasse de moins" style="width:30px;height:30px;border-radius:50%;background:var(--white);border:none;font-size:1rem;cursor:pointer;">−</button>' +
+            '<span style="flex:1;text-align:center;font-weight:700;color:var(--text-dark);">' + cafTassesLabel + '</span>' +
+            '<button onclick="changeCafTasses(1)" aria-label="Une tasse de plus" style="width:30px;height:30px;border-radius:50%;background:var(--white);border:none;font-size:1rem;cursor:pointer;">+</button>' +
           '</div>' +
         '</div>' +
         '<div>' +
-          '<label style="font-size:0.7rem;color:#8a9e96;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:5px;">Dernière prise</label>' +
+          '<label style="font-size:0.7rem;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:5px;">Dernière prise</label>' +
           '<input type="time" value="' + cafHeure + '" onchange="updateCafHeure(this.value)" class="field" style="font-size:0.9rem;padding:8px 10px;" ' + (cafTasses === 0 ? 'disabled' : '') + ' />' +
         '</div>' +
       '</div>' +
@@ -7171,11 +7217,11 @@ function renderHabitudesBlock() {
     
     // ALCOOL
     '<div class="habitude-row">' +
-      '<div class="habitude-label">🍷 Alcool <span style="font-weight:400;color:#8a9e96;">(verres dans la journée)</span></div>' +
-      '<div style="display:flex;align-items:center;gap:8px;background:#f7f3ee;border-radius:14px;padding:6px;">' +
-        '<button onclick="changeAlcool(-1)" style="width:30px;height:30px;border-radius:50%;background:#fff;border:none;font-size:1rem;cursor:pointer;">−</button>' +
-        '<span style="flex:1;text-align:center;font-weight:700;color:#2d4a3e;">' + alcoolLabel + '</span>' +
-        '<button onclick="changeAlcool(1)" style="width:30px;height:30px;border-radius:50%;background:#fff;border:none;font-size:1rem;cursor:pointer;">+</button>' +
+      '<div class="habitude-label">🍷 Alcool <span style="font-weight:400;color:var(--text-light);">(verres dans la journée)</span></div>' +
+      '<div style="display:flex;align-items:center;gap:8px;background:var(--cream);border-radius:14px;padding:6px;">' +
+        '<button onclick="changeAlcool(-1)" aria-label="Un verre de moins" style="width:30px;height:30px;border-radius:50%;background:var(--white);border:none;font-size:1rem;cursor:pointer;">−</button>' +
+        '<span style="flex:1;text-align:center;font-weight:700;color:var(--text-dark);">' + alcoolLabel + '</span>' +
+        '<button onclick="changeAlcool(1)" aria-label="Un verre de plus" style="width:30px;height:30px;border-radius:50%;background:var(--white);border:none;font-size:1rem;cursor:pointer;">+</button>' +
       '</div>' +
       (_journalAlcool >= 2 ? '<div style="font-size:0.74rem;color:#a0735c;margin-top:6px;font-style:italic;">L\'alcool peut aggraver le SJSR la nuit même.</div>' : '') +
     '</div>' +
@@ -7224,7 +7270,7 @@ function renderSymptomesBlock() {
   
   return '<div class="journal-block">' +
     '<div class="jblock-title">🩺 Symptômes ressentis aujourd\'hui ' +
-      '<span style="font-size:0.75rem;color:#8a9e96;font-weight:400;">— ' + countLabel + '</span>' +
+      '<span style="font-size:0.75rem;color:var(--text-light);font-weight:400;">— ' + countLabel + '</span>' +
     '</div>' +
     '<div class="symptomes-grid">' + chipsHTML + '</div>' +
   '</div>';
@@ -7302,7 +7348,7 @@ function renderRepasBlock() {
     } else if (r.type === 'recette') {
       const recette = RECETTES.find(rec => rec.id === r.recetteId);
       const fromAgendaBadge = r.fromAgenda ?
-        '<span style="font-size:0.65rem;background:var(--green-deep);color:#fff;padding:2px 7px;border-radius:99px;margin-left:6px;vertical-align:middle;white-space:nowrap;">📅 prévu</span>' : '';
+        '<span style="font-size:0.65rem;background:var(--accent-fond);color:#fff;padding:2px 7px;border-radius:99px;margin-left:6px;vertical-align:middle;white-space:nowrap;">📅 prévu</span>' : '';
       contenu =
         '<div style="display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px;background:var(--cream);border-radius:10px;">' +
           '<span style="font-size:1.4rem;">' + (recette ? recette.emoji : '🍽️') + '</span>' +
@@ -7323,13 +7369,13 @@ function renderRepasBlock() {
         '</div>';
     } else if (r.type === 'saute') {
       contenu =
-        '<div style="display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px;background:#f7f3ee;border-radius:10px;opacity:0.7;">' +
+        '<div style="display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px;background:var(--cream);border-radius:10px;opacity:0.7;">' +
           '<span style="font-size:1.2rem;">⏭️</span>' +
           '<div style="flex:1;font-size:0.85rem;color:var(--text-light);font-style:italic;">Repas sauté</div>' +
           '<button onclick="clearRepas(\'' + s.key + '\')" aria-label="Retirer" style="background:none;border:none;color:var(--text-light);cursor:pointer;font-size:1rem;padding:4px 8px;">✕</button>' +
         '</div>';
     }
-    return '<div style="padding:10px 0;border-bottom:1px solid #ede8e0;">' +
+    return '<div style="padding:10px 0;border-bottom:1px solid var(--cream-dark);">' +
       '<div style="display:flex;align-items:center;gap:8px;">' +
         '<span style="font-size:1.05rem;">' + s.emoji + '</span>' +
         '<span style="font-weight:600;color:var(--text);font-size:0.92rem;">' + s.label + '</span>' +
@@ -7474,12 +7520,12 @@ function openRepasRecetteSelector(slotKey) {
   modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:10000;display:flex;align-items:flex-end;justify-content:center;';
   modal.innerHTML =
     '<div style="background:var(--white);border-radius:20px 20px 0 0;width:100%;max-width:500px;max-height:85vh;display:flex;flex-direction:column;">' +
-      '<div style="padding:16px 18px;border-bottom:1px solid #ede8e0;display:flex;align-items:center;justify-content:space-between;">' +
-        '<div style="font-family:Playfair Display,serif;font-size:1.15rem;color:var(--green-deep);">Choisir une recette</div>' +
+      '<div style="padding:16px 18px;border-bottom:1px solid var(--cream-dark);display:flex;align-items:center;justify-content:space-between;">' +
+        '<div style="font-family:var(--font-display);font-size:1.15rem;color:var(--green-deep);">Choisir une recette</div>' +
         '<button onclick="closeRepasRecetteSelector()" aria-label="Fermer" style="background:none;border:none;font-size:1.4rem;color:var(--text-light);cursor:pointer;">✕</button>' +
       '</div>' +
       '<input type="text" id="repas-recette-search" placeholder="Rechercher…" oninput="filterRepasRecettes()" ' +
-        'style="margin:12px 18px 0;padding:10px 14px;border:1.5px solid #ede8e0;border-radius:10px;font-family:var(--font-body);font-size:0.9rem;">' +
+        'style="margin:12px 18px 0;padding:10px 14px;border:1.5px solid var(--cream-dark);border-radius:10px;font-family:var(--font-body);font-size:0.9rem;">' +
       '<div id="repas-recette-list" style="overflow-y:auto;padding:10px 18px 18px;flex:1;">' +
         recettesFiltrees.map(r =>
           '<div data-nom="' + escapeHtml(r.nom.toLowerCase()) + '" onclick="selectRepasRecette(\'' + slotKey + '\',' + r.id + ')" ' +
@@ -7487,7 +7533,7 @@ function openRepasRecetteSelector(slotKey) {
             '<span style="font-size:1.5rem;">' + r.emoji + '</span>' +
             '<div style="flex:1;">' +
               '<div style="font-weight:500;font-size:0.92rem;">' + escapeHtml(r.nom) + '</div>' +
-              '<div style="font-size:0.72rem;color:var(--text-light);">' + r.temps + ' · ' + r.calories + ' kcal</div>' +
+              '<div style="font-size:0.72rem;color:var(--text-light);">' + r.temps + (r.calories ? ' · ' + r.calories + ' kcal' : '') + '</div>' +
             '</div>' +
           '</div>'
         ).join('') +
@@ -7537,24 +7583,24 @@ function openRepasLibreModal(slotKey, existing) {
   modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:10000;display:flex;align-items:flex-end;justify-content:center;';
   modal.innerHTML =
     '<div style="background:var(--white);border-radius:20px 20px 0 0;width:100%;max-width:500px;max-height:90vh;display:flex;flex-direction:column;">' +
-      '<div style="padding:16px 18px;border-bottom:1px solid #ede8e0;display:flex;align-items:center;justify-content:space-between;">' +
-        '<div style="font-family:Playfair Display,serif;font-size:1.15rem;color:var(--green-deep);">Repas libre</div>' +
+      '<div style="padding:16px 18px;border-bottom:1px solid var(--cream-dark);display:flex;align-items:center;justify-content:space-between;">' +
+        '<div style="font-family:var(--font-display);font-size:1.15rem;color:var(--green-deep);">Repas libre</div>' +
         '<button onclick="closeRepasLibreModal()" aria-label="Fermer" style="background:none;border:none;font-size:1.4rem;color:var(--text-light);cursor:pointer;">✕</button>' +
       '</div>' +
       '<div style="overflow-y:auto;padding:14px 18px;flex:1;">' +
         '<label style="font-size:0.78rem;color:var(--text-light);display:block;margin-bottom:4px;">Titre du repas</label>' +
         '<input type="text" id="rl-titre" placeholder="Ex: Salade au resto · Restes · Pizza maison…" value="' + escapeHtml(_journalRepasCtx.titre) + '" ' +
-          'style="width:100%;padding:10px 12px;border:1.5px solid #ede8e0;border-radius:10px;font-family:var(--font-body);font-size:0.92rem;margin-bottom:14px;" ' +
+          'style="width:100%;padding:10px 12px;border:1.5px solid var(--cream-dark);border-radius:10px;font-family:var(--font-body);font-size:0.92rem;margin-bottom:14px;" ' +
           'oninput="_journalRepasCtx.titre=this.value">' +
         '<label style="font-size:0.78rem;color:var(--text-light);display:block;margin-bottom:4px;">Ingrédients (optionnel — aide à la corrélation Insights)</label>' +
         '<input type="text" id="rl-ing-input" placeholder="Tapez puis ↵ ou choisissez…" oninput="filterIngredientSuggestions(this.value)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addIngredientLibre(this.value);this.value=\'\';filterIngredientSuggestions(\'\');}" ' +
-          'style="width:100%;padding:10px 12px;border:1.5px solid #ede8e0;border-radius:10px;font-family:var(--font-body);font-size:0.92rem;">' +
+          'style="width:100%;padding:10px 12px;border:1.5px solid var(--cream-dark);border-radius:10px;font-family:var(--font-body);font-size:0.92rem;">' +
         '<div id="rl-suggestions" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>' +
         '<div id="rl-selected-ings" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;min-height:30px;"></div>' +
       '</div>' +
-      '<div style="padding:14px 18px;border-top:1px solid #ede8e0;display:flex;gap:8px;">' +
-        '<button onclick="closeRepasLibreModal()" style="flex:1;padding:11px;border:1.5px solid #ede8e0;border-radius:10px;background:var(--white);font-family:var(--font-body);cursor:pointer;">Annuler</button>' +
-        '<button onclick="saveRepasLibreFromModal()" style="flex:1;padding:11px;border:none;border-radius:10px;background:var(--green-deep);color:var(--white);font-family:var(--font-body);font-weight:600;cursor:pointer;">Enregistrer</button>' +
+      '<div style="padding:14px 18px;border-top:1px solid var(--cream-dark);display:flex;gap:8px;">' +
+        '<button onclick="closeRepasLibreModal()" style="flex:1;padding:11px;border:1.5px solid var(--cream-dark);border-radius:10px;background:var(--white);font-family:var(--font-body);cursor:pointer;">Annuler</button>' +
+        '<button onclick="saveRepasLibreFromModal()" style="flex:1;padding:11px;border:none;border-radius:10px;background:var(--accent-fond);color:var(--white);font-family:var(--font-body);font-weight:600;cursor:pointer;">Enregistrer</button>' +
       '</div>' +
     '</div>';
   document.body.appendChild(modal);
@@ -7617,7 +7663,7 @@ function filterIngredientSuggestions(q) {
   filtered = filtered.filter(ing => !_journalRepasCtx.ingredients.includes(ing));
   sugBox.innerHTML = filtered.map(ing =>
     '<button onclick="addIngredientLibre(\'' + escapeHtml(ing).replace(/'/g, "\\'") + '\')" ' +
-      'style="padding:6px 12px;border:1.5px solid #ede8e0;border-radius:99px;background:var(--white);font-family:var(--font-body);font-size:0.78rem;cursor:pointer;color:var(--text);">+ ' +
+      'style="padding:6px 12px;border:1.5px solid var(--cream-dark);border-radius:99px;background:var(--white);font-family:var(--font-body);font-size:0.78rem;cursor:pointer;color:var(--text);">+ ' +
       escapeHtml(ing) + '</button>'
   ).join('');
 }
@@ -7650,7 +7696,7 @@ function refreshSelectedIngredientsUI() {
   // Bug fix : on utilise data-idx (index dans le tableau) au lieu de l'ingrédient lui-même
   // pour éviter les problèmes d'échappement avec apostrophes/accents.
   box.innerHTML = _journalRepasCtx.ingredients.map((ing, idx) =>
-    '<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;background:var(--green-deep);color:var(--white);border-radius:99px;font-size:0.78rem;">' +
+    '<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;background:var(--accent-fond);color:var(--white);border-radius:99px;font-size:0.78rem;">' +
       escapeHtml(ing) +
       '<button data-idx="' + idx + '" data-action="rl-remove" aria-label="Retirer" style="background:none;border:none;color:var(--white);cursor:pointer;font-size:0.95rem;padding:0;line-height:1;">×</button>' +
     '</span>'
@@ -7803,7 +7849,7 @@ function computeInsights(entries) {
     
     result.sleep.push({
       level: avg >= 7 ? 'good' : avg >= 6 ? 'caution' : 'warning',
-      title: 'Durée moyenne : ' + avg.toFixed(1) + 'h par nuit',
+      title: 'Durée moyenne : ' + fmtMin(Math.round(avg * 60)) + ' par nuit',
       detail: pct + '% de vos nuits sont supérieures ou égales à 7h.' +
               (avg < 7 ? ' L\'objectif recommandé pour la récupération est de 7-9h.' : '')
     });
@@ -7887,7 +7933,7 @@ function computeInsights(entries) {
         const avgWithout = sleepWithoutLate.reduce((a,b) => a+b, 0) / sleepWithoutLate.length;
         const diff = avgWithout - avgWith;
         if (Math.abs(diff) >= 0.3) {
-          cafComparison = ' Vos nuits sont en moyenne <strong>' + Math.abs(diff).toFixed(1) + 'h plus ' + 
+          cafComparison = ' Vos nuits sont en moyenne <strong>' + fmtMin(Math.round(Math.abs(diff) * 60)) + ' plus ' + 
             (diff > 0 ? 'longues' : 'courtes') + '</strong> les jours sans caféine après 14h.';
         }
       }
@@ -8266,6 +8312,8 @@ const FLORA_DATA_KEYS = [
   'flora_user_name',
   'flora_medications',
   'flora_custom_meals',
+  'flora_my_recettes',
+  'flora_placard_custom',
   'flora_theme'
 ];
 
@@ -8363,14 +8411,19 @@ function importFloraData(input) {
       let confirmMsg = 'Importer ces données ?\n\n';
       confirmMsg += '📥 Données à importer :\n';
       confirmMsg += '   • ' + journalCount + ' entrée' + (journalCount > 1 ? 's' : '') + ' de journal\n';
-      confirmMsg += '   • ' + agendaCount + ' jour' + (agendaCount > 1 ? 's' : '') + ' d\'agenda\n\n';
+      confirmMsg += '   • ' + agendaCount + ' jour' + (agendaCount > 1 ? 's' : '') + ' d\'agenda\n';
+      const nbRec = Array.isArray(parsed.data.flora_my_recettes) ? parsed.data.flora_my_recettes.length : 0;
+      const nbPlac = parsed.data.flora_placard ? Object.keys(parsed.data.flora_placard).length : 0;
+      if (nbRec) confirmMsg += '   • ' + nbRec + ' recettes\n';
+      if (nbPlac) confirmMsg += '   • ' + nbPlac + ' produits du placard\n';
+      confirmMsg += '\n';
       
       if (currentJournalCount > 0 || currentAgendaCount > 0) {
         confirmMsg += '⚠️ Données actuelles sur cet appareil :\n';
         confirmMsg += '   • ' + currentJournalCount + ' entrée' + (currentJournalCount > 1 ? 's' : '') + ' de journal\n';
         confirmMsg += '   • ' + currentAgendaCount + ' jour' + (currentAgendaCount > 1 ? 's' : '') + ' d\'agenda\n\n';
         confirmMsg += parsed._meta.mode === 'completer'
-          ? 'Les jours déjà remplis dans ton app seront conservés tels quels.'
+          ? 'Ce que tu as déjà rempli dans ton app sera conservé tel quel.'
           : 'Les données seront FUSIONNÉES (les entrées du même jour seront remplacées).';
       } else {
         confirmMsg += 'Aucune donnée de journal sur cet appareil pour le moment.';
@@ -8392,10 +8445,31 @@ function importFloraData(input) {
             const existing = JSON.parse(localStorage.getItem(key) || '{}');
             const merged = Object.assign({}, existing, value);
             if (parsed._meta.mode === 'completer') {
-              Object.keys(existing).forEach(function(k) { merged[k] = existing[k]; });
+              Object.keys(existing).forEach(function(k) {
+                // Agenda : compléter seulement les repas encore vides du jour
+                merged[k] = key === 'flora_agenda' ? Object.assign({}, value[k] || {}, existing[k]) : existing[k];
+              });
             }
             localStorage.setItem(key, JSON.stringify(merged));
           } 
+          // Recettes perso : ajouter ou mettre à jour par identifiant, sans toucher aux autres
+          else if (key === 'flora_my_recettes' && Array.isArray(value)) {
+            const nouvelles = {};
+            value.forEach(function(r) { nouvelles[r.id] = true; });
+            const gardees = JSON.parse(localStorage.getItem(key) || '[]').filter(function(r) { return !nouvelles[r.id]; });
+            localStorage.setItem(key, JSON.stringify(gardees.concat(value)));
+          }
+          // Placard et repas libres : compléter sans rien effacer
+          else if (key === 'flora_placard' || key === 'flora_custom_meals') {
+            localStorage.setItem(key, JSON.stringify(Object.assign({}, JSON.parse(localStorage.getItem(key) || '{}'), value)));
+          }
+          else if (key === 'flora_placard_custom') {
+            const perso = JSON.parse(localStorage.getItem(key) || '{}');
+            Object.keys(value).forEach(function(cat) {
+              perso[cat] = (perso[cat] || []).concat(value[cat].filter(function(x) { return (perso[cat] || []).indexOf(x) < 0; }));
+            });
+            localStorage.setItem(key, JSON.stringify(perso));
+          }
           // Pour le reste : remplacement direct
           else {
             const valueToStore = typeof value === 'string' ? value : JSON.stringify(value);
@@ -8413,7 +8487,7 @@ function importFloraData(input) {
       // Feedback puis reload pour appliquer les changements
       showFloraDataToast(
         '✅ Import réussi',
-        journalCount + ' entrée' + (journalCount > 1 ? 's' : '') + ' importée' + (journalCount > 1 ? 's' : '') + '. Rechargement…',
+        [journalCount ? journalCount + ' nuit(s) ou jour(s) de journal' : '', agendaCount ? agendaCount + ' jours de menu' : '', nbRec ? nbRec + ' recettes' : ''].filter(Boolean).join(' · ') + '. Rechargement…',
         'success'
       );
       
@@ -8657,15 +8731,15 @@ function renderRepasLibreModal(placardChecked) {
   if (!categoriesHTML) {
     categoriesHTML = '<div class="repas-libre-empty">' +
       '<div style="font-size:2rem;margin-bottom:8px;">🗄️</div>' +
-      '<div style="font-weight:600;color:#2d4a3e;margin-bottom:6px;">Aucun ingrédient dans le placard</div>' +
-      '<div style="font-size:0.84rem;color:#6c8278;">Cochez d\'abord vos ingrédients dans la page Placard pour pouvoir composer un repas libre.</div>' +
+      '<div style="font-weight:600;color:var(--text-dark);margin-bottom:6px;">Aucun ingrédient dans le placard</div>' +
+      '<div style="font-size:0.84rem;color:var(--text-light);">Cochez d\'abord vos ingrédients dans la page Placard pour pouvoir composer un repas libre.</div>' +
     '</div>';
   }
   
   // Liste des ingrédients sélectionnés
   // Bug fix : on utilise data-idx référençant _repasLibreCtx.ingredients pour le bouton ✕
   const selectedHTML = _repasLibreCtx.ingredients.length === 0
-    ? '<div style="font-size:0.85rem;color:#8a9e96;font-style:italic;text-align:center;padding:12px 0;">Aucun ingrédient sélectionné</div>'
+    ? '<div style="font-size:0.85rem;color:var(--text-light);font-style:italic;text-align:center;padding:12px 0;">Aucun ingrédient sélectionné</div>'
     : _repasLibreCtx.ingredients.map((ing, idx) => 
         '<span class="repas-libre-selected-chip">' + escapeHtml(ing) + 
         ' <button data-action="rl-remove-selected" data-idx="' + idx + '" aria-label="Retirer">✕</button></span>'
@@ -9812,7 +9886,7 @@ function openTicketImportModal() {
   modal.innerHTML =
     '<div class="modal-overlay" onclick="closeTicketImportModal()"></div>' +
     '<div class="modal-card" style="max-width:560px;max-height:90vh;overflow-y:auto;">' +
-      '<button class="modal-close" onclick="closeTicketImportModal()">✕</button>' +
+      '<button class="modal-close" onclick="closeTicketImportModal()" aria-label="Fermer">✕</button>' +
       '<h3 style="margin-top:0;">📃 Importer un ticket</h3>' +
       '<p style="font-size:0.85rem;color:var(--text-mid);margin-bottom:14px;">' +
         'Colle le texte de ton ticket de caisse ci-dessous (un produit par ligne).' +
@@ -10002,246 +10076,6 @@ function confirmTicketImport() {
 
 
 // ============================================================
-// AUTO-APPLICATION DU TICKET LIDL DU 7 MAI 2026 (one-shot)
-// ============================================================
-// S'exécute une seule fois après login admin si le flag n'est pas posé.
-// Permet à Ketty de retrouver tous ses achats déjà cochés au prochain
-// chargement, sans qu'elle ait à coller le ticket elle-même.
-
-function applyLidlTicketMay7Once() {
-  if (!isTicketAdmin()) return;
-  var FLAG = 'flora_ticket_lidl_2026_05_07_applied';
-  try {
-    if (localStorage.getItem(FLAG) === '1') return;
-  } catch(_) { return; }
-
-  // Produits reconnus du ticket → cocher
-  var matchedItems = [
-    'Fraises',
-    'Fruits rouges surgelés',
-    'Paprika fumé',
-    'Thon à l\'huile d\'olive',
-    'Crevettes',
-    'Lait d\'amande',
-    'Noix de cajou',
-    'Noix',
-    'Amandes',
-    'Carotte',
-    'Sirop d\'agave',
-    'Olives noires',
-    'Purée d\'amande'
-  ];
-
-  // Produits hors-protocole / inconnus → ajouter en custom + cocher
-  var customItems = [
-    'Feta AOP Bio',
-    'Crème de pistache',
-    'Chocolat noir amande',
-    'Chocolat noir Cra',
-    'Chocolat sans DCP nature',
-    'Chocolat Fleur sel',
-    'Chocolat noir Bio',
-    'Pépites de chocolat',
-    'Mélange espagnol Ducros',
-    'Spécialités lait Lat',
-    'Spécialités lait Kir',
-    'Pichets Mesu',
-    'Fromage frais',
-    'Crottins de chèvre',
-    'Gnocchi',
-    'Shot de gingembre Bio',
-    'Fromage frais fouetté',
-    'Flocons d\'avoine'
-  ];
-
-  var customCat = '🛒 Autres achats';
-
-  // 1. Cocher les produits standards
-  matchedItems.forEach(function(it) {
-    placardItems[it] = true;
-  });
-
-  // 2. Ajouter les customs
-  if (!floraPlacardCustom[customCat]) floraPlacardCustom[customCat] = [];
-  if (!PLACARD_CATEGORIES[customCat]) PLACARD_CATEGORIES[customCat] = [];
-
-  customItems.forEach(function(it) {
-    var existsCustom = floraPlacardCustom[customCat].some(function(x) {
-      return x.toLowerCase() === it.toLowerCase();
-    });
-    if (!existsCustom) floraPlacardCustom[customCat].push(it);
-    if (PLACARD_CATEGORIES[customCat].indexOf(it) === -1) {
-      PLACARD_CATEGORIES[customCat].push(it);
-    }
-    placardItems[it] = true;
-  });
-
-  // 3. Sauvegarder
-  try {
-    localStorage.setItem('flora_placard', JSON.stringify(placardItems));
-    localStorage.setItem('flora_placard_custom', JSON.stringify(floraPlacardCustom));
-    localStorage.setItem(FLAG, '1');
-    console.log('[Flōra] Ticket Lidl 7 mai 2026 appliqué :',
-                matchedItems.length, 'cochés +',
-                customItems.length, 'customs ajoutés');
-  } catch(e) {
-    console.error('[Flōra] Erreur application ticket Lidl:', e);
-  }
-}
-
-// S'exécute après initLogin si admin
-function maybeApplyLidlTicket() {
-  if (isTicketAdmin()) {
-    applyLidlTicketMay7Once();
-  }
-}
-
-
-// ============================================================
-// PLANNING SEMAINE 12-18 MAI 2026 — Injection one-shot (admin)
-// ============================================================
-// S'exécute UNE seule fois pour Ketty (admin), via flag localStorage.
-// Crée 15 repas custom et les place dans l'agenda à la bonne date.
-
-function applyPlanningMay12_2026Once() {
-  if (!isTicketAdmin()) return;
-  var FLAG = 'flora_planning_may12_2026_applied';
-  try {
-    if (localStorage.getItem(FLAG) === '1') return;
-  } catch(_) { return; }
-
-  var planning = [
-    // Lundi 12 mai
-    { dk: '2026-05-12', slug: 'dejeuner',
-      nom: 'Bowl tiède sarrasin & tofu fumé',
-      ingr: ['Sarrasin (kasha) cuit (60g cru)', 'Tofu fumé amandes-sésame (80g)',
-             'Concombre (1/2)', 'Carotte râpée (1)', 'Mix graines salade (1 c.s.)',
-             'Tahin (1 c.s.)', 'Citron (1/2)', 'Tamari (1 c.c.)'] },
-    { dk: '2026-05-12', slug: 'diner',
-      nom: 'Velouté patate douce-curcuma & falafels',
-      ingr: ['Patate douce (1 moyenne)', 'Lait de coco entier (100ml)',
-             'Curcuma (1 c.c.)', 'Gingembre frais (1 cm)', 'Bouillon légumes (300ml)',
-             'Falafels (3)', 'Persil plat (qq brins)'] },
-
-    // Mardi 13 mai
-    { dk: '2026-05-13', slug: 'dejeuner',
-      nom: 'Salade lentilles & maquereaux',
-      ingr: ['Lentilles vertes cuites (150g)', 'Maquereaux au naturel (1 boîte)',
-             'Concombre (1/2)', 'Olives noires (10)', 'Feta greco AOP (30g)',
-             'Huile de colza (1 c.s.)', 'Citron (1/2)', 'Persil'] },
-    { dk: '2026-05-13', slug: 'diner',
-      nom: 'Cabillaud vapeur thym, millet citronné',
-      ingr: ['Cabillaud (1 pavé 130g)', 'Thym (1 branche)', 'Millet (60g cru)',
-             'Citron (1/2)', 'Petits pois surgelés (100g)',
-             'Huile de cameline (1 c.s.)', 'Sel Santé'] },
-
-    // Mercredi 14 mai 🌱
-    { dk: '2026-05-14', slug: 'dejeuner',
-      nom: 'Buddha bowl aux graines germées',
-      ingr: ['Mix protéines germé (50g)', 'Steak de bœuf émincé (100g)',
-             'Carotte râpée (1)', 'Avocat (1/2)', 'Riz complet (50g cru)',
-             'Miso (1 c.c.)', 'Tamari (1 c.c.)', 'Gingembre frais'] },
-    { dk: '2026-05-14', slug: 'diner',
-      nom: 'Curry doux lentilles corail-coco',
-      ingr: ['Lentilles corail (80g cru)', 'Lait de coco entier (200ml)',
-             'Curcuma (1 c.c.)', 'Cardamome (3 gousses)', 'Cumin',
-             'Riz basmati (60g cru)', 'Coriandre fraîche'] },
-
-    // Jeudi 15 mai
-    { dk: '2026-05-15', slug: 'dejeuner',
-      nom: 'Galettes sarrasin aux crevettes',
-      ingr: ['Farine de sarrasin (50g)', 'Œuf bio (1)',
-             'Boisson millet-amande-noisette (100ml)', 'Crevettes cuites (100g)',
-             'Cottage cheese sans lactose (2 c.s.)', 'Ciboulette'] },
-    { dk: '2026-05-15', slug: 'diner',
-      nom: 'Polenta crémeuse & œuf mollet',
-      ingr: ['Polenta (50g cru)', 'Levure nutritionnelle (2 c.s.)',
-             'Champignons shiitaké (100g)', 'Ail (1 gousse)', 'Persil',
-             'Œuf bio mollet (1)', 'Huile d olive'] },
-
-    // Vendredi 16 mai
-    { dk: '2026-05-16', slug: 'dejeuner',
-      nom: 'Salade tiède pdt & saumon fumé',
-      ingr: ['Pommes de terre (200g cuites)', 'Saumon fumé (80g)',
-             'Câpres (1 c.c.)', 'Olives noires (10)', 'Concombre (1/2)',
-             'Yaourt soja (3 c.s.)', 'Citron', 'Aneth ou ciboulette'] },
-    { dk: '2026-05-16', slug: 'diner',
-      nom: 'Soupe miso aux nouilles & tofu',
-      ingr: ['Pâte miso (1 c.s.)', 'Nouilles de riz (60g)',
-             'Tofu fumé (80g)', 'Algues wakamé séchées (1 c.c.)',
-             'Petits pois (50g)', 'Gingembre frais', 'Tamari'] },
-
-    // Samedi 17 mai
-    { dk: '2026-05-17', slug: 'dejeuner',
-      nom: 'Risotto de millet aux crevettes',
-      ingr: ['Millet (70g cru)', 'Millet cuisine (1 brique 20cl)',
-             'Bouillon légumes (200ml)', 'Levure nutritionnelle (2 c.s.)',
-             'Champignons (100g)', 'Crevettes (100g)', 'Persil'] },
-    { dk: '2026-05-17', slug: 'diner',
-      nom: 'Steak grillé & lentilles vertes mijotées',
-      ingr: ['Steak de bœuf (130g)', 'Lentilles vertes cuites (150g)',
-             'Tomates concassées (100g)', 'Cumin (1 c.c.)',
-             'Paprika fumé (1 c.c.)', 'Coriandre fraîche', 'Huile d olive'] },
-
-    // Dimanche 18 mai — BRUNCH solo
-    { dk: '2026-05-18', slug: 'petitdej',
-      nom: 'Brunch cocooning solo 🥂',
-      ingr: ['Pancakes sarrasin-banane : farine sarrasin 40g + œuf + boisson millet-amande 80ml + 1/2 banane + cannelle',
-             'Topping : sirop d agave + fruits rouges surgelés réchauffés + amandes effilées',
-             'Œufs brouillés (2) + saumon fumé (50g) + ciboulette',
-             'Galette de riz + cottage cheese sans lactose',
-             'Bowl muesli miel-sarrasin SG + boisson avoine + dattes + chia',
-             'Smoothie : mangue surgelée + lait coco + cacao cru + chia',
-             'Café décaféiné Mexique + 1 carré chocolat noir 92%',
-             'Infusion hibiscus glacée'] },
-    { dk: '2026-05-18', slug: 'dejeuner',
-      nom: 'Repos digestif (brunch tardif)',
-      ingr: ['Pas de déjeuner formel — brunch jusqu en début d après-midi',
-             'Si faim vers 16h : tisane hibiscus + 2-3 dattes + amandes'] },
-    { dk: '2026-05-18', slug: 'diner',
-      nom: 'Dîner léger : velouté & tartine',
-      ingr: ['Velouté du panier La Fourche (légumes du jour)',
-             'Tartine galette de riz + purée d amande + miel',
-             'Yaourt soja + graines de chia + fruits rouges',
-             'Infusion mélisse-tilleul'] }
-  ];
-
-  try {
-    var customMeals = JSON.parse(localStorage.getItem('flora_custom_meals') || '{}');
-    var agendaData = JSON.parse(localStorage.getItem('flora_agenda') || '{}');
-
-    var counter = 0;
-    planning.forEach(function(p) {
-      var id = 'custom_planning_may12_' + (++counter);
-      customMeals[id] = {
-        id: id,
-        nom: p.nom,
-        ingredients: p.ingr,
-        slug: p.slug,
-        dk: p.dk,
-        createdAt: Date.now(),
-        isLibrary: false
-      };
-      if (!agendaData[p.dk]) agendaData[p.dk] = {};
-      agendaData[p.dk][p.slug] = id;
-    });
-
-    localStorage.setItem('flora_custom_meals', JSON.stringify(customMeals));
-    localStorage.setItem('flora_agenda', JSON.stringify(agendaData));
-
-    // Mise à jour des variables globales en mémoire si présentes
-    if (typeof agenda !== 'undefined') {
-      Object.keys(agendaData).forEach(function(k) { agenda[k] = agendaData[k]; });
-    }
-
-    localStorage.setItem(FLAG, '1');
-    console.log('[Flōra] Planning 12-18 mai 2026 injecté :', counter, 'repas');
-  } catch(e) {
-    console.error('[Flōra] Erreur injection planning:', e);
-  }
-}
-
-// ============================================================
 // NETTOYAGE DOUBLONS '🛒 Autres achats' — one-shot admin
 // ============================================================
 function cleanAutresAchatsDuplicatesOnce() {
@@ -10306,86 +10140,6 @@ function cleanAutresAchatsDuplicatesOnce() {
   }
 }
 
-// ============================================================
-// AJOUT D ITEMS LA FOURCHE AU PLACARD — one-shot admin
-// ============================================================
-// Facture du 5 mai 2026 — livraison samedi 9 mai
-function applyLaFourcheTicketMay9_2026Once() {
-  if (!isTicketAdmin()) return;
-  var FLAG = 'flora_ticket_la_fourche_2026_05_09_applied';
-  try {
-    if (localStorage.getItem(FLAG) === '1') return;
-  } catch(_) { return; }
-
-  // Produits La Fourche → mappage
-  // Standards (cocher dans placard officiel)
-  var matched = [
-    'Flocons de millet',     // déjà coché normalement
-    'Sarrasin (kasha)',      // sarrasin décortiqué
-    'Tahini',                // Tahin sésame
-    'Patate douce',          // patates douces bio
-    'Tofu fumé'              // tofu fumé amandes-sésame
-  ];
-
-  // Produits non standards → custom catégorie 🛒 Autres achats
-  var customs = [
-    'Muesli croustillant nature SG',
-    'Muesli croustillant miel-sarrasin SG',
-    'Huile de colza vierge bio 1L',
-    'Baume soin des pieds',
-    'Falafels traditionnels bio',
-    'Huile de coco vierge bio',
-    'Boisson millet-amande-noisette',
-    'Feta greco AOP bio',
-    'Chocolat noir fleur de sel 80%',
-    'Fleurs d hibiscus séchées',
-    'Panier de légumes bio La Fourche',
-    'Cottage cheese sans lactose',
-    'Petits flocons d avoine bio',
-    'Graines de millet bio',
-    'Café décaféiné Mexique',
-    'Mini palets chocolat noir-cacahuète',
-    'Boisson avoine bio',
-    'Concombres bio (lot de 2)',
-    'Mix graines pour salade',
-    'Millet cuisine (brique)',
-    'Panier de fruits bio La Fourche',
-    'Chocolat noir 92%'
-  ];
-
-  var customCat = '🛒 Autres achats';
-
-  // 1. Cocher standards
-  matched.forEach(function(it) {
-    placardItems[it] = true;
-  });
-
-  // 2. Ajouter customs
-  if (!floraPlacardCustom[customCat]) floraPlacardCustom[customCat] = [];
-  if (!PLACARD_CATEGORIES[customCat]) PLACARD_CATEGORIES[customCat] = [];
-
-  customs.forEach(function(it) {
-    var existsCustom = floraPlacardCustom[customCat].some(function(x) {
-      return x.toLowerCase() === it.toLowerCase();
-    });
-    if (!existsCustom) floraPlacardCustom[customCat].push(it);
-    if (PLACARD_CATEGORIES[customCat].indexOf(it) === -1) {
-      PLACARD_CATEGORIES[customCat].push(it);
-    }
-    placardItems[it] = true;
-  });
-
-  // 3. Sauvegarder
-  try {
-    localStorage.setItem('flora_placard', JSON.stringify(placardItems));
-    localStorage.setItem('flora_placard_custom', JSON.stringify(floraPlacardCustom));
-    localStorage.setItem(FLAG, '1');
-    console.log('[Flōra] Ticket La Fourche 9 mai appliqué :',
-                matched.length, 'cochés +', customs.length, 'customs ajoutés');
-  } catch(e) {
-    console.error('[Flōra] Erreur application La Fourche:', e);
-  }
-}
 
 // ============================================================
 // FIN MODULES ADMIN
@@ -10395,7 +10149,6 @@ function applyLaFourcheTicketMay9_2026Once() {
 // ============================================================
 // 14 RECETTES PERSO — INJECTION ONE-SHOT (admin)
 // ============================================================
-// Recettes basées sur les arrivages La Fourche (9 mai) + Lidl (7 mai).
 // Stockées dans floraMyRecettes (visibles uniquement par Ketty admin).
 // IDs >= MY_RECIPE_ID_BASE (100000) pour ne jamais collisionner.
 
@@ -11215,3 +10968,8 @@ document.addEventListener('visibilitychange', function() {
     new MutationObserver(prevoir).observe(document.body, { childList: true });
   });
 })();
+
+// Demander au téléphone de ne pas effacer les données de l'app quand la mémoire est pleine
+try {
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function() {});
+} catch(e) {}

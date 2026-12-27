@@ -8,8 +8,6 @@
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
   background: rgba(30, 45, 38, 0.55);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
   z-index: 9999;
   display: flex;
   align-items: flex-end;
@@ -64,7 +62,7 @@
 }
 
 .flora-modal-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.45rem;
   font-weight: 600;
   color: #2d4a3e;
@@ -120,7 +118,7 @@
   border-radius: 14px;
   font-size: 0.92rem;
   font-weight: 600;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   cursor: pointer;
   min-height: 44px;
   transition: all 0.15s;
@@ -607,7 +605,7 @@ button.comp-card:focus-visible {
   cursor: pointer;
   flex-shrink: 0;
   min-height: 36px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   transition: background 0.15s;
 }
 
@@ -810,7 +808,7 @@ button.comp-card:focus-visible {
 }
 
 .shopping-empty-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 600;
   color: #2d4a3e;
@@ -873,7 +871,7 @@ button.comp-card:focus-visible {
   font-weight: 500;
   cursor: pointer;
   text-align: left;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   transition: all 0.15s;
   line-height: 1.25;
   min-height: 40px;
@@ -896,7 +894,7 @@ button.comp-card:focus-visible {
 
 /* === HYDRATATION — Verres d'eau === */
 button[aria-label^="Verre"] {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
 }
 
 button[aria-label^="Verre"]:hover {
@@ -944,7 +942,7 @@ button[aria-label^="Verre"]:focus-visible {
   font-weight: 500;
   color: #6c8278;
   cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   transition: all 0.15s;
 }
 
@@ -973,7 +971,7 @@ button[aria-label^="Verre"]:focus-visible {
 }
 
 .insights-empty-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.3rem;
   font-weight: 600;
   color: #2d4a3e;
@@ -1005,7 +1003,7 @@ button[aria-label^="Verre"]:focus-visible {
 }
 
 .insights-intro-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.1rem;
   font-weight: 600;
   color: #2d4a3e;
@@ -1023,7 +1021,7 @@ button[aria-label^="Verre"]:focus-visible {
 }
 
 .insights-section-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 600;
   color: #2d4a3e;
@@ -1152,7 +1150,7 @@ button[aria-label^="Verre"]:focus-visible {
   display: flex;
   align-items: center;
   cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   transition: all 0.2s;
 }
 
@@ -1179,7 +1177,7 @@ button[aria-label^="Verre"]:focus-visible {
 }
 
 .data-management-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.05rem;
   font-weight: 600;
   color: #2d4a3e;
@@ -1203,7 +1201,7 @@ button[aria-label^="Verre"]:focus-visible {
   padding: 12px 14px;
   border-radius: 12px;
   cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   margin-bottom: 8px;
   transition: all 0.18s;
   text-align: left;
@@ -1356,7 +1354,7 @@ button[aria-label^="Verre"]:focus-visible {
 }
 
 [data-theme="dark"] .insight-card {
-  background: #232a26;
+  background: #283354;
 }
 
 [data-theme="dark"] .insight-card-title {
@@ -1424,11 +1422,11 @@ button[aria-label^="Verre"]:focus-visible {
 }
 
 [data-theme="dark"] .meds-checkbox-row {
-  background: #1a201d;
+  background: #1b2340;
 }
 
 [data-theme="dark"] .meds-checkbox-row:hover {
-  background: #232a26;
+  background: #283354;
 }
 
 [data-theme="dark"] .meds-checkbox-row:has(input:checked) {
@@ -1454,7 +1452,7 @@ button[aria-label^="Verre"]:focus-visible {
 }
 
 [data-theme="dark"] .warning-meds-block {
-  background: #1a201d;
+  background: #1b2340;
 }
 
 [data-theme="dark"] .warning-meds-list li {
@@ -1585,17 +1583,17 @@ button[aria-label^="Verre"]:focus-visible {
 [data-theme="dark"] [style*="background: #fff"],
 [data-theme="dark"] [style*="background:#ffffff"],
 [data-theme="dark"] [style*="background: #ffffff"] {
-  background: #232a26 !important;
+  background: #283354 !important;
 }
 
 [data-theme="dark"] [style*="background:#f7f3ee"],
 [data-theme="dark"] [style*="background: #f7f3ee"] {
-  background: #1a201d !important;
+  background: #1b2340 !important;
 }
 
 [data-theme="dark"] [style*="background:#fdf6f0"],
 [data-theme="dark"] [style*="background: #fdf6f0"] {
-  background: #1a201d !important;
+  background: #1b2340 !important;
 }
 
 [data-theme="dark"] [style*="border:1.5px solid #ede8e0"],
@@ -1666,11 +1664,11 @@ button[aria-label^="Verre"]:focus-visible {
    ================================================================ */
 
 [data-theme="dark"] .flora-modal-content {
-  background: #232a26 !important;
+  background: #283354 !important;
 }
 
 [data-theme="dark"] .flora-modal-footer {
-  background: #232a26 !important;
+  background: #283354 !important;
 }
 
 /* ================================================================
@@ -1705,7 +1703,7 @@ button[aria-label^="Verre"]:focus-visible {
   border: 1.5px solid #ede8e0;
   border-radius: 12px;
   font-size: 1rem;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   background: #fff;
   color: #1e2d26;
 }
@@ -1716,7 +1714,7 @@ button[aria-label^="Verre"]:focus-visible {
 }
 
 [data-theme="dark"] #repas-libre-nom {
-  background: #1a201d;
+  background: #1b2340;
   border-color: rgba(255,255,255,0.1);
   color: #f5efe8;
 }
@@ -1733,7 +1731,7 @@ button[aria-label^="Verre"]:focus-visible {
 }
 
 [data-theme="dark"] .repas-libre-selected {
-  background: #1a201d;
+  background: #1b2340;
 }
 
 .repas-libre-selected-chip {
@@ -1793,7 +1791,7 @@ button[aria-label^="Verre"]:focus-visible {
 }
 
 [data-theme="dark"] .repas-libre-categories {
-  background: #1a201d;
+  background: #1b2340;
 }
 
 .repas-libre-cat {
@@ -1832,7 +1830,7 @@ button[aria-label^="Verre"]:focus-visible {
   font-size: 0.83rem;
   font-weight: 500;
   cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   transition: all 0.15s;
   min-height: 36px;
 }
@@ -1854,7 +1852,7 @@ button[aria-label^="Verre"]:focus-visible {
 }
 
 [data-theme="dark"] .repas-libre-ing-chip {
-  background: #232a26;
+  background: #283354;
   border-color: rgba(255,255,255,0.08);
   color: #d4ccc0;
 }
@@ -1958,7 +1956,7 @@ button[aria-label^="Verre"]:focus-visible {
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   transition: all 0.15s;
   min-height: 40px;
 }
@@ -2036,7 +2034,7 @@ button[aria-label^="Verre"]:focus-visible {
 }
 
 [data-theme="dark"] .card-etirements {
-  background: linear-gradient(135deg, rgba(122, 78, 138, 0.2), #232a26) !important;
+  background: linear-gradient(135deg, rgba(122, 78, 138, 0.2), #283354) !important;
 }
 
 [data-theme="dark"] .card-etirements .card-icon {
@@ -2065,7 +2063,7 @@ button[aria-label^="Verre"]:focus-visible {
 }
 
 .etirements-intro-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 600;
   color: #2d4a3e;
@@ -2097,7 +2095,7 @@ button[aria-label^="Verre"]:focus-visible {
   padding: 18px 18px;
   border-radius: 18px;
   cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   margin-bottom: 18px;
   box-shadow: 0 4px 16px rgba(122, 78, 138, 0.25);
   transition: all 0.18s;
@@ -2135,7 +2133,7 @@ button[aria-label^="Verre"]:focus-visible {
   padding: 14px 16px;
   border-radius: 16px;
   cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   text-align: left;
   transition: all 0.18s;
   box-shadow: 0 1px 3px rgba(45, 74, 62, 0.04);
@@ -2153,7 +2151,7 @@ button[aria-label^="Verre"]:focus-visible {
 }
 
 [data-theme="dark"] .etirement-card {
-  background: #232a26;
+  background: #283354;
   border-color: rgba(255,255,255,0.08);
 }
 
@@ -2237,11 +2235,11 @@ button[aria-label^="Verre"]:focus-visible {
 }
 
 [data-theme="dark"] .etirement-timer-block {
-  background: #1a201d;
+  background: #1b2340;
 }
 
 .etirement-timer-display {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 3rem;
   font-weight: 600;
   margin-bottom: 12px;
@@ -2277,7 +2275,7 @@ button[aria-label^="Verre"]:focus-visible {
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   transition: all 0.15s;
   min-height: 44px;
 }
@@ -2419,3 +2417,5 @@ button[aria-label^="Verre"]:focus-visible {
     transition: none !important;
   }
 }
+
+[data-theme="dark"] .etirement-benefice, [data-theme="dark"] .etirement-timer-display { filter: brightness(1.7); }
