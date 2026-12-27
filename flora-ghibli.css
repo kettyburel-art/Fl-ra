@@ -1,0 +1,399 @@
+/* ================================================================
+   FLŌRA — THÈME « PRAIRIE AQUARELLE » (inspiration animation japonaise)
+   Ciel aquarelle, collines vertes, papier crème, encre brune.
+   Fichier de surcouche : à charger APRÈS style.css.
+   ================================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap');
+
+/* ---------- 1. PALETTE ---------- */
+:root {
+  --green-deep:   #4a6b3a;   /* vert prairie profond */
+  --green-mid:    #6f9a55;   /* herbe au soleil */
+  --green-light:  #9cc27a;
+  --green-pale:   #dcecc8;   /* tendre pousse */
+  --cream:        #fbf5e6;   /* papier aquarelle */
+  --cream-dark:   #f1e6cc;
+  --earth:        #8a6a4a;
+  --earth-light:  #d4b48a;
+  --gold:         #e8b44f;   /* soleil d'après-midi */
+  --red-soft:     #c95f45;   /* toit de tuiles */
+  --rust:         #c95f45;
+  --text-dark:    #3b3024;   /* encre brune */
+  --text-mid:     #5e5040;
+  --text-light:   #7d6e5c;
+  --text-soft:    #8a7a66;
+  --white:        #fffdf7;
+  --sky-top:      #8fc6e3;
+  --sky-low:      #e6f3f4;
+  --shadow:       rgba(90, 70, 40, 0.10);
+  --shadow-strong:rgba(90, 70, 40, 0.20);
+
+  --radius-sm:    10px;
+  --radius-md:    18px;
+  --radius-lg:    24px;
+  --radius-xl:    30px;
+
+  --font-display: 'Shippori Mincho', Georgia, serif;
+  --font-body:    'Zen Maru Gothic', system-ui, sans-serif;
+
+  /* grain de papier (SVG bruit) */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* collines superposées */
+  --hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='none'%3E%3Cpath d='M0 55 C60 30 120 35 180 50 S300 30 400 45 V90 H0Z' fill='%23a8cf86'/%3E%3Cpath d='M0 70 C80 50 150 60 220 68 S340 55 400 62 V90 H0Z' fill='%237eab5c'/%3E%3Cpath d='M0 82 C100 72 200 80 300 76 S380 78 400 80 V90 H0Z' fill='%23557f3f'/%3E%3C/svg%3E");
+  /* nuages doux */
+  --clouds: radial-gradient(ellipse 60px 22px at 20% 30%, rgba(255,255,255,.9), transparent 70%),
+            radial-gradient(ellipse 45px 18px at 28% 26%, rgba(255,255,255,.85), transparent 70%),
+            radial-gradient(ellipse 70px 24px at 72% 20%, rgba(255,255,255,.85), transparent 70%),
+            radial-gradient(ellipse 40px 16px at 80% 26%, rgba(255,255,255,.8), transparent 70%);
+}
+
+/* ---------- 2. FOND GÉNÉRAL : papier crème ---------- */
+body,
+#app,
+#main-content {
+  background-color: var(--cream);
+  background-image: var(--paper-grain);
+  font-family: var(--font-body);
+  color: var(--text-dark);
+}
+
+h1, h2, h3, .card-title, .recette-name, .hero-text h1 {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+/* ---------- 3. EN-TÊTE : ciel aquarelle ---------- */
+#app-header {
+  background: var(--clouds), linear-gradient(180deg, var(--sky-top) 0%, #b7dcec 100%);
+  color: var(--text-dark);
+  box-shadow: 0 2px 0 rgba(255,255,255,.6) inset, 0 4px 14px rgba(70, 110, 140, .18);
+}
+#app-header,
+#app-header * { color: #2f3f4f; }
+#app-header h1,
+#app-header .logo,
+#app-header [class*="title"] {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgba(255,255,255,.7);
+}
+
+/* ---------- 4. BANDEAU D'ACCUEIL : paysage ---------- */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    var(--hills) bottom / 100% 46% no-repeat,
+    radial-gradient(circle at 85% 18%, rgba(255, 236, 170, .95) 0 22px, rgba(255, 224, 150, .35) 23px 48px, transparent 70px),
+    var(--clouds),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-low) 78%);
+  border: 2px solid rgba(255,255,255,.7);
+  box-shadow: 0 8px 22px rgba(70, 110, 140, .22);
+  padding-bottom: 48px;
+}
+.page-hero .hero-text h1,
+.page-hero .hero-text,
+.page-hero .hero-text * {
+  color: #2c3a46;
+  text-shadow: 0 1px 2px rgba(255,255,255,.75);
+}
+.page-hero .hero-badge {
+  background: rgba(255, 253, 247, .85);
+  color: var(--text-dark);
+  border: 1px solid rgba(255,255,255,.9);
+}
+
+/* ---------- 5. CARTES : feuilles de carnet ---------- */
+.card,
+.recette-card,
+.streak-big,
+.modal-card {
+  background-color: var(--white);
+  background-image: var(--paper-grain);
+  border: 1.5px solid #eadcbf;
+  border-radius: 22px 18px 24px 20px;   /* légèrement irrégulier, fait main */
+  box-shadow: 0 2px 0 #efe3c8, 0 6px 16px var(--shadow);
+}
+.card:hover,
+.recette-card:hover {
+  transform: translateY(-2px) rotate(-0.3deg);
+  box-shadow: 0 3px 0 #efe3c8, 0 10px 22px var(--shadow-strong);
+}
+.card-icon {
+  background: radial-gradient(circle, #fff8e2 0 60%, transparent 62%);
+  border-radius: 50%;
+}
+.card-sub { color: var(--text-light); }
+.card-arrow { color: var(--green-mid); }
+
+/* Carte « suivi douleurs » rose pâle → pêche de coucher de soleil */
+.card[style*="background"],
+.card-douleurs {
+  background-color: #fbe6d4 !important;
+  border-color: #f1cdb0;
+}
+
+/* ---------- 6. BOUTONS ---------- */
+.btn-primary,
+button.primary {
+  background: linear-gradient(180deg, #7fae60 0%, var(--green-deep) 100%);
+  color: #fffdf3;
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 #3a5630, 0 6px 14px rgba(74,107,58,.28);
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+.btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 #3a5630; }
+
+/* Onglets / sélecteurs en pilule */
+.jtab.active,
+.toggle-btn.active,
+.seg-btn.active,
+[class*="tab"].active {
+  background: var(--green-deep);
+  color: #fffdf3;
+}
+
+/* ---------- 7. NAVIGATION BAS : bande de prairie ---------- */
+#bottom-nav {
+  background: linear-gradient(180deg, #fdf8ea 0%, var(--cream-dark) 100%);
+  border-top: 2px solid #e5d6b4;
+  box-shadow: 0 -4px 14px rgba(90,70,40,.08);
+}
+#bottom-nav .nav-btn { color: var(--text-light); }
+#bottom-nav .nav-btn.active,
+#bottom-nav .nav-btn[aria-current="page"] { color: var(--green-deep); }
+#bottom-nav .nav-btn.active .nav-icon {
+  background: var(--green-pale);
+  border-radius: 999px;
+}
+
+/* ---------- 8. CHAMPS ---------- */
+input, textarea, select, .field {
+  background: #fffdf6;
+  border: 1.5px solid #e6d7b6;
+  border-radius: 14px;
+  font-family: var(--font-body);
+  color: var(--text-dark);
+}
+input:focus, textarea:focus, select:focus, .field:focus {
+  outline: none;
+  border-color: var(--green-mid);
+  box-shadow: 0 0 0 3px rgba(111,154,85,.22);
+}
+
+/* ---------- 9. ÉCRAN DE DÉMARRAGE ---------- */
+#splash {
+  background: var(--hills) bottom / 100% 30% no-repeat, var(--clouds), linear-gradient(180deg, var(--sky-top), var(--sky-low));
+  color: #2c3a46;
+}
+
+/* ---------- 10. MODE NUIT : ciel étoilé & lucioles ---------- */
+[data-theme="dark"] {
+  --cream:       #1b2236;
+  --cream-dark:  #232c45;
+  --white:       #26304b;
+  --text-dark:   #f3ecd9;
+  --text-mid:    #d6ccb4;
+  --text-light:  #a9a28f;
+  --green-pale:  #34503c;
+  --sky-top:     #1a2140;
+  --sky-low:     #3a4a72;
+  --shadow:       rgba(0,0,0,.30);
+  --shadow-strong:rgba(0,0,0,.45);
+  --stars: radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent),
+           radial-gradient(1px 1px at 35% 12%, #fff, transparent),
+           radial-gradient(1.5px 1.5px at 58% 30%, #fff8d0, transparent),
+           radial-gradient(1px 1px at 78% 14%, #fff, transparent),
+           radial-gradient(2px 2px at 90% 36%, #fff1b0, transparent),
+           radial-gradient(1px 1px at 22% 44%, #fff, transparent);
+}
+[data-theme="dark"] body,
+[data-theme="dark"] #app,
+[data-theme="dark"] #main-content { background-color: var(--cream); }
+[data-theme="dark"] #app-header { background: var(--stars), linear-gradient(180deg, #141a33, #243056); }
+[data-theme="dark"] #app-header,
+[data-theme="dark"] #app-header * { color: #f3ecd9; }
+[data-theme="dark"] .page-hero {
+  background:
+    var(--hills) bottom / 100% 46% no-repeat,
+    radial-gradient(circle at 85% 20%, #fff7d6 0 16px, rgba(255,240,190,.25) 17px 36px, transparent 50px),
+    var(--stars),
+    linear-gradient(180deg, var(--sky-top), var(--sky-low));
+  filter: saturate(.85);
+  border-color: rgba(255,255,255,.12);
+}
+[data-theme="dark"] .page-hero .hero-text,
+[data-theme="dark"] .page-hero .hero-text * { color: #fdf6e1; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+[data-theme="dark"] .card,
+[data-theme="dark"] .recette-card,
+[data-theme="dark"] .streak-big,
+[data-theme="dark"] .modal-card {
+  border-color: #34405f;
+  box-shadow: 0 2px 0 #1a2034, 0 6px 16px var(--shadow);
+}
+[data-theme="dark"] #bottom-nav { background: #1d253c; border-top-color: #34405f; }
+
+/* ---------- 11. ACCESSIBILITÉ ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  #app-header { background-size: 200% 100%, 100% 100%; animation: flora-clouds 60s linear infinite; }
+}
+@keyframes flora-clouds {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: -200% 0, 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card:hover, .recette-card:hover { transform: none; }
+}
+
+/* ---------- 12. CORRECTIFS DE LISIBILITÉ ---------- */
+/* Date d'accueil lisible sur le ciel */
+.page-hero #dash-date {
+  color: #3d5466 !important;
+  opacity: 1 !important;
+  font-weight: 500;
+}
+[data-theme="dark"] .page-hero #dash-date { color: #e9e1c8 !important; }
+
+/* Titres de cartes : police ronde, sur 2 lignes si besoin (plus de « Journal … ») */
+.card-title {
+  font-family: var(--font-body) !important;
+  font-weight: 700;
+  font-size: 0.86rem;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1.25;
+}
+.card-body { min-width: 0; }
+
+/* Bandeau « Comment s'est passée ta nuit ? » */
+.journal-nudge.journal-nudge-soft {
+  background-color: #fff8e6 !important;
+  background-image: var(--paper-grain) !important;
+  border: 1.5px dashed #e3cf9f !important;
+  color: var(--text-mid) !important;
+  border-radius: 20px;
+}
+[data-theme="dark"] .journal-nudge.journal-nudge-soft {
+  background-color: #26304b !important;
+  border-color: #4a5677 !important;
+  color: var(--text-mid) !important;
+}
+.journal-nudge .nudge-arrow { color: var(--green-mid); }
+
+/* Mode nuit : badge 🔥 et compteur lisibles */
+[data-theme="dark"] .page-hero .hero-badge {
+  background: rgba(20, 26, 50, .75);
+  border-color: rgba(255,255,255,.18);
+}
+[data-theme="dark"] .page-hero .hero-badge,
+[data-theme="dark"] .page-hero .hero-badge * { color: #fff3c4 !important; }
+[data-theme="dark"] .streak-count-big { color: var(--gold) !important; }
+[data-theme="dark"] .streak-message { color: #a9cf8a !important; }
+[data-theme="dark"] #bottom-nav .nav-btn.active { color: #b9dc9a; }
+
+/* ================================================================
+   13. SCÈNE VIVANTE (bandeau d'accueil) — voir flora-ghibli-anim.js
+   ================================================================ */
+.page-hero .flora-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.page-hero .flora-scene svg { width: 100%; height: 100%; display: block; }
+.page-hero .hero-text,
+.page-hero .hero-badge { position: relative; z-index: 1; }
+
+/* Herbes au vent */
+.fs-blade {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fs-wind 3.2s ease-in-out infinite alternate;
+}
+@keyframes fs-wind {
+  from { transform: rotate(-5deg); }
+  to   { transform: rotate(6deg); }
+}
+
+/* Fleurs : balancement doux */
+.fs-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fs-sway 4.5s ease-in-out infinite alternate;
+}
+@keyframes fs-sway {
+  from { transform: rotate(-3deg); }
+  to   { transform: rotate(4deg); }
+}
+
+/* Fleurs : pousse à l'ouverture de l'accueil */
+.fs-grow  { transform-box: fill-box; transform-origin: 50% 100%; }
+.fs-bloom { transform-box: fill-box; transform-origin: 50% 50%; }
+.fs-play .fs-grow  { animation: fs-grow 1.6s cubic-bezier(.2,.8,.3,1) both; }
+.fs-play .fs-bloom { animation: fs-bloom .9s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes fs-grow  { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes fs-bloom { from { transform: scale(0) rotate(-40deg); } to { transform: scale(1) rotate(0); } }
+
+/* Oiseaux qui traversent le ciel */
+.fs-bird {
+  opacity: 0;
+  animation: fs-fly 22s linear infinite;
+}
+@keyframes fs-fly {
+  0%   { transform: translate(-40px, 0);   opacity: 0; }
+  3%   { opacity: 1; }
+  25%  { transform: translate(200px, -8px); }
+  47%  { opacity: 1; }
+  50%  { transform: translate(440px, 4px); opacity: 0; }
+  100% { transform: translate(440px, 4px); opacity: 0; }
+}
+.fs-wing {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fs-flap .45s ease-in-out infinite alternate;
+}
+@keyframes fs-flap { from { transform: scaleY(1); } to { transform: scaleY(-.5); } }
+
+/* Nuages qui dérivent */
+.fs-cloud { animation: fs-drift 80s linear infinite; }
+@keyframes fs-drift {
+  from { transform: translateX(-60px); }
+  to   { transform: translateX(460px); }
+}
+
+/* Lucioles (mode nuit) */
+.fs-night { display: none; }
+[data-theme="dark"] .fs-night { display: inline; }
+[data-theme="dark"] .fs-day   { display: none; }
+.fs-fly {
+  filter: drop-shadow(0 0 3px #ffe98a);
+  animation: fs-glow 5s ease-in-out infinite;
+}
+@keyframes fs-glow {
+  0%, 100% { opacity: 0;  transform: translate(0, 0); }
+  30%      { opacity: 1; }
+  50%      { opacity: .9; transform: translate(6px, -8px); }
+  70%      { opacity: .2; transform: translate(-4px, -14px); }
+}
+
+/* Respect du réglage « réduire les animations » du téléphone */
+@media (prefers-reduced-motion: reduce) {
+  .flora-scene * { animation: none !important; }
+  .fs-bird, .fs-fly { display: none; }
+}
+
+/* Nuit : herbes, fleurs et collines dans la pénombre */
+[data-theme="dark"] .fs-ground { filter: brightness(.62) saturate(.85); }
+[data-theme="dark"] .page-hero {
+  background:
+    linear-gradient(to top, rgba(12, 18, 40, .55), rgba(12, 18, 40, .15) 46%, transparent 60%),
+    var(--hills) bottom / 100% 46% no-repeat,
+    radial-gradient(circle at 85% 20%, #fff7d6 0 16px, rgba(255,240,190,.25) 17px 36px, transparent 50px),
+    var(--stars),
+    linear-gradient(180deg, var(--sky-top), var(--sky-low));
+}
