@@ -397,3 +397,58 @@ input:focus, textarea:focus, select:focus, .field:focus {
     var(--stars),
     linear-gradient(180deg, var(--sky-top), var(--sky-low));
 }
+
+/* ================================================================
+   14. ILLUSTRATIONS DES RECETTES — voir flora-illustrations.js
+   ================================================================ */
+.flora-illu { display: block; width: 100%; height: 100%; object-fit: cover; }
+#recettes-grid .recette-emoji,
+.my-recipe-card .recette-emoji {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  padding: 0;
+}
+#recettes-grid .recette-emoji::before,
+#recettes-grid .recette-emoji::after,
+.my-recipe-card .recette-emoji::before,
+.my-recipe-card .recette-emoji::after { display: none; }
+.recette-card .flora-illu { transition: transform .5s ease; }
+.recette-card:hover .flora-illu { transform: scale(1.05); }
+.recette-emoji-blurred { filter: blur(3px); }
+
+.modal-recipe-emoji .flora-illu {
+  width: min(100%, 420px);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  margin: 0 auto;
+  border: 6px solid #fffdf7;
+  border-radius: 20px 16px 22px 18px;
+  box-shadow: 0 6px 18px rgba(90, 70, 40, .25);
+  box-sizing: border-box;
+}
+.modal-recipe-header .modal-recipe-emoji { display: block; }
+
+/* Vignettes (recette du jour, repas du jour) */
+#rdj-emoji .flora-illu,
+.today-meal-emoji .flora-illu {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 2px solid #fffdf7;
+  box-shadow: 0 2px 6px rgba(90, 70, 40, .2);
+  box-sizing: border-box;
+}
+[data-theme="dark"] .flora-illu { filter: brightness(.88); }
+[data-theme="dark"] .modal-recipe-emoji .flora-illu { border-color: #34405f; }
+@media (prefers-reduced-motion: reduce) {
+  .recette-card:hover .flora-illu { transform: none; }
+}
+
+/* Boutons cœur bien ronds */
+.recette-fav-btn, .modal-fav-btn {
+  width: 38px; height: 38px;
+  min-width: 38px; min-height: 38px;
+  padding: 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}

@@ -2139,7 +2139,7 @@ function renderMyRecettes() {
   floraMyRecettes.forEach(function(r) {
     html +=
       '<div class="recette-card my-recipe-card">' +
-        '<div class="recette-emoji cat-' + r.cat + '" onclick="openRecette(' + r.id + ')">' + (r.emoji || '🥗') + '</div>' +
+        '<div class="recette-emoji cat-' + r.cat + '" onclick="openRecette(' + r.id + ')">' + recetteVisuel(r) + '</div>' +
         '<button class="my-recipe-edit-btn" onclick="openMyRecipeModal(' + r.id + ')" aria-label="Modifier">✎</button>' +
         '<button class="my-recipe-delete-btn" onclick="deleteMyRecipe(' + r.id + ')" aria-label="Supprimer">×</button>' +
         '<div class="recette-info" onclick="openRecette(' + r.id + ')">' +
@@ -2994,7 +2994,7 @@ function initApp() {
       const rdjEl = document.getElementById('recette-du-jour');
       const rdjEmoji = document.getElementById('rdj-emoji');
       if (rdjEl)    rdjEl.textContent = rdj.nom;
-      if (rdjEmoji) rdjEmoji.textContent = rdj.emoji;
+      if (rdjEmoji) rdjEmoji.innerHTML = recetteVisuel(rdj);
       // Stocker l'ID pour openRecetteDuJour
       window._rdjId = rdj.id;
     }
@@ -3202,7 +3202,7 @@ function renderTodayMeals() {
     var locked = r.premium && !isPremium;
     var fnCall = locked ? 'openRecettePreview(' + r.id + ')' : 'openRecette(' + r.id + ')';
     html += '<div class="today-meal-item" onclick="' + fnCall + '">';
-    html +=   '<div class="today-meal-emoji">' + r.emoji + '</div>';
+    html +=   '<div class="today-meal-emoji">' + recetteVisuel(r) + '</div>';
     html +=   '<div class="today-meal-info">';
     html +=     '<div class="today-meal-slot">' + it.slot.emoji + ' ' + it.slot.label + '</div>';
     html +=     '<div class="today-meal-name">' + r.nom + '</div>';
@@ -5079,6 +5079,11 @@ function renderHistorique() {
 // ============================
 // RECETTES
 // ============================
+// Illustration aquarelle du plat (flora-illustrations.js), ou l'emoji si indisponible
+function recetteVisuel(r) {
+  return typeof window.floraIllu === 'function' ? window.floraIllu(r) : escapeHtml(r.emoji || '🥗');
+}
+
 function renderRecettes() {
   const searchEl = document.getElementById('recette-search');
   const search = (searchEl ? searchEl.value : '').toLowerCase();
@@ -5132,7 +5137,7 @@ function renderRecettes() {
     if (locked) {
       return `
         <div class="recette-card recette-card-locked" onclick="openRecettePreview(${r.id})">
-          <div class="recette-emoji recette-emoji-blurred cat-${r.cat}">${r.emoji}</div>
+          <div class="recette-emoji recette-emoji-blurred cat-${r.cat}">${recetteVisuel(r)}</div>
           <div class="recette-lock-overlay">
             <div class="recette-lock-icon">⭐</div>
             <div class="recette-lock-label">Premium</div>
@@ -5153,7 +5158,7 @@ function renderRecettes() {
     return `
       <div class="recette-card" onclick="openRecette(${r.id})">
         ${showSample ? '<div class="recette-sample-badge">🌿 Échantillon</div>' : ''}
-        <div class="recette-emoji cat-${r.cat}">${r.emoji}</div>
+        <div class="recette-emoji cat-${r.cat}">${recetteVisuel(r)}</div>
         <button class="recette-fav-btn ${isFavori(r.id) ? 'fav-active' : ''}"
                 data-fav-id="${r.id}"
                 onclick="toggleFavori(${r.id}, event)"
@@ -5206,7 +5211,7 @@ function openRecettePreview(id) {
 
   content.innerHTML = `
     <div class="modal-recipe-header cat-${r.cat}">
-      <div class="modal-recipe-emoji">${r.emoji}</div>
+      <div class="modal-recipe-emoji">${recetteVisuel(r)}</div>
       <div class="modal-recipe-title">${r.nom}</div>
       <div class="recipe-meta-row">
         <span class="chip active">⏱ ${r.temps}</span>
@@ -5331,7 +5336,7 @@ function openRecette(id) {
               data-fav-id="${r.id}"
               onclick="toggleFavori(${r.id}, event)"
               aria-label="${isFavori(r.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'}">${isFavori(r.id) ? '❤️' : '🤍'}</button>
-      <div class="modal-recipe-emoji">${r.emoji}</div>
+      <div class="modal-recipe-emoji">${recetteVisuel(r)}</div>
       <div class="modal-recipe-title">${r.nom}</div>
 
       <!-- Méta rapide -->
