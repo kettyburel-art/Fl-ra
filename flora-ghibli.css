@@ -466,3 +466,29 @@ button:focus-visible, .chip:focus-visible, a:focus-visible { outline: 3px solid 
 [data-theme="dark"] .quick-mode-btn * { color: #ffe3b8 !important; }
 :where([data-theme="dark"]) button { color: #f3ecd9; }
 .etirement-duree { color: var(--text-light) !important; }
+
+/* ================================================================
+   16. LISTE DE COURSES
+   ================================================================ */
+.courses-periode { display: flex; gap: 8px; margin-bottom: 14px; }
+.courses-chip { flex: 1; min-height: 44px; border-radius: 999px; border: 1.5px solid var(--cream-dark); background: var(--white); color: var(--text-dark); font: 600 .88rem var(--font-body); cursor: pointer; }
+.courses-chip.active { background: #4a6b3a; border-color: #4a6b3a; color: #fffdf3; }
+button.shopping-item { width: 100%; min-height: 48px; border: 0; text-align: left; font: inherit; color: var(--text-dark); cursor: pointer; }
+.shopping-text small { display: block; font-size: .74rem; color: var(--text-light); line-height: 1.35; }
+.shopping-item .shopping-price { white-space: nowrap; font-weight: 600; color: var(--text-dark); }
+.shopping-item:not(.done) .shopping-check { color: transparent; }
+.courses-repli { margin: 10px 0; border-radius: 14px; background: var(--cream); padding: 0 14px; color: var(--text-dark); }
+.courses-repli summary { min-height: 48px; display: flex; align-items: center; font-weight: 600; font-size: .9rem; cursor: pointer; }
+.courses-repli p { margin: 0 0 6px; font-size: .82rem; color: var(--text-mid); }
+.courses-maison { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--cream-dark); font-size: .88rem; }
+.courses-maison small { color: var(--text-light); }
+.courses-maison button { min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--accent); background: transparent; color: var(--accent); font: 600 .8rem var(--font-body); cursor: pointer; white-space: nowrap; }
+.courses-actions { display: grid; gap: 10px; margin-top: 16px; }
+.courses-actions button { width: 100%; min-height: 48px; }
+.courses-actions button:disabled { opacity: .5; }
+#shopping-result { scroll-margin-top: 12px; }
+.btn-secondary { min-height: 48px; padding: 12px 18px; border-radius: 999px; border: 1.5px solid var(--accent); background: var(--white); color: var(--accent); font: 600 .95rem var(--font-body); cursor: pointer; }
+.btn-secondary.full-width { width: 100%; }
+.card-douleurs { background: linear-gradient(135deg, #fff0e8, #fde4dc); border: 1px solid #f3cdbf; }
+[data-theme="dark"] .card.card-douleurs { background: #3a3350 !important; border-color: #6b5a78 !important; }
+[data-theme="dark"] .courses-chip:not(.active) { border-color: #4a5880; }

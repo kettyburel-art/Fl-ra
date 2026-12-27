@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#8fc6e3" />
 <meta name="description" content="Flōra — Bien-être anti-inflammatoire, journal et nutrition personnalisés pour SJSR et TDAH" />
+<meta name="robots" content="noindex, nofollow" />
 <title>Flōra</title>
 <link rel="manifest" href="manifest.json" />
 <link rel="apple-touch-icon" href="icon.svg" />
@@ -14,8 +15,6 @@
 <link rel="stylesheet" href="style.css" />
 <link rel="stylesheet" href="flora_modals.css" />
 <link rel="stylesheet" href="flora-ghibli.css" />
-<!-- Analytics — Plausible (RGPD, sans cookies) -->
-<script defer data-domain="kettyburel-art.github.io" src="https://plausible.io/js/script.js"></script>
 </head>
 <body>
 
@@ -139,40 +138,10 @@
     </div>
     <div class="header-right">
       <span id="header-greeting"></span>
-      <button class="icon-btn" id="header-login-btn" onclick="showLogin()" title="Se connecter">🔑</button>
+      <button class="icon-btn" onclick="ouvrirCourses()" title="Liste de courses" aria-label="Liste de courses">🛒</button>
       <button class="icon-btn" onclick="showPage('profil')" title="Profil">👤</button>
     </div>
   </header>
-
-  <!-- MODAL CONNEXION -->
-  <div id="login-modal" class="modal hidden">
-    <div class="modal-overlay" onclick="closeLogin()"></div>
-    <div class="modal-card" style="padding:28px 24px 36px;">
-      <button class="modal-close" onclick="closeLogin()">✕</button>
-      <div style="font-family:var(--font-display);font-size:1.3rem;color:var(--green-deep);margin-bottom:6px;">
-        🔑 Connexion
-      </div>
-      <p style="font-size:0.82rem;color:var(--text-mid);margin-bottom:20px;">
-        Abonné·e Premium ou administratrice ? Connectez-vous ici.
-      </p>
-      <div class="settings-row" style="flex-direction:column;gap:8px;align-items:stretch;">
-        <input type="email" class="field" id="login-email"
-               placeholder="Votre email" autocomplete="email"
-               onkeydown="tryLoginOnEnter(event)" />
-        <input type="password" class="field" id="login-password"
-               placeholder="Votre mot de passe / code Flōra"
-               onkeydown="tryLoginOnEnter(event)" />
-      </div>
-      <div id="login-error" class="hidden" style="color:var(--red-soft);font-size:0.82rem;margin:8px 0;"></div>
-      <button class="btn-primary full-width" style="margin-top:14px;" onclick="doLogin()">
-        Se connecter
-      </button>
-      <p style="font-size:0.75rem;color:var(--text-light);text-align:center;margin-top:14px;">
-        Votre code de connexion est celui reçu par email après abonnement Stripe.<br>
-        Pour s'abonner → <a href="https://buy.stripe.com/eVqeVcbsX136eDj0rR9EI00" target="_blank" style="color:var(--green-mid);">4,99€/mois</a>
-      </p>
-    </div>
-  </div>
 
   <!-- ================================================================
        MAIN — toutes les pages
@@ -236,12 +205,12 @@
           </div>
           <div class="card-arrow">→</div>
         </div>
-        <!-- Carte Suivi Douleurs (admin uniquement) -->
-        <div class="card card-douleurs admin-only hidden" id="card-douleurs" onclick="showPage('douleurs')" style="background:linear-gradient(135deg, #fff1ec 0%, #ffe4d6 100%);">
+        <!-- Carte Suivi Douleurs -->
+        <div class="card card-douleurs" id="card-douleurs" onclick="showPage('douleurs')">
           <div class="card-icon">🩺</div>
           <div class="card-body">
             <div class="card-title">Suivi douleurs</div>
-            <div class="card-sub" id="douleurs-today-status">Module privé · admin</div>
+            <div class="card-sub" id="douleurs-today-status">Note ta première douleur</div>
           </div>
           <div class="card-arrow">→</div>
         </div>
@@ -390,6 +359,8 @@
         <button class="agenda-nav-btn" onclick="changeAgendaPeriod(1)" aria-label="Période suivante">›</button>
       </div>
 
+      <button class="btn-secondary full-width" style="margin-bottom:14px;" onclick="ouvrirCourses()">🛒 Liste de courses de ces repas</button>
+
       <!-- Container principal (rempli par renderAgendaMonth/Week) -->
       <div id="agenda-content"></div>
 
@@ -432,24 +403,6 @@
         </div>
         <button class="btn-primary full-width" onclick="generateMenu()">✨ Générer mon menu</button>
         <div id="generated-menu" class="generated-menu hidden"></div>
-        <div id="gen-premium-wall" class="premium-wall hidden">
-          <div class="premium-icon">⭐</div>
-          <h3>Fonctionnalité Premium</h3>
-          <p>Générez des menus illimités et accédez à toutes les recettes anti-inflammatoires.</p>
-          <button class="btn-premium" onclick="showPremium()">Essayer Premium — 4,99€/mois</button>
-          <button class="btn-link" onclick="unlockDemo()">Débloquer avec un code</button>
-        </div>
-      </div>
-
-      <!-- TAB PLAN MENSUEL -->
-      <div id="gen-tab-mensuel" class="hidden">
-        <div class="journal-block">
-          <div class="jblock-title">📆 Plan mensuel</div>
-          <p style="font-size:0.82rem;color:var(--text-mid);margin-bottom:16px;">
-            30 jours de menus complets anti-inflammatoires SJSR. Cliquez sur une recette pour la voir.
-          </p>
-          <div id="plan-mensuel-content"></div>
-        </div>
       </div>
 
       <!-- TAB BRUNCH -->
@@ -477,7 +430,6 @@
       <div class="profil-avatar">
         <div class="avatar-circle" id="avatar-initials"></div>
         <div class="profil-name" id="profil-display-name"></div>
-        <div class="profil-badge" id="profil-plan-badge">Version gratuite</div>
       </div>
 
       <!-- Résumé "Mes recettes" -->
@@ -531,28 +483,12 @@
         </label>
       </div>
 
-      <div class="settings-group">
-        <div class="settings-title">Abonnement</div>
-        <div class="plan-card" id="plan-card">
-          <div class="plan-name">Flōra Gratuit</div>
-          <div class="plan-features">
-            <div class="pf">✅ 40 recettes essentielles offertes</div>
-            <div class="pf">✅ Journal illimité</div>
-            <div class="pf">✅ Agenda 1 semaine</div>
-            <div class="pf pf-locked">🔒 Bibliothèque complète (176 recettes)</div>
-            <div class="pf pf-locked">🔒 Générateur illimité</div>
-            <div class="pf pf-locked">🔒 Statistiques avancées</div>
-          </div>
-          <button class="btn-premium" onclick="showPremium()">Passer à Premium →</button>
-        </div>
-      </div>
-
       <button class="btn-primary full-width" onclick="saveProfil(this)">Enregistrer</button>
       <button class="btn-primary full-width" onclick="enableNotifications()" style="margin-bottom:8px;">
         🔔 Activer les rappels bien-être
       </button>
       <button class="btn-link full-width" style="text-align:center;padding:10px;" onclick="showPage('apropos')">
-        ℹ️ À propos · CGU · Mentions légales
+        ℹ️ À propos
       </button>
       <button class="btn-danger" onclick="resetApp()">Réinitialiser l'application</button>
 
@@ -573,48 +509,23 @@
           Flōra est une application de bien-être nutritionnel conçue pour les personnes vivant avec le <strong>Syndrome des Jambes Sans Repos (SJSR)</strong>, la douleur chronique, les inflammations et les profils neuroatypiques (TDAH).
         </p>
         <p style="font-size:0.88rem;color:var(--text-mid);line-height:1.7;">
-          Toutes les recettes sont <strong>sans gluten · sans lactose · anti-inflammatoires</strong>, basées sur les dernières recherches en nutrition thérapeutique.
+          La plupart des recettes sont <strong>sans gluten, sans lactose et anti-inflammatoires</strong>. Les recettes de la maison sont plus souples.
         </p>
       </div>
       <div class="journal-block">
-        <div class="jblock-title">👩‍💻 Créatrice</div>
+        <div class="jblock-title">🔒 Tes données</div>
         <p style="font-size:0.88rem;color:var(--text-mid);line-height:1.7;">
-          Flōra a été créée par <strong>Ketty Burel</strong>, développeuse web autodidacte et elle-même concernée par le SJSR. Conçue avec ❤️ pour la communauté SJSR / TDAH francophone.
+          Ton journal, ton agenda et ton placard restent <strong>uniquement sur cet appareil</strong>. Pense à les exporter de temps en temps : Journal → Historique → Exporter.
         </p>
       </div>
       <div class="journal-block">
-        <div class="jblock-title">📋 Conditions d'utilisation</div>
-        <p style="font-size:0.82rem;color:var(--text-mid);line-height:1.7;margin-bottom:10px;">
-          <strong>1. Objet</strong><br>
-          Flōra est une application de bien-être et d'information nutritionnelle. Elle ne constitue pas un avis médical et ne remplace pas une consultation.
-        </p>
-        <p style="font-size:0.82rem;color:var(--text-mid);line-height:1.7;margin-bottom:10px;">
-          <strong>2. Données personnelles</strong><br>
-          Toutes vos données (journal, profil, agenda) sont stockées <strong>uniquement sur votre appareil</strong>. Aucune donnée n'est transmise à des serveurs tiers.
-        </p>
-        <p style="font-size:0.82rem;color:var(--text-mid);line-height:1.7;margin-bottom:10px;">
-          <strong>3. Abonnement Premium</strong><br>
-          L'abonnement Premium à 4,99€/mois est sans engagement. Résiliation possible à tout moment depuis Stripe.
-        </p>
-        <p style="font-size:0.82rem;color:var(--text-mid);line-height:1.7;margin-bottom:10px;">
-          <strong>4. Responsabilité</strong><br>
-          Les informations nutritionnelles fournies sont à titre indicatif. En cas de pathologie, consultez toujours un professionnel de santé avant de modifier votre alimentation.
-        </p>
-        <p style="font-size:0.82rem;color:var(--text-mid);line-height:1.7;">
-          <strong>5. Contact</strong><br>
-          kettyburel@gmail.com
-        </p>
-      </div>
-      <div class="journal-block">
-        <div class="jblock-title">🔒 Mentions légales</div>
-        <p style="font-size:0.82rem;color:var(--text-mid);line-height:1.7;">
-          Éditrice : Ketty Burel · Maisons-Alfort (94700), France<br>
-          Hébergement : GitHub Pages (GitHub Inc., San Francisco, CA)<br>
-          Paiements : Stripe Inc.
+        <div class="jblock-title">🩺 À savoir</div>
+        <p style="font-size:0.88rem;color:var(--text-mid);line-height:1.7;">
+          Flōra donne des informations de bien-être et ne remplace pas un avis médical. En cas de maladie ou de traitement, parles-en à ton médecin ou à ton pharmacien.
         </p>
       </div>
       <div style="text-align:center;padding:16px 0;color:var(--text-light);font-size:0.78rem;">
-        Flōra v1.2 · Conçu avec ❤️ pour la communauté SJSR / TDAH
+        Flōra v3.1 · Application familiale, sans compte ni abonnement
       </div>
     </section>
 
@@ -631,13 +542,18 @@
         <button id="placard-clear-btn" onclick="clearPlacardSearch()" style="display:none;position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:1.1rem;color:var(--text-light);cursor:pointer;">✕</button>
       </div>
 
+      <!-- Liste de courses d'après l'agenda -->
+      <button class="btn-primary full-width" style="margin-bottom:12px;" onclick="generateShoppingList()">
+        🛒 Ma liste de courses d'après l'agenda
+      </button>
+
       <!-- Bouton ajouter -->
       <button class="btn-primary full-width" style="margin-bottom:16px;" onclick="openPlacardAddModal()">
         + Ajouter un ingrédient personnalisé
       </button>
 
-      <!-- Bouton importer un ticket (admin uniquement) -->
-      <button id="btn-ticket-import" class="btn-primary full-width admin-only hidden" style="margin-bottom:16px;background:linear-gradient(135deg, #c0a878 0%, #8a6f5a 100%);" onclick="openTicketImportModal()">
+      <!-- Bouton importer un ticket -->
+      <button id="btn-ticket-import" class="btn-primary full-width" style="margin-bottom:16px;background:linear-gradient(135deg, #c0a878 0%, #8a6f5a 100%);" onclick="openTicketImportModal()">
         📃 Importer un ticket de caisse
       </button>
 
@@ -654,20 +570,8 @@
           <input type="number" class="field inline" id="budget-input" value="80" min="10" max="300" placeholder="€" />
           <span class="budget-euro">€ / semaine</span>
         </div>
-        <button class="btn-primary full-width" style="margin-top:12px" onclick="generateShoppingList()">
-          🛒 Générer ma liste de courses
-        </button>
-      </div>
-
-      <!-- Catégories d'ingrédients -->
-      <div class="journal-block">
-        <div class="jblock-title">📦 Ce que j'ai déjà</div>
-        <p style="font-size:0.8rem;color:var(--text-light);margin-bottom:12px;">
-          Cochez les ingrédients déjà dans votre cuisine.
-        </p>
-        <div id="placard-categories"></div>
-        <button class="btn-primary full-width" style="margin-top:16px" onclick="filterRecettesByPlacard()">
-          🌿 Voir les recettes avec mon placard
+        <button class="btn-primary full-width" style="margin-top:12px" onclick="generateShoppingListType()">
+          💡 Idées de courses selon ce budget
         </button>
       </div>
 
@@ -685,6 +589,19 @@
           <div id="shopping-menus-content"></div>
         </div>
       </div>
+
+      <!-- Catégories d'ingrédients -->
+      <div class="journal-block">
+        <div class="jblock-title">📦 Ce que j'ai déjà</div>
+        <p style="font-size:0.8rem;color:var(--text-light);margin-bottom:12px;">
+          Cochez les ingrédients déjà dans votre cuisine.
+        </p>
+        <div id="placard-categories"></div>
+        <button class="btn-primary full-width" style="margin-top:16px" onclick="filterRecettesByPlacard()">
+          🌿 Voir les recettes avec mon placard
+        </button>
+      </div>
+
     </section>
 
     <!-- ============== BATCH ============== -->
@@ -963,58 +880,8 @@
   </nav>
 </div>
 
-<!-- ================================================================
-     PREMIUM MODAL (hors #app pour rester accessible)
-     ================================================================ -->
-<div id="premium-modal" class="modal hidden">
-  <div class="modal-overlay" onclick="closePremium()"></div>
-  <div class="modal-card premium-modal-card">
-    <button class="modal-close" onclick="closePremium()">✕</button>
-    <div class="premium-header">
-      <div class="premium-logo">Flōra ⭐</div>
-      <h2>Passez à Premium</h2>
-      <p>Tout ce dont vous avez besoin pour votre bien-être</p>
-    </div>
-    <div class="premium-features">
-      <div class="pf-item">✅ Bibliothèque complète (176 recettes)</div>
-      <div class="pf-item">✅ Nouvelles recettes chaque mois</div>
-      <div class="pf-item">✅ Générateur de menus illimité</div>
-      <div class="pf-item">✅ Plan mensuel détaillé</div>
-      <div class="pf-item">✅ Statistiques & tendances avancées</div>
-      <div class="pf-item">✅ Export journal PDF</div>
-      <div class="pf-item">✅ Rappels personnalisés</div>
-    </div>
-    <div class="premium-price">4,99€ <span>/mois</span></div>
-    <a href="https://buy.stripe.com/eVqeVcbsX136eDj0rR9EI00"
-       target="_blank"
-       class="btn-premium large"
-       style="display:block;text-align:center;text-decoration:none;margin-top:12px;"
-       onclick="closePremium()">
-      💳 S'abonner — 4,99€/mois
-    </a>
-    <div class="stripe-badge">
-      🔒 Paiement sécurisé par <strong>Stripe</strong> · Résiliation à tout moment
-    </div>
-    <div class="code-separator">
-      <span>— ou —</span>
-    </div>
-    <p style="font-size:0.8rem;color:var(--text-mid);text-align:center;margin-bottom:8px;">
-      Déjà abonné·e ? Entrez votre code reçu par email :
-    </p>
-    <div class="code-unlock">
-      <input type="text" class="field" id="promo-code"
-             placeholder="FLORA-XXXXXXXX"
-             oninput="this.value = this.value.toUpperCase()" />
-      <button class="btn-link" onclick="checkCode()">Activer</button>
-    </div>
-    <div id="code-error" class="code-error hidden">❌ Code invalide. Vérifiez votre email.</div>
-    <div id="code-success" class="code-success hidden">✅ Premium activé ! Bienvenue 🌿</div>
-  </div>
-</div>
-
 <!-- Styles spécifiques au module Suivi douleurs -->
 <style>
-.admin-only.hidden { display: none !important; }
 
 .dol-eva-scale {
   display: grid;
@@ -1155,6 +1022,7 @@
 <script src="flora_recettes.js"></script>
 <script src="flora-illustrations.js"></script>
 <script src="app.js"></script>
+<script src="flora-courses.js"></script>
 <script src="flora-ghibli-anim.js"></script>
 </body>
 </html>

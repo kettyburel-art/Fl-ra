@@ -3302,10 +3302,10 @@ button,
 [data-theme="dark"] {
   --green-deep: #4a8068;
   --green-mid: #5a9078;
-  --green-pale: #2a3d36;
+  --green-pale: #2b3f52;
   --cream: #1a1f1c;          /* Fond principal sombre */
   --cream-dark: #14181a;      /* Fond plus profond */
-  --white: #232a26;           /* Cartes (était #fff en clair) */
+  --white: #283354;           /* Cartes (était #fff en clair) */
   --text-dark: #f5efe8;       /* Texte principal */
   --text-mid: #d4ccc0;        /* Texte secondaire */
   --text-light: #9eaba2;      /* Texte tertiaire */
@@ -3324,7 +3324,7 @@ button,
 
 /* Header sombre */
 [data-theme="dark"] .topbar {
-  background: #0d1210;
+  background: #141a33;
   border-bottom-color: rgba(255, 255, 255, 0.06);
 }
 
@@ -3344,7 +3344,7 @@ button,
 [data-theme="dark"] input,
 [data-theme="dark"] textarea,
 [data-theme="dark"] select {
-  background: #1a201d;
+  background: #1b2340;
   color: var(--text-dark);
   border-color: rgba(255, 255, 255, 0.08);
 }
@@ -3356,7 +3356,7 @@ button,
 
 /* Chips */
 [data-theme="dark"] .chip {
-  background: #2c332f;
+  background: #2b3760;
   color: var(--text-mid);
 }
 
@@ -3367,7 +3367,7 @@ button,
 
 /* Modals */
 [data-theme="dark"] .flora-modal-content {
-  background: #232a26;
+  background: #283354;
   color: var(--text-dark);
 }
 
@@ -3382,13 +3382,13 @@ button,
 
 [data-theme="dark"] .flora-modal-footer,
 [data-theme="dark"] .flora-modal-header {
-  background: #232a26;
+  background: #283354;
   border-color: rgba(255, 255, 255, 0.06);
 }
 
 /* Bandeaux compléments */
 [data-theme="dark"] .comp-meds-banner {
-  background: linear-gradient(135deg, #2a3d36, #1f2622);
+  background: linear-gradient(135deg, #2b3f52, #1f2848);
 }
 
 [data-theme="dark"] .comp-legend {
@@ -3396,7 +3396,7 @@ button,
 }
 
 [data-theme="dark"] .comp-fiche-sources {
-  background: #1a201d;
+  background: #1b2340;
 }
 
 /* Journal blocks */
@@ -3424,15 +3424,15 @@ button,
 }
 
 [data-theme="dark"] .insights-intro {
-  background: linear-gradient(135deg, #2a3d36, #2c2820);
+  background: linear-gradient(135deg, #2b3f52, #33304f);
 }
 
 [data-theme="dark"] .insights-empty {
-  background: linear-gradient(135deg, #2a3d36, #1f2622);
+  background: linear-gradient(135deg, #2b3f52, #1f2848);
 }
 
 [data-theme="dark"] .insights-period-selector {
-  background: #1a201d;
+  background: #1b2340;
 }
 
 [data-theme="dark"] .insights-period-btn {
@@ -3459,7 +3459,7 @@ button,
 
 /* Section données (export/import) */
 [data-theme="dark"] .data-management-section {
-  background: linear-gradient(135deg, #2c2820, #232a26);
+  background: linear-gradient(135deg, #33304f, #283354);
   border-color: rgba(232, 185, 79, 0.2);
 }
 
@@ -3481,7 +3481,7 @@ button,
 
 /* Bottom nav */
 [data-theme="dark"] .bottom-nav {
-  background: #0d1210;
+  background: #141a33;
   border-top-color: rgba(255, 255, 255, 0.06);
 }
 
@@ -3491,20 +3491,20 @@ button,
 
 /* Symptômes chips */
 [data-theme="dark"] .symptome-chip {
-  background: #2c332f;
+  background: #2b3760;
   border-color: rgba(255, 255, 255, 0.08);
   color: var(--text-mid);
 }
 
 /* Habitudes — verres d'eau */
 [data-theme="dark"] button[aria-label^="Verre"] {
-  background-color: #1a201d !important;
+  background-color: #1b2340 !important;
   color: #6c8278 !important;
 }
 
 /* Liste de courses */
 [data-theme="dark"] .shopping-empty {
-  background: linear-gradient(135deg, #2a3d36, #1f2622);
+  background: linear-gradient(135deg, #2b3f52, #1f2848);
 }
 
 [data-theme="dark"] .shopping-meta {
@@ -3513,7 +3513,7 @@ button,
 
 /* Recettes — emoji background */
 [data-theme="dark"] .recette-emoji {
-  background: linear-gradient(135deg, #2a3d36, #2c332f);
+  background: linear-gradient(135deg, #2b3f52, #2b3760);
 }
 
 [data-theme="dark"] .recette-emoji::after {
@@ -3540,10 +3540,10 @@ button,
   [data-theme="auto"] {
     --green-deep: #4a8068;
     --green-mid: #5a9078;
-    --green-pale: #2a3d36;
+    --green-pale: #2b3f52;
     --cream: #1a1f1c;
     --cream-dark: #14181a;
-    --white: #232a26;
+    --white: #283354;
     --text-dark: #f5efe8;
     --text-mid: #d4ccc0;
     --text-light: #9eaba2;
@@ -3618,7 +3618,7 @@ button,
 }
 
 [data-theme="dark"] .theme-selector {
-  background: #1a201d;
+  background: #1b2340;
 }
 
 [data-theme="dark"] .theme-option.active {
@@ -3657,7 +3657,7 @@ button,
    ================================================================ */
 
 [data-theme="dark"] .recipe-conseil {
-  background: #2a2820 !important;
+  background: #33304f !important;
   border: 1px solid rgba(232, 185, 79, 0.5) !important;
   color: #f0e0b0 !important;
 }
@@ -3697,7 +3697,7 @@ button,
   transform: scale(0.97);
 }
 [data-theme="dark"] .repas-mode-btn {
-  background: var(--card-bg, #2a2620);
+  background: var(--card-bg, #1b2340);
   border-color: rgba(255, 255, 255, 0.1);
   color: #e8dfc8;
 }

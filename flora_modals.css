@@ -1858,7 +1858,7 @@ button[aria-label^="Verre"]:focus-visible {
 }
 
 [data-theme="dark"] .repas-libre-ing-chip:hover {
-  background: #2c332f;
+  background: #2b3760;
   border-color: rgba(255,255,255,0.18);
 }
 

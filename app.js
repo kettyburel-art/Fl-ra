@@ -224,9 +224,9 @@ window.floraSafeRemove = function(key) {
     [data-theme="dark"] .agenda-toggle-btn,
     [data-theme="dark"] .drawer-close,
     [data-theme="dark"] .serenite-drawer-close { color: #d4ccc0; }
-    [data-theme="dark"] .agenda-nav-btn { background: #1a201d; color: #f5efe8; }
-    [data-theme="dark"] .date-nav-btn { background: #232a26; border-color: rgba(255,255,255,0.08); }
-    [data-theme="dark"] .drawer-close { background: #1a201d; }
+    [data-theme="dark"] .agenda-nav-btn { background: #1b2340; color: #f5efe8; }
+    [data-theme="dark"] .date-nav-btn { background: #283354; border-color: rgba(255,255,255,0.08); }
+    [data-theme="dark"] .drawer-close { background: #1b2340; }
     [data-theme="dark"] .serenite-drawer-close { background: rgba(255,255,255,0.08); }
   `;
   document.head.appendChild(style);
@@ -276,7 +276,7 @@ window.floraSafeRemove = function(key) {
       font-weight: 600;
     }
     [data-theme="dark"] .symptome-chip {
-      background: #1a201d;
+      background: #1b2340;
       border-color: rgba(255,255,255,0.1);
       color: #d4ccc0;
     }
@@ -303,7 +303,7 @@ window.floraSafeRemove = function(key) {
     .repas-mode-btn:hover { background:var(--cream-dark); }
     .repas-mode-btn:active { transform: scale(0.96); }
     [data-theme="dark"] .repas-mode-btn {
-      background: #1a201d;
+      background: #1b2340;
       border-color: rgba(255,255,255,0.1);
       color: #d4ccc0;
     }
@@ -653,14 +653,14 @@ window.floraSafeRemove = function(key) {
     }
 
     /* === DARK theme adaptations === */
-    [data-theme="dark"] .repas-libre-ing-chip { background: #1a201d; border-color: rgba(255,255,255,0.1); color: #d4ccc0; }
+    [data-theme="dark"] .repas-libre-ing-chip { background: #1b2340; border-color: rgba(255,255,255,0.1); color: #d4ccc0; }
     [data-theme="dark"] .repas-libre-selected,
     [data-theme="dark"] .repas-libre-empty,
-    [data-theme="dark"] .repas-libre-save-toggle { background: #1a201d; }
-    [data-theme="dark"] .flora-modal-content { background: #232a26; }
-    [data-theme="dark"] .flora-btn-secondary { background: #1a201d; color: #d4ccc0; border-color: rgba(255,255,255,0.1); }
-    [data-theme="dark"] .settings-group { background: #232a26; }
-    [data-theme="dark"] .today-meals-block { background: #232a26; }
+    [data-theme="dark"] .repas-libre-save-toggle { background: #1b2340; }
+    [data-theme="dark"] .flora-modal-content { background: #283354; }
+    [data-theme="dark"] .flora-btn-secondary { background: #1b2340; color: #d4ccc0; border-color: rgba(255,255,255,0.1); }
+    [data-theme="dark"] .settings-group { background: #283354; }
+    [data-theme="dark"] .today-meals-block { background: #283354; }
   `;
   document.head.appendChild(style);
 })();
@@ -743,14 +743,14 @@ const NUTRI_MAP = {
   75: { omega3:'+++', proteines:'++', magnesium:'+', conseil:'Servez le tartare bien froid — posez le bol 10 min au congélateur.', portion:'1 assiette', temps_actif:'15 min' },
   76: { vitC:'+++', fer:'+', antioxydants:'++', conseil:'Le poivron rouge est le légume le plus riche en vitamine C — 3× une orange.', portion:'1 assiette', temps_actif:'15 min' },
   77: { omega3:'+++', proteines:'++', vitC:'+', conseil:'La papillote garde tous les oméga-3 intacts — ne jamais frire le saumon.', portion:'1 papillote', temps_actif:'5 min' },
-  // Snacks Premium
+  // Snacks
   161: { antioxydants:'+++', magnesium:'+',     conseil:'Le matcha grade cérémonie ne doit jamais être préparé avec de l\'eau bouillante.', portion:'1 grand verre', temps_actif:'5 min' },
   // Brunch
   139: { magnesium:'+++', fer:'++', antioxydants:'++', conseil:'Laissez reposer la pâte 10 min — le sarrasin absorbe le liquide et épaissit.', portion:'6 pancakes', temps_actif:'15 min' },
   140: { omega3:'+++', proteines:'++', fer:'+', conseil:'L\'œuf poché parfait : eau frémissante (pas bouillante) + trait de vinaigre.', portion:'2 toasts', temps_actif:'10 min' },
   141: { vitC:'+++', fer:'+', antioxydants:'++', conseil:'Craquez 4 œufs directement dans la sauce chaude sans mélanger.', portion:'2 personnes', temps_actif:'15 min' },
   142: { antioxydants:'+++', omega3:'+', magnesium:'+', conseil:'La texture doit être épaisse comme de la crème glacée — ajoutez moins de lait.', portion:'1 grand bol', temps_actif:'10 min' },
-  // Premium hors du commun
+  // Hors du commun
   154: { fer:'+++', proteines:'+++', omega3:'+', conseil:'Les encornets doivent être parfaitement secs avant cuisson — l\'humidité empêche la coloration.', portion:'1 assiette', temps_actif:'15 min' },
   155: { fer:'+++', omega3:'+++', antioxydants:'++', conseil:'L\'huile de lin ne supporte pas la chaleur — ajoutez-la toujours froide.', portion:'1 assiette', temps_actif:'20 min' },
   156: { omega3:'+++', proteines:'++', vitC:'++', conseil:'Le maquereau doit être ultra-frais — achetez-le le matin même.', portion:'1 assiette', temps_actif:'15 min' },
@@ -780,7 +780,6 @@ if (typeof RECETTES !== 'undefined' && Array.isArray(RECETTES)) {
 let profile       = {};
 let journal       = {};
 let agenda        = {};
-let isPremium     = false;
 let currentCatFilter = '';
 
 // ============================================================
@@ -928,7 +927,6 @@ function loadState() {
   journal      = lireDonnee('flora_journal');
   agenda       = lireDonnee('flora_agenda');
   placardItems = lireDonnee('flora_placard');
-  try { isPremium = localStorage.getItem('flora_premium') === 'true'; } catch(e) {}
 }
 
 function lireDonnee(cle) {
@@ -956,18 +954,6 @@ function saveState() {
   try {
     localStorage.setItem('flora_placard', JSON.stringify(placardItems || {}));
   } catch(e) { console.error('[Flōra] Erreur save placard:', e); }
-}
-
-// unlockDemo — ouvre la modale premium sur la zone code
-function unlockDemo() {
-  showPremium();
-  setTimeout(() => {
-    const input = document.getElementById('promo-code');
-    if (input) {
-      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      input.focus();
-    }
-  }, 300);
 }
 
 // ============================
@@ -1212,168 +1198,15 @@ function enableNotifications() {
 // ============================
 // APP INIT
 // ============================
-// SYSTÈME D'ACCÈS BÊTA (pas un système d'authentification)
+// PRÉPARATION AU DÉMARRAGE
 // ============================
-// ⚠️ Ces "mots de passe" sont visibles dans le code source : ce sont des codes
-// d'accès partagés, pas des mots de passe sécurisés. Ils servent uniquement à
-// distinguer les rôles pendant la phase bêta. Le statut Premium se contourne
-// trivialement côté client (localStorage). Un vrai backend (Cloudflare Worker
-// + KV ou Stripe Customer Portal) sera nécessaire pour une monétisation réelle.
-
-const ACCOUNTS = {
-  // Compte administrateur (Ketty) — mot de passe stocké en SHA-256
-  'ketty@flora.app': {
-    passwordHash: '44c691169d5a00731ad5b4c2d0c3e27276d92fd83a4045d4a7c54acbb5a999f7',
-    role: 'admin',
-    name: 'Ketty',
-    premium: true
-  },
-  // Compte invité bêta — à partager avec tes proches testeurs
-  'invite@flora.app': {
-    passwordHash: '1a285c8f230cdf95395e7483178fdf4a96bef06c41728586d119a49973a5dfc8',
-    role: 'beta',
-    name: 'Invité·e',
-    premium: true
-  },
-  // Comptes premium futurs : à gérer côté serveur, pas ici
-};
-
-// Hash SHA-256 (API native du navigateur)
-async function hashPassword(str) {
-  const data = new TextEncoder().encode(str);
-  const buf = await crypto.subtle.digest('SHA-256', data);
-  return Array.from(new Uint8Array(buf))
-    .map(b => b.toString(16).padStart(2, '0'))
-    .join('');
-}
-
-let currentUser = null;
-
-function showLogin() {
-  const modal = document.getElementById('login-modal');
-  if (modal) modal.classList.remove('hidden');
-  setTimeout(() => {
-    const emailEl = document.getElementById('login-email');
-    if (emailEl) emailEl.focus();
-  }, 100);
-}
-
-function closeLogin() {
-  const modal = document.getElementById('login-modal');
-  if (modal) modal.classList.add('hidden');
-  const errEl = document.getElementById('login-error');
-  if (errEl) errEl.classList.add('hidden');
-  const emailEl = document.getElementById('login-email');
-  if (emailEl) emailEl.value = '';
-  const pwEl = document.getElementById('login-password');
-  if (pwEl) pwEl.value = '';
-}
-
-async function doLogin() {
-  const emailEl = document.getElementById('login-email');
-  const pwEl    = document.getElementById('login-password');
-  const errorEl = document.getElementById('login-error');
-  if (!emailEl || !pwEl) return;
-  
-  const email    = (emailEl.value || '').trim().toLowerCase();
-  const password = pwEl.value || '';
-
-  const account = ACCOUNTS[email];
-  const pwHash  = await hashPassword(password);
-
-  if (!account || account.passwordHash !== pwHash) {
-    if (errorEl) {
-      errorEl.textContent = '❌ Email ou mot de passe incorrect.';
-      errorEl.classList.remove('hidden');
-    }
-    return;
-  }
-
-  // Connexion réussie
-  currentUser = Object.assign({ email: email }, account);
-  isPremium = !!account.premium;
-  try { localStorage.setItem('flora_premium', 'true'); } catch(_) {}
-  try { localStorage.setItem('flora_user_email', email); } catch(_) {}
-  try { localStorage.setItem('flora_user_name', account.name); } catch(_) {}
-
-  // Mettre à jour le profil
-  if (account.name) {
-    profile.name = account.name;
-    saveState();
-  }
-
-  closeLogin();
-  if (typeof loadProfil === 'function') loadProfil();
-  if (typeof renderRecettes === 'function') renderRecettes();
-  if (typeof updateLoginButton === 'function') updateLoginButton();
-  if (typeof updateDouleursAdminVisibility === 'function') updateDouleursAdminVisibility();
-  if (typeof updateTicketBtnVisibility === 'function') updateTicketBtnVisibility();
-
-  // Toast de bienvenue
-  const msg = document.createElement('div');
-  const icon = account.role === 'admin' ? '👑' : account.role === 'beta' ? '🌿' : '✨';
-  const roleLabel = account.role === 'admin' ? ' (Admin)' : account.role === 'beta' ? ' (Bêta testeur·se)' : ' Premium';
-  msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--accent-fond);color:var(--white);padding:12px 24px;border-radius:99px;font-size:0.88rem;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.25);white-space:nowrap;';
-  msg.textContent = icon + ' Bienvenue ' + account.name + ' !' + roleLabel;
-  document.body.appendChild(msg);
-  setTimeout(function() { msg.remove(); }, 3000);
-}
-
-function doLogout() {
-  currentUser = null;
-  isPremium = false;
-  try { localStorage.removeItem('flora_premium'); } catch(_) {}
-  try { localStorage.removeItem('flora_user_email'); } catch(_) {}
-  try { localStorage.removeItem('flora_user_name'); } catch(_) {}
-  if (typeof renderRecettes === 'function') renderRecettes();
-  if (typeof loadProfil === 'function') loadProfil();
-  if (typeof updateLoginButton === 'function') updateLoginButton();
-  if (typeof updateDouleursAdminVisibility === 'function') updateDouleursAdminVisibility();
-  if (typeof updateTicketBtnVisibility === 'function') updateTicketBtnVisibility();
-
-  const msg = document.createElement('div');
-  msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--text-mid);color:var(--white);padding:10px 20px;border-radius:99px;font-size:0.85rem;z-index:9999;';
-  msg.textContent = '👋 Déconnecté·e';
-  document.body.appendChild(msg);
-  setTimeout(function() { msg.remove(); }, 2000);
-}
-
-function updateLoginButton() {
-  const btn = document.getElementById('header-login-btn');
-  if (!btn) return;
-  if (currentUser) {
-    btn.textContent = currentUser.role === 'admin' ? '👑' : '✨';
-    btn.title = `Connecté·e : ${currentUser.email}`;
-    btn.onclick = () => {
-      if (confirm(`Déconnexion de ${currentUser.email} ?`)) doLogout();
-    };
-  } else {
-    btn.textContent = '🔑';
-    btn.title = 'Se connecter';
-    btn.onclick = showLogin;
-  }
-}
-
-function tryLoginOnEnter(e) {
-  if (e.key === 'Enter') doLogin();
-}
+// Application familiale : tout est ouvert, sans compte ni abonnement.
 
 function initLogin() {
-  // Restaurer session si email stocké
-  const savedEmail = localStorage.getItem('flora_user_email');
-  if (savedEmail && ACCOUNTS[savedEmail]) {
-    currentUser = { email: savedEmail, ...ACCOUNTS[savedEmail] };
-    isPremium = true;
-  }
-  updateLoginButton();
-  // Module douleurs : afficher la carte d'accueil si admin
-  if (typeof updateDouleursAdminVisibility === 'function') {
-    updateDouleursAdminVisibility();
-  }
-  // Module ticket : afficher le bouton si admin
-  if (typeof updateTicketBtnVisibility === 'function') {
-    updateTicketBtnVisibility();
-  }
+  // Restes de l'ancien système de comptes
+  try { ['flora_premium', 'flora_user_email', 'flora_user_name'].forEach(function(k) { localStorage.removeItem(k); }); } catch(_) {}
+  // Suivi des douleurs : état affiché sur l'accueil
+  updateDouleursTodayStatus();
   // Nettoyage doublons Autres achats (one-shot)
   if (typeof cleanAutresAchatsDuplicatesOnce === 'function') {
     cleanAutresAchatsDuplicatesOnce();
@@ -2506,11 +2339,12 @@ function setBudget(amount) {
   // Régénérer automatiquement la liste si elle est déjà visible
   const result = document.getElementById('shopping-result');
   if (result && !result.classList.contains('hidden')) {
-    generateShoppingList();
+    generateShoppingListType();
   }
 }
 
-function generateShoppingList() {
+// Liste type selon le budget, quand l'agenda est vide (la liste d'après l'agenda est dans flora-courses.js)
+function generateShoppingListType() {
   const budgetInput = document.getElementById('budget-input');
   const budget = budgetInput ? (parseInt(budgetInput.value) || 80) : 80;
   currentBudget = budget;
@@ -2922,9 +2756,9 @@ function skipBatchStep(idx) {
 function importBatchToAgenda() {
   // Génère un menu depuis les recettes batch et l'importe dans l'agenda
   const today = new Date();
-  const petits = RECETTES.filter(r => r.cat === 'petit-dejeuner' && !r.premium);
-  const dejs   = RECETTES.filter(r => r.cat === 'dejeuner' && !r.premium);
-  const dins   = RECETTES.filter(r => r.cat === 'diner' && !r.premium);
+  const petits = RECETTES.filter(r => r.cat === 'petit-dejeuner');
+  const dejs   = RECETTES.filter(r => r.cat === 'dejeuner');
+  const dins   = RECETTES.filter(r => r.cat === 'diner');
   const pick   = arr => arr[Math.floor(Math.random() * arr.length)];
 
   for (let i = 0; i < 5; i++) {
@@ -2950,7 +2784,6 @@ function importBatchToAgenda() {
 
 function initPlacard() {
   // Affichage du bouton Importer ticket selon rôle admin
-  if (typeof updateTicketBtnVisibility === 'function') updateTicketBtnVisibility();
 
   try {
     const raw = localStorage.getItem('flora_placard');
@@ -2994,7 +2827,7 @@ function initApp() {
   // Recette du jour — change chaque jour, cliquable directement
   // Personnalisée selon le profil : carence en fer ou TDAH → priorité fer/dopamine
   try {
-    let rdjPool = RECETTES.filter(r => !r.premium);
+    let rdjPool = RECETTES.slice();
     if (profile.carenceFer || profile.tdah) {
       const motsFer = ['lentille', 'pois chiche', 'haricot', 'épinard', 'persil',
                        'tofu', 'sardine', 'thon', 'maquereau', 'graine de courge',
@@ -3064,7 +2897,6 @@ function showPage(page) {
     if (page === 'apropos')    { /* static */ }
     if (page === 'batch')      { /* batch s'initialise via generateBatch() */ }
     if (page === 'generateur') {
-      if (typeof checkGenAccess === 'function') checkGenAccess();
       // Réinitialiser sur l'onglet semaine à chaque ouverture
       const firstTab = document.querySelector('#page-generateur .jtab');
       if (firstTab) switchGenTab('semaine', firstTab);
@@ -3215,8 +3047,7 @@ function renderTodayMeals() {
   var html = '';
   items.forEach(function(it) {
     var r = it.recette;
-    var locked = r.premium && !isPremium;
-    var fnCall = r.libre ? 'showPage(\'agenda\')' : locked ? 'openRecettePreview(' + r.id + ')' : 'openRecette(' + r.id + ')';
+    var fnCall = r.libre ? 'showPage(\'agenda\')' : 'openRecette(' + r.id + ')';
     html += '<div class="today-meal-item" onclick="' + fnCall + '">';
     html +=   '<div class="today-meal-emoji">' + recetteVisuel(r) + '</div>';
     html +=   '<div class="today-meal-info">';
@@ -5075,7 +4906,7 @@ function exportJournalPDF() {
   html += '<strong>≈</strong> : horaires incomplets, nuit non comptée dans le sommeil moyen. ';
   html += '<strong>Qualité du sommeil :</strong> 1 à 5 étoiles.</div>';
 
-  html += '<div class="footer">Flōra — Application bien-être SJSR/TDAH anti-inflammatoire · kettyburel-art.github.io/Fl-ra/<br>';
+  html += '<div class="footer">Flōra — Application bien-être SJSR/TDAH anti-inflammatoire<br>';
   html += 'Document généré automatiquement · À partager avec votre médecin si besoin</div>';
 
   html += '<scr' + 'ipt>setTimeout(function(){ window.print(); }, 600);</scr' + 'ipt>';
@@ -5156,7 +4987,7 @@ var RECETTES_LOT = 12;
 function recettesCle() {
   var s = document.getElementById('recette-search');
   return JSON.stringify([s ? s.value : '', currentCatFilter, currentFavorisFilter ? Object.keys(floraFavoris) : 0, currentNutriFilter,
-    window._placardFilter || 0, isPremium, RECETTES.length, floraMyRecettes]);
+    window._placardFilter || 0, RECETTES.length, floraMyRecettes]);
 }
 
 function renderRecettes() {
@@ -5206,33 +5037,8 @@ function renderRecettes() {
   }
 
   const carte = r => {
-    const locked = r.premium && !isPremium;
-
-    // Carte premium verrouillée — avec aperçu alléchant
-    if (locked) {
-      return `
-        <div class="recette-card recette-card-locked" onclick="openRecettePreview(${r.id})">
-          <div class="recette-emoji recette-emoji-blurred cat-${r.cat}">${recetteVisuel(r)}</div>
-          <div class="recette-lock-overlay">
-            <div class="recette-lock-icon">⭐</div>
-            <div class="recette-lock-label">Premium</div>
-          </div>
-          <div class="recette-info">
-            <div class="recette-name">${r.nom}</div>
-            <div class="recette-meta">
-              <span class="recette-time">⏱ ${r.temps}</span>
-              <span class="recette-tag premium">⭐ Premium</span>
-            </div>
-          </div>
-        </div>`;
-    }
-
-    // Carte normale déverrouillée
-    // Badge "Échantillon" affiché aux non-premium sur les recettes gratuites
-    const showSample = !isPremium && !r.premium;
     return `
       <div class="recette-card" onclick="openRecette(${r.id})">
-        ${showSample ? '<div class="recette-sample-badge">🌿 Échantillon</div>' : ''}
         <div class="recette-emoji cat-${r.cat}">${recetteVisuel(r)}</div>
         <button class="recette-fav-btn ${isFavori(r.id) ? 'fav-active' : ''}"
                 data-fav-id="${r.id}"
@@ -5298,97 +5104,9 @@ function renderRecettes() {
   }
 }
 
-// Aperçu séduisant pour recettes Premium verrouillées
-function openRecettePreview(id) {
-  const r = RECETTES.find(x => x.id === id);
-  if (!r) return;
-
-  const modal   = document.getElementById('recette-modal');
-  const content = document.getElementById('modal-content');
-
-  // Masquer partiellement les ingrédients (2 visibles, reste flou)
-  const ingVisibles  = r.ingredients.slice(0, 2);
-  const ingCaches    = r.ingredients.slice(2);
-
-  content.innerHTML = `
-    <div class="modal-recipe-header cat-${r.cat}">
-      <div class="modal-recipe-emoji">${recetteVisuel(r)}</div>
-      <div class="modal-recipe-title">${r.nom}</div>
-      <div class="recipe-meta-row">
-        <span class="chip active">⏱ ${r.temps}</span>
-        ${r.calories ? `<span class="chip">${r.calories} kcal</span>` : ''}
-        <span class="chip">${r.diff}</span>
-        <span class="chip" style="background:var(--gold);color:var(--white);">⭐ Premium</span>
-      </div>
-    </div>
-
-    <!-- Bénéfices santé — 100% visible pour accrocher -->
-    <div class="recipe-benefits" style="border-left:3px solid var(--gold);">
-      🌿 ${r.benefices}
-    </div>
-
-    <!-- Ingrédients — aperçu partiel -->
-    <div class="recipe-section-title">Ingrédients (${r.portion || '1 personne'})</div>
-    <ul class="recipe-ingredient-list">
-      ${ingVisibles.map(i => `<li>${i}</li>`).join('')}
-      ${ingCaches.length ? `
-        <li class="ingredient-locked">
-          <span style="filter:blur(4px);user-select:none;">
-            ${ingCaches[0]}
-          </span>
-        </li>
-        ${ingCaches.length > 1 ? `
-          <li class="ingredient-locked" style="color:var(--text-light);font-style:italic;list-style:none;padding-left:0;">
-            + ${ingCaches.length - 1} autre${ingCaches.length > 2 ? 's' : ''} ingrédient${ingCaches.length > 2 ? 's' : ''}…
-          </li>` : ''}
-      ` : ''}
-    </ul>
-
-    <!-- Préparation — complètement masquée -->
-    <div class="recipe-section-title">Préparation</div>
-    <div class="preview-locked-steps">
-      <div class="preview-step-blur">
-        <div class="step-blur-line" style="width:90%"></div>
-        <div class="step-blur-line" style="width:75%"></div>
-        <div class="step-blur-line" style="width:82%"></div>
-      </div>
-      <div class="preview-lock-banner">
-        <div class="preview-lock-icon">🔒</div>
-        <div class="preview-lock-text">
-          <strong>Recette complète — Premium</strong><br>
-          <span>Accédez aux ${r.etapes.length} étapes de préparation</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- CTA Premium -->
-    <div class="preview-cta-block">
-      <div class="preview-cta-perks">
-        <span>✅ ${RECETTES.filter(x=>x.premium).length} recettes exclusives</span>
-        <span>✅ Générateur de menus illimité</span>
-        <span>✅ Statistiques bien-être avancées</span>
-      </div>
-      <a href="https://buy.stripe.com/eVqeVcbsX136eDj0rR9EI00"
-         target="_blank"
-         class="btn-premium large"
-         style="display:block;text-align:center;text-decoration:none;margin-top:12px;"
-         onclick="closeModal()">
-        💳 Passer à Premium — 4,99€/mois
-      </a>
-      <button class="btn-link" style="width:100%;margin-top:10px;text-align:center;" onclick="closeModal();showLogin();">
-        Déjà abonné·e ? Se connecter
-      </button>
-    </div>
-  `;
-
-  modal.classList.remove('hidden');
-}
-
 function openRecette(id) {
   const r = RECETTES.find(x => x.id === id);
   if (!r) return;
-
-  if (r.premium && !isPremium) { openRecettePreview(id); return; }
 
   const modal   = document.getElementById('recette-modal');
   const content = document.getElementById('modal-content');
@@ -5452,7 +5170,6 @@ function openRecette(id) {
       <!-- Tags alimentaires -->
       <div class="recipe-tags-row">
         ${tagLabels.map(t => `<span class="recipe-tag-pill" style="background:${t.color};color:${t.text};">${t.label}</span>`).join('')}
-        ${r.premium ? '<span class="recipe-tag-pill" style="background:var(--gold);color:#fff;">⭐ Premium</span>' : ''}
       </div>
     </div>
 
@@ -6204,7 +5921,7 @@ function editAgendaMeal(dk, slug) {
   }
 
   const compatibles = { dejeuner: ['dejeuner', 'diner', 'brunch'], diner: ['diner', 'dejeuner'], 'petit-dejeuner': ['petit-dejeuner', 'brunch'] }[cat] || [cat];
-  const recs = RECETTES.filter(r => compatibles.indexOf(r.cat) >= 0 && (!r.premium || isPremium));
+  const recs = RECETTES.filter(r => compatibles.indexOf(r.cat) >= 0);
   recs.sort(function(x, y) {
     return (y.isMyRecipe ? 1 : 0) - (x.isMyRecipe ? 1 : 0) || compatibles.indexOf(x.cat) - compatibles.indexOf(y.cat);
   });
@@ -6275,7 +5992,6 @@ function switchGenTab(tab, el) {
   document.querySelectorAll('#page-generateur .jtab').forEach(b => b.classList.remove('active'));
   if (el) el.classList.add('active');
 
-  if (tab === 'mensuel') renderPlanMensuel();
   if (tab === 'brunch')  renderBrunchList();
 }
 
@@ -6454,118 +6170,18 @@ if (typeof window.renderComplementsList === 'undefined') {
 const JOURS_SEMAINE = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
 const MOIS = ['jan','fév','mar','avr','mai','juin','juil','août','sep','oct','nov','déc'];
 
-function renderPlanMensuel() {
-  const now = new Date();
-  const moisNum = now.getMonth(); // 3=avril, 4=mai
-  // Plans disponibles pour 2026
-  const plansDisponibles = [3, 4]; // avril, mai
-  let moisAffiche;
-  if (plansDisponibles.includes(moisNum)) {
-    moisAffiche = moisNum;
-  } else {
-    // Hors avril/mai : afficher le plus proche du mois courant
-    moisAffiche = plansDisponibles.reduce((a, b) =>
-      Math.abs(b - moisNum) < Math.abs(a - moisNum) ? b : a
-    );
-  }
-  renderPlanMoisSpec(moisAffiche);
-}
-
-function renderPlanMoisSpec(moisIdx) {
-  const container = document.getElementById('plan-mensuel-content');
-  if (!container) return;
-
-  // Bug fix : protection si flora_plans.js n'est pas chargé
-  if (typeof PLAN_MENSUEL_AVRIL === 'undefined' || typeof PLAN_MENSUEL_MAI === 'undefined') {
-    container.innerHTML =
-      '<div style="text-align:center;padding:32px 20px;background:#fff4d6;border-radius:14px;color:#8a5e1a;">' +
-        '<div style="font-size:2.4rem;margin-bottom:10px;">📆</div>' +
-        '<div style="font-weight:600;margin-bottom:6px;">Plans mensuels en cours de préparation</div>' +
-        '<div style="font-size:0.85rem;line-height:1.5;">Les plans complets d\'avril et mai 2026 seront disponibles dans la prochaine mise à jour. En attendant, utilisez le générateur de menus hebdomadaire.</div>' +
-      '</div>';
-    return;
-  }
-
-  const plan    = moisIdx === 3 ? PLAN_MENSUEL_AVRIL : PLAN_MENSUEL_MAI;
-  const nomMois = moisIdx === 3 ? 'Avril 2026' : 'Mai 2026';
-  const annee   = 2026;
-  const getR    = id => RECETTES.find(r => r.id === id);
-  const now     = new Date();
-  const jourAuj = now.getDate();
-  const moisAuj = now.getMonth();
-
-  const selectorHTML = `
-    <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
-      <button class="budget-chip ${moisIdx===3?'active':''}" onclick="renderPlanMoisSpec(3)">🌸 Avril 2026</button>
-      <button class="budget-chip ${moisIdx===4?'active':''}" onclick="renderPlanMoisSpec(4)">🌿 Mai 2026</button>
-    </div>
-    <p style="font-size:0.78rem;color:var(--text-light);margin-bottom:12px;">
-      ${plan.length} jours · Cliquez sur une recette pour la voir · 📍 = aujourd\'hui
-    </p>
-  `;
-
-  const joursHTML = plan.map(jour => {
-    const date     = new Date(annee, moisIdx, jour.j);
-    const dayName  = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'][date.getDay()];
-    const isWE     = date.getDay() === 0 || date.getDay() === 6;
-    const isToday  = jour.j === jourAuj && moisIdx === moisAuj;
-    const isPast   = (moisIdx < moisAuj) || (moisIdx === moisAuj && jour.j < jourAuj);
-    const locked   = !isPremium && jour.j > 7;
-
-    const pdc   = getR(jour.pdc);
-    const dej   = getR(jour.dej);
-    const din   = getR(jour.din);
-    const snack = getR(jour.snack);
-
-    return `
-      <div class="plan-jour${locked?' plan-jour-locked':''}${isToday?' plan-jour-today':''}${isPast?' plan-jour-past':''}">
-        <div class="plan-jour-header">
-          <div class="plan-jour-date">
-            <strong>${dayName} ${jour.j}${isToday?' 📍':''}</strong>
-            <span class="plan-jour-theme">${jour.theme}</span>
-          </div>
-          ${locked?'<span class="plan-lock">⭐ Premium</span>':''}
-        </div>
-        ${locked?`
-          <div class="plan-locked-msg" onclick="showPremium()">
-            Débloquer ${nomMois} complet — Premium 4,99€/mois →
-          </div>
-        `:`
-          <div class="plan-repas">
-            ${pdc  ?`<div class="plan-meal" onclick="openRecette(${pdc.id})"><span class="plan-meal-label">${isWE?'🥂':'🌅'}</span><span>${pdc.emoji} ${pdc.nom}</span></div>`:''}
-            ${dej  ?`<div class="plan-meal" onclick="openRecette(${dej.id})"><span class="plan-meal-label">☀️</span><span>${dej.emoji} ${dej.nom}</span></div>`:''}
-            ${din  ?`<div class="plan-meal" onclick="openRecette(${din.id})"><span class="plan-meal-label">🌙</span><span>${din.emoji} ${din.nom}</span></div>`:''}
-            ${snack?`<div class="plan-meal" onclick="openRecette(${snack.id})" style="opacity:.75"><span class="plan-meal-label">🍎</span><span>${snack.emoji} ${snack.nom}</span></div>`:''}
-          </div>
-        `}
-      </div>
-    `;
-  }).join('');
-
-  container.innerHTML = selectorHTML + joursHTML;
-
-  // Scroll vers aujourd'hui si on est dans le bon mois
-  if (moisIdx === moisAuj) {
-    setTimeout(() => {
-      const todayEl = container.querySelector('.plan-jour-today');
-      if (todayEl) todayEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 200);
-  }
-}
-
 function renderBrunchList() {
   const container = document.getElementById('brunch-content');
   if (!container) return;
 
   const brunchs = RECETTES.filter(r => r.cat === 'brunch');
   container.innerHTML = brunchs.map(r => {
-    const locked = r.premium && !isPremium;
     return `
-      <div class="card" style="margin-bottom:10px;" onclick="${locked ? 'openRecettePreview('+r.id+')' : 'openRecette('+r.id+')'}">
-        <div class="card-icon">${r.emoji}${locked ? '' : ''}</div>
+      <div class="card" style="margin-bottom:10px;" onclick="openRecette(${r.id})">
+        <div class="card-icon">${r.emoji}</div>
         <div class="card-body">
           <div class="card-title">${r.nom}</div>
-          <div class="card-sub">⏱ ${r.temps}${r.calories ? ' · ' + r.calories + ' kcal' : ''}${r.premium ? ' · ⭐ Premium' : ''}</div>
+          <div class="card-sub">⏱ ${r.temps}${r.calories ? ' · ' + r.calories + ' kcal' : ''}</div>
         </div>
         <div class="card-arrow">→</div>
       </div>
@@ -6574,8 +6190,8 @@ function renderBrunchList() {
 }
 
 function generateBrunchMenu() {
-  const brunchs = RECETTES.filter(r => r.cat === 'brunch' && (!r.premium || isPremium));
-  if (!brunchs.length) { showPremium(); return; }
+  const brunchs = RECETTES.filter(r => r.cat === 'brunch');
+  if (!brunchs.length) return;
 
   const picks = [];
   const shuffled = [...brunchs].sort(() => Math.random() - 0.5);
@@ -6608,10 +6224,6 @@ function generateBrunchMenu() {
 
   container.parentElement.insertBefore(suggestion, container);
   setTimeout(() => suggestion.remove(), 10000);
-}
-
-function checkGenAccess() {
-  // Rien à faire — le mur premium est géré dans generateMenu
 }
 
 // ============================================================
@@ -6702,20 +6314,10 @@ function generateMenu() {
   var duree    = dureeEl ? (parseInt(dureeEl.value, 10) || 7) : 7;
   var priorite = priorEl ? priorEl.value : 'anti-inflammatoire';
 
-  if (!isPremium && duree > 3) {
-    const genMenu = document.getElementById('generated-menu');
-    if (genMenu) genMenu.classList.add('hidden');
-    const wall = document.getElementById('gen-premium-wall');
-    if (wall) wall.classList.remove('hidden');
-    return;
-  }
-  const wall = document.getElementById('gen-premium-wall');
-  if (wall) wall.classList.add('hidden');
-
   // 1. Pools filtrés par accès et profil
   function pool(cat) {
     var arr = RECETTES.filter(function(r) {
-      return r.cat === cat && (!r.premium || isPremium);
+      return r.cat === cat;
     });
     var filtered = applyProfileFilter(arr);
     return filtered.length ? filtered : arr; // fallback si profil trop strict
@@ -6729,7 +6331,7 @@ function generateMenu() {
   // 2. Détection si profil restrictif a forcé un fallback (pour avertir)
   var stricteFallback = false;
   ['petit-dejeuner', 'dejeuner', 'diner', 'snack'].forEach(function(c) {
-    var raw = RECETTES.filter(function(r) { return r.cat === c && (!r.premium || isPremium); });
+    var raw = RECETTES.filter(function(r) { return r.cat === c; });
     var filt = applyProfileFilter(raw);
     if (raw.length && !filt.length) stricteFallback = true;
   });
@@ -6959,16 +6561,6 @@ function loadProfil() {
   setText('avatar-initials', initials);
   setText('profil-display-name', profile.name || 'Mon profil');
 
-  const badge = document.getElementById('profil-plan-badge');
-  if (badge) {
-    if (isPremium) {
-      badge.textContent = '⭐ Abonné·e Premium';
-      badge.className = 'profil-badge premium';
-    } else {
-      badge.textContent = 'Version gratuite';
-      badge.className = 'profil-badge';
-    }
-  }
 }
 
 function saveProfil(btn) {
@@ -7010,66 +6602,6 @@ function resetApp() {
     try { localStorage.clear(); } catch(e) { console.warn('localStorage.clear failed:', e); }
     try { window.location.reload(); } catch(_) {}
   }
-}
-
-// ============================
-// PREMIUM
-// ============================
-function showPremium() {
-  const m = document.getElementById('premium-modal');
-  if (m) m.classList.remove('hidden');
-}
-
-function closePremium() {
-  const m = document.getElementById('premium-modal');
-  if (m) m.classList.add('hidden');
-}
-
-function activatePremiumDemo() {
-  activatePremium();
-  closePremium();
-}
-
-async function checkCode() {
-  const codeEl = document.getElementById('promo-code');
-  if (!codeEl) return;
-  const code = (codeEl.value || '').trim().toUpperCase();
-  const errorEl   = document.getElementById('code-error');
-  const successEl = document.getElementById('code-success');
-
-  // Réinitialiser les messages
-  if (errorEl) errorEl.classList.add('hidden');
-  if (successEl) successEl.classList.add('hidden');
-
-  // Codes valides stockés en SHA-256 (illisibles dans le source)
-  const VALID_CODE_HASHES = [
-    '53a76d07d90b16427ce392cd8792898f11a0881ee91cac9bd4d6c3a0d5ea30e2',
-    '7efa373696ccf6d35fe2e654b3759d86bbebac2c50e82f0389df5b77b90678da'
-  ];
-
-  const codeHash = await hashPassword(code);
-
-  if (VALID_CODE_HASHES.includes(codeHash)) {
-    activatePremium();
-    if (successEl) successEl.classList.remove('hidden');
-    setTimeout(function() { closePremium(); }, 1800);
-  } else {
-    codeEl.style.borderColor = 'var(--red-soft)';
-    if (errorEl) errorEl.classList.remove('hidden');
-    setTimeout(function() {
-      const c = document.getElementById('promo-code');
-      if (c) c.style.borderColor = '';
-      const e = document.getElementById('code-error');
-      if (e) e.classList.add('hidden');
-    }, 3000);
-  }
-}
-
-function activatePremium() {
-  isPremium = true;
-  try { localStorage.setItem('flora_premium', 'true'); } catch(_) {}
-  if (typeof loadProfil === 'function') loadProfil();
-  if (typeof renderRecettes === 'function') renderRecettes();
 }
 
 // ============================
@@ -8290,12 +7822,7 @@ function renderInsightRecommendations(insights) {
 // === COMPTEUR RECETTES UNIFIÉ ===
 function updateRecipeCounters() {
   const total = RECETTES.length;
-  const free = RECETTES.filter(r => !r.premium).length;
-  const premium = total - free;
-  
   document.querySelectorAll('[data-recipe-count="total"]').forEach(el => el.textContent = total);
-  document.querySelectorAll('[data-recipe-count="free"]').forEach(el => el.textContent = free);
-  document.querySelectorAll('[data-recipe-count="premium"]').forEach(el => el.textContent = premium);
 }
 
 // ============================================================
@@ -8307,10 +7834,10 @@ const FLORA_DATA_KEYS = [
   'flora_agenda',
   'flora_placard',
   'flora_profile',
-  'flora_premium',
-  'flora_user_email',
-  'flora_user_name',
   'flora_medications',
+  'flora_douleurs_admin',
+  'flora_favoris',
+  'flora_badges',
   'flora_custom_meals',
   'flora_my_recettes',
   'flora_placard_custom',
@@ -8581,7 +8108,7 @@ function setTheme(theme) {
     if (theme === 'auto') {
       isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     }
-    themeColorMeta.setAttribute('content', isDark ? '#0d1210' : '#2d4a3e');
+    themeColorMeta.setAttribute('content', isDark ? '#141a33' : '#2d4a3e');
   }
 }
 
@@ -9381,14 +8908,9 @@ function closeRoutine() {
 // SUIVI DOULEURS — Module privé admin
 // ============================================================
 // Stockage : localStorage 'flora_douleurs_admin' (séparé du reste)
-// Visible uniquement si currentUser.role === 'admin'
 
 var DOL_STORAGE_KEY = 'flora_douleurs_admin';
 var dolSelectedEva = null;
-
-function isDouleursAdmin() {
-  return currentUser && currentUser.role === 'admin';
-}
 
 function loadDouleurs() {
   try {
@@ -9410,23 +8932,12 @@ function saveDouleursList(entries) {
   }
 }
 
-function updateDouleursAdminVisibility() {
-  var card = document.getElementById('card-douleurs');
-  if (!card) return;
-  if (isDouleursAdmin()) {
-    card.classList.remove('hidden');
-    updateDouleursTodayStatus();
-  } else {
-    card.classList.add('hidden');
-  }
-}
-
 function updateDouleursTodayStatus() {
   var status = document.getElementById('douleurs-today-status');
   if (!status) return;
   var entries = loadDouleurs();
   if (entries.length === 0) {
-    status.textContent = 'Module privé · admin';
+    status.textContent = 'Note ta première douleur';
     return;
   }
   var now = Date.now();
@@ -9443,10 +8954,6 @@ function updateDouleursTodayStatus() {
 
 function initDouleursPage() {
   // Sécurité : si non-admin tombe sur la page, retour accueil
-  if (!isDouleursAdmin()) {
-    showPage('accueil');
-    return;
-  }
 
   // Date par défaut = maintenant
   var dateInput = document.getElementById('dol-date');
@@ -9745,20 +9252,6 @@ function drawDouleurChart(entries) {
 // Ouvre une modale (admin only) qui permet de coller un texte
 // de ticket et de cocher / ajouter automatiquement les produits.
 
-function isTicketAdmin() {
-  return currentUser && currentUser.role === 'admin';
-}
-
-function updateTicketBtnVisibility() {
-  var btn = document.getElementById('btn-ticket-import');
-  if (!btn) return;
-  if (isTicketAdmin()) {
-    btn.classList.remove('hidden');
-  } else {
-    btn.classList.add('hidden');
-  }
-}
-
 // Dictionnaire de mapping mots-clés → item placard officiel
 // Le matching se fait par substring casse-insensible sur le libellé du ticket
 var TICKET_KEYWORDS = {
@@ -9874,7 +9367,6 @@ var TICKET_KEYWORDS = {
 var TICKET_OFF_PROTOCOL_CAT = '🛒 Autres achats';
 
 function openTicketImportModal() {
-  if (!isTicketAdmin()) return;
 
   // Supprimer une éventuelle modale précédente
   var existing = document.getElementById('ticket-import-modal');
@@ -10079,7 +9571,6 @@ function confirmTicketImport() {
 // NETTOYAGE DOUBLONS '🛒 Autres achats' — one-shot admin
 // ============================================================
 function cleanAutresAchatsDuplicatesOnce() {
-  if (!isTicketAdmin()) return;
   var FLAG = 'flora_autres_achats_dedup_v1';
   try {
     if (localStorage.getItem(FLAG) === '1') return;
@@ -10153,7 +9644,6 @@ function cleanAutresAchatsDuplicatesOnce() {
 // IDs >= MY_RECIPE_ID_BASE (100000) pour ne jamais collisionner.
 
 function injectKettyRecettesV1Once() {
-  if (!isTicketAdmin()) return;
   var FLAG = 'flora_recettes_ketty_v1_injected';
   try {
     if (localStorage.getItem(FLAG) === '1') return;
@@ -10891,8 +10381,8 @@ document.addEventListener('visibilitychange', function() {
     ['flora-repas-libre-modal', 'closeRepasLibre'], ['repas-libre-modal', 'closeRepasLibreModal'],
     ['repas-recette-modal', 'closeRepasRecetteSelector'], ['ticket-import-modal', 'closeTicketImportModal'],
     ['quick-journal-modal', 'closeQuickJournal'], ['my-recipe-modal', 'closeMyRecipeModal'],
-    ['placard-add-modal', 'closePlacardAddModal'], ['login-modal', 'closeLogin'],
-    ['premium-modal', 'closePremium'], ['recette-modal', 'closeModal']
+    ['placard-add-modal', 'closePlacardAddModal'],
+    ['recette-modal', 'closeModal']
   ];
   var cur = { d: 0, page: 'accueil', ov: 0 }, ignorer = 0, prevu = false, scrolls = {};
 
