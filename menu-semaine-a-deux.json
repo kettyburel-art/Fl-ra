@@ -1,0 +1,600 @@
+{
+ "_meta": {
+  "app": "Flora",
+  "version": "1.2",
+  "schema": 1,
+  "mode": "completer",
+  "exportedAt": "2026-12-27T15:00:00.000Z"
+ },
+ "data": {
+  "flora_agenda": {
+   "2026-12-27": {
+    "diner": 100501
+   },
+   "2026-12-28": {
+    "petitdej": 100517,
+    "dejeuner": 100502,
+    "diner": 100503,
+    "snack": 100515
+   },
+   "2026-12-29": {
+    "petitdej": 100517,
+    "dejeuner": 100504,
+    "diner": 100505,
+    "snack": 100516
+   },
+   "2026-12-30": {
+    "petitdej": 100517,
+    "dejeuner": 100505,
+    "diner": 100506,
+    "snack": 100515
+   },
+   "2026-12-31": {
+    "petitdej": 100517,
+    "dejeuner": 100507,
+    "diner": 100508,
+    "snack": 100516
+   },
+   "2027-01-01": {
+    "dejeuner": 100509,
+    "diner": 100510,
+    "snack": 100515
+   },
+   "2027-01-02": {
+    "petitdej": 100517,
+    "dejeuner": 100511,
+    "diner": 100512,
+    "snack": 100516
+   },
+   "2027-01-03": {
+    "petitdej": 100517,
+    "dejeuner": 100513,
+    "diner": 100514,
+    "snack": 100515
+   }
+  },
+  "flora_my_recettes": [
+   {
+    "id": 100501,
+    "cat": "diner",
+    "premium": false,
+    "emoji": "🍤",
+    "nom": "Gambas sautées soja, riz & légumes",
+    "temps": "15 min",
+    "calories": "",
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "Riches en protéines et légères. À cuisiner en priorité : vérifie la date sur la barquette.",
+    "ingredients": [
+     "Gambas cuites",
+     "Sauce soja sucrée (2 c. à s.)",
+     "150 g de riz",
+     "Légumes au choix (carottes, courgette, ou surgelés)",
+     "1 gousse d'ail",
+     "Citron"
+    ],
+    "etapes": [
+     "Cuire le riz.",
+     "Faire sauter les légumes émincés 6 à 8 min avec l'ail et un filet d'huile.",
+     "Ajouter les gambas et la sauce soja 2 min, juste pour réchauffer.",
+     "Finir avec un peu de citron.",
+     "Assiette Ketty : beaucoup de légumes, 3 à 4 c. à s. de riz.",
+     "Assiette Maxime : grande portion de riz et un œuf au plat dessus. Sriracha si tu aimes."
+    ],
+    "isMyRecipe": true,
+    "portion": "Pour vous deux"
+   },
+   {
+    "id": 100502,
+    "cat": "dejeuner",
+    "premium": false,
+    "emoji": "🍳",
+    "nom": "Omelette jambon-emmental & salade",
+    "temps": "15 min",
+    "calories": "",
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "Un repas complet et rapide avec les œufs plein air.",
+    "ingredients": [
+     "5 œufs",
+     "2 tranches de jambon",
+     "Emmental râpé",
+     "Salade verte",
+     "Baguette"
+    ],
+    "etapes": [
+     "Battre les œufs, poivrer.",
+     "Cuire l'omelette à feu moyen, ajouter jambon et emmental, replier.",
+     "Servir avec la salade et du pain.",
+     "Assiette Ketty : 2 œufs, grande salade, 1 morceau de pain.",
+     "Assiette Maxime : 3 œufs, plus de fromage, demi-baguette."
+    ],
+    "isMyRecipe": true,
+    "portion": "Pour vous deux"
+   },
+   {
+    "id": 100503,
+    "cat": "diner",
+    "premium": false,
+    "emoji": "🥞",
+    "nom": "Galettes complètes jambon-œuf-champignons",
+    "temps": "20 min",
+    "calories": "",
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "La recette qui vous plaît à tous les deux, avec les galettes de blé noir.",
+    "ingredients": [
+     "4 galettes de blé noir",
+     "3 tranches de jambon",
+     "3 œufs",
+     "250 g de champignons",
+     "Emmental râpé",
+     "Salade verte"
+    ],
+    "etapes": [
+     "Poêler les champignons.",
+     "Chauffer une galette, garnir de jambon, emmental et champignons.",
+     "Casser un œuf au centre, replier les bords, cuire jusqu'à ce que le blanc prenne.",
+     "Assiette Ketty : 1 galette et une grande salade.",
+     "Assiette Maxime : 2 galettes bien garnies, un peu de crème."
+    ],
+    "isMyRecipe": true,
+    "portion": "Pour vous deux"
+   },
+   {
+    "id": 100504,
+    "cat": "dejeuner",
+    "premium": false,
+    "emoji": "🍕",
+    "nom": "Pizza au four & crudités",
+    "temps": "15 min",
+    "calories": "",
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "Un repas facile les jours chargés : les crudités équilibrent la pizza.",
+    "ingredients": [
+     "1 ou 2 pizzas du congélateur",
+     "Carottes râpées",
+     "Tomates ou concombre",
+     "Huile d'olive, citron"
+    ],
+    "etapes": [
+     "Cuire la pizza au four.",
+     "Préparer une grosse assiette de crudités, à manger en premier.",
+     "Assiette Ketty : un tiers à une demi-pizza, moitié de l'assiette en crudités.",
+     "Assiette Maxime : une pizza entière s'il a faim, avec des crudités à côté."
+    ],
+    "isMyRecipe": true,
+    "portion": "Pour vous deux"
+   },
+   {
+    "id": 100505,
+    "cat": "diner",
+    "premium": false,
+    "emoji": "🥧",
+    "nom": "Quiche lardons-poireaux",
+    "temps": "50 min",
+    "calories": "",
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "Les poireaux fondent dans la crème : ils passent tout seuls. Elle sert aussi le lendemain midi.",
+    "ingredients": [
+     "1 pâte feuilletée",
+     "150 g de lardons fumés",
+     "3 poireaux",
+     "3 œufs",
+     "20 cl de crème épaisse",
+     "Fromage râpé"
+    ],
+    "etapes": [
+     "Faire fondre les poireaux émincés 15 min à feu doux.",
+     "Ajouter les lardons 5 min, égoutter le gras.",
+     "Battre œufs, crème et fromage. Inutile de saler.",
+     "Verser sur la pâte et cuire 30 à 35 min à 180 °C.",
+     "Assiette Ketty : 1 part et une grande salade.",
+     "Assiette Maxime : 2 parts, avec du pain."
+    ],
+    "isMyRecipe": true,
+    "portion": "Pour vous deux"
+   },
+   {
+    "id": 100506,
+    "cat": "diner",
+    "premium": false,
+    "emoji": "🍛",
+    "nom": "Poulet curry coco, courgettes & riz",
+    "temps": "25 min",
+    "calories": "",
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "Crémeux et réconfortant, avec les courgettes fondues dans la sauce.",
+    "ingredients": [
+     "2 filets de poulet",
+     "1 courgette",
+     "1 oignon",
+     "20 cl de lait de coco",
+     "1 c. à s. de curry",
+     "Riz"
+    ],
+    "etapes": [
+     "Dorer le poulet en morceaux avec l'oignon.",
+     "Ajouter la courgette en rondelles, puis le lait de coco et le curry.",
+     "Laisser mijoter 10 min, servir avec le riz.",
+     "Assiette Ketty : plus de courgettes, riz mesuré.",
+     "Assiette Maxime : double portion de riz, sauce bien nappée."
+    ],
+    "isMyRecipe": true,
+    "portion": "Pour vous deux"
+   },
+   {
+    "id": 100507,
+    "cat": "dejeuner",
+    "premium": false,
+    "emoji": "🥖",
+    "nom": "Tartines gratinées jambon-fromage & crudités",
+    "temps": "15 min",
+    "calories": "",
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "Parfait pour finir la baguette un peu sèche.",
+    "ingredients": [
+     "Baguette",
+     "2 tranches de jambon",
+     "Fromage à raclette ou râpé",
+     "Fromage ail et fines herbes",
+     "Carottes râpées ou salade"
+    ],
+    "etapes": [
+     "Ouvrir la baguette, tartiner de fromage ail et fines herbes.",
+     "Ajouter jambon et fromage, gratiner 8 min au four.",
+     "Servir avec les crudités.",
+     "Assiette Ketty : 2 petites tartines et beaucoup de crudités.",
+     "Assiette Maxime : 4 à 5 tartines."
+    ],
+    "isMyRecipe": true,
+    "portion": "Pour vous deux"
+   },
+   {
+    "id": 100508,
+    "cat": "diner",
+    "premium": false,
+    "emoji": "🧀",
+    "nom": "Raclette du réveillon & grande salade",
+    "temps": "30 min",
+    "calories": "",
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "Un vrai repas de fête. En entrée : blinis, tzatziki et saumon fumé.",
+    "ingredients": [
+     "Fromage à raclette",
+     "Plateau de charcuterie 4 saisons",
+     "600 g de pommes de terre",
+     "Grande salade verte",
+     "Champignons ou brocoli vapeur",
+     "Cornichons"
+    ],
+    "etapes": [
+     "Cuire les pommes de terre et les légumes vapeur.",
+     "Préparer la salade avec une vinaigrette au citron.",
+     "Tout mettre au centre, chacun se sert.",
+     "Assiette Ketty : 2 à 3 tranches de fromage, légumes et salade à volonté.",
+     "Assiette Maxime : comme il veut, avec plus de pommes de terre."
+    ],
+    "isMyRecipe": true,
+    "portion": "Pour vous deux"
+   },
+   {
+    "id": 100509,
+    "cat": "dejeuner",
+    "premium": false,
+    "emoji": "🥚",
+    "nom": "Brunch du Nouvel An : œufs, saumon & blinis",
+    "temps": "15 min",
+    "calories": "",
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "Un réveil en douceur : protéines, oméga-3 du saumon et fruits.",
+    "ingredients": [
+     "5 œufs",
+     "Saumon fumé",
+     "Blinis",
+     "St Môret",
+     "Fruits frais",
+     "Yaourt à la grecque"
+    ],
+    "etapes": [
+     "Brouiller les œufs à feu doux avec une noix de St Môret.",
+     "Tiédir les blinis.",
+     "Servir avec le saumon, un filet de citron, puis yaourt et fruits.",
+     "Assiette Ketty : 2 œufs, 2 blinis, saumon, fruits.",
+     "Assiette Maxime : 3 œufs, 4 blinis, puis une tranche de gâche."
+    ],
+    "isMyRecipe": true,
+    "portion": "Pour vous deux"
+   },
+   {
+    "id": 100510,
+    "cat": "diner",
+    "premium": false,
+    "emoji": "🍲",
+    "nom": "Velouté de légumes & tartines au fromage",
+    "temps": "30 min",
+    "calories": "",
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "Léger après les fêtes, et une bonne dose de légumes.",
+    "ingredients": [
+     "1 courgette",
+     "2 carottes",
+     "1 oignon",
+     "1 grosse pomme de terre",
+     "St Môret ou crème",
+     "Pain, fromage"
+    ],
+    "etapes": [
+     "Couper les légumes, couvrir d'eau, cuire 20 min.",
+     "Mixer avec une cuillère de St Môret.",
+     "Servir avec des tartines de fromage.",
+     "Assiette Ketty : grand bol et 1 tartine.",
+     "Assiette Maxime : grand bol avec crème, lardons grillés et 3 tartines."
+    ],
+    "isMyRecipe": true,
+    "portion": "Pour vous deux"
+   },
+   {
+    "id": 100511,
+    "cat": "dejeuner",
+    "premium": false,
+    "emoji": "🍕",
+    "nom": "Pizza maison jambon-champignons",
+    "temps": "25 min",
+    "calories": "",
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "Meilleure et plus équilibrée que la surgelée, avec la pâte déjà achetée.",
+    "ingredients": [
+     "1 pâte à pizza",
+     "Sauce ou coulis de tomate",
+     "2 tranches de jambon",
+     "Champignons",
+     "3 fromages râpés",
+     "Salade"
+    ],
+    "etapes": [
+     "Étaler la pâte, napper de tomate.",
+     "Garnir de jambon, de beaucoup de champignons et de fromage.",
+     "Cuire 12 à 15 min à 220 °C.",
+     "Assiette Ketty : un tiers de la pizza et une salade.",
+     "Assiette Maxime : le reste, avec plus de fromage."
+    ],
+    "isMyRecipe": true,
+    "portion": "Pour vous deux"
+   },
+   {
+    "id": 100512,
+    "cat": "diner",
+    "premium": false,
+    "emoji": "🌯",
+    "nom": "Fajitas poulet-poivrons",
+    "temps": "25 min",
+    "calories": "",
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "Le plat demandé par Maxime : les poivrons passent tout seuls.",
+    "ingredients": [
+     "1 kit fajitas",
+     "2 filets de poulet",
+     "3 poivrons",
+     "1 oignon",
+     "Crème ou fromage frais",
+     "Fromage râpé",
+     "Salade"
+    ],
+    "etapes": [
+     "Poêler le poulet en lanières avec les épices du kit.",
+     "Ajouter poivrons et oignon émincés, cuire 8 à 10 min.",
+     "Tout mettre sur la table, chacun roule les siennes.",
+     "Assiette Ketty : 2 fajitas, beaucoup de poivrons, peu de fromage.",
+     "Assiette Maxime : 4 fajitas, avec fromage et crème."
+    ],
+    "isMyRecipe": true,
+    "portion": "Pour vous deux"
+   },
+   {
+    "id": 100513,
+    "cat": "dejeuner",
+    "premium": false,
+    "emoji": "🥘",
+    "nom": "Gratin pommes de terre, brocoli & lardons",
+    "temps": "45 min",
+    "calories": "",
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "Un gratin complet où le brocoli se glisse sous le fromage.",
+    "ingredients": [
+     "600 g de pommes de terre",
+     "1 brocoli",
+     "150 g de lardons fumés",
+     "20 cl de crème",
+     "Emmental râpé"
+    ],
+    "etapes": [
+     "Cuire pommes de terre et brocoli à la vapeur.",
+     "Dorer les lardons, égoutter le gras.",
+     "Mélanger avec la crème, couvrir d'emmental, gratiner 15 min à 200 °C.",
+     "Assiette Ketty : moitié brocoli dans l'assiette, portion normale.",
+     "Assiette Maxime : grande portion, avec du pain."
+    ],
+    "isMyRecipe": true,
+    "portion": "Pour vous deux"
+   },
+   {
+    "id": 100514,
+    "cat": "diner",
+    "premium": false,
+    "emoji": "🍝",
+    "nom": "Pâtes au saumon fumé, St Môret & courgettes",
+    "temps": "20 min",
+    "calories": "",
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "Votre recette préférée version placard, avec les oméga-3 du saumon.",
+    "ingredients": [
+     "200 g de pâtes",
+     "Saumon fumé restant",
+     "1 courgette",
+     "St Môret",
+     "Parmesan",
+     "Citron"
+    ],
+    "etapes": [
+     "Cuire les pâtes, garder un peu d'eau de cuisson.",
+     "Faire fondre la courgette en rondelles.",
+     "Hors du feu, mélanger pâtes, St Môret, eau de cuisson et saumon.",
+     "Assiette Ketty : moitié courgettes, petite portion de pâtes.",
+     "Assiette Maxime : grande assiette, parmesan généreux."
+    ],
+    "isMyRecipe": true,
+    "portion": "Pour vous deux"
+   },
+   {
+    "id": 100515,
+    "cat": "snack",
+    "premium": false,
+    "emoji": "🥤",
+    "nom": "Smoothie banane-avoine-cacahuète",
+    "temps": "5 min",
+    "calories": "",
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "La collation qui nourrit Maxime, avec le lait délactosé.",
+    "ingredients": [
+     "300 ml de lait délactosé",
+     "1 banane",
+     "3 c. à s. de flocons d'avoine",
+     "1 c. à s. de beurre de cacahuète",
+     "1 c. à c. de miel"
+    ],
+    "etapes": [
+     "Tout mixer 1 minute, servir frais.",
+     "Assiette Ketty : un fruit ou un yaourt suffit.",
+     "Assiette Maxime : le verre entier, dans l'après-midi."
+    ],
+    "isMyRecipe": true,
+    "portion": "1 personne"
+   },
+   {
+    "id": 100516,
+    "cat": "snack",
+    "premium": false,
+    "emoji": "🍎",
+    "nom": "Yaourt grec, pomme & noix",
+    "temps": "5 min",
+    "calories": "",
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "Simple, avec des fruits et de bonnes graisses.",
+    "ingredients": [
+     "2 yaourts à la grecque",
+     "1 pomme",
+     "1 poignée de noix",
+     "Miel"
+    ],
+    "etapes": [
+     "Couper la pomme, ajouter au yaourt avec les noix.",
+     "Assiette Ketty : 1 yaourt, demi-pomme, quelques noix.",
+     "Assiette Maxime : 2 yaourts, miel, grosse poignée de noix."
+    ],
+    "isMyRecipe": true,
+    "portion": "Pour vous deux"
+   },
+   {
+    "id": 100517,
+    "cat": "petit-dejeuner",
+    "premium": false,
+    "emoji": "🍌",
+    "nom": "Yaourt grec, banane & noix",
+    "temps": "5 min",
+    "calories": "",
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "Un petit-déjeuner qui cale sans sucre ajouté.",
+    "ingredients": [
+     "1 yaourt à la grecque",
+     "1/2 banane ou 1 clémentine",
+     "1 petite poignée de noix",
+     "Cannelle"
+    ],
+    "etapes": [
+     "Couper le fruit, mélanger au yaourt, ajouter les noix et la cannelle."
+    ],
+    "isMyRecipe": true,
+    "portion": "1 personne"
+   }
+  ],
+  "flora_placard": {
+   "Œufs bio": true,
+   "Saumon fumé": true,
+   "Gambas cuites": true,
+   "Jambon de Paris": true,
+   "Lardons fumés (x2)": true,
+   "Charcuterie pour raclette": true,
+   "Saucisses cocktail": true,
+   "Galettes de blé noir (x2)": true,
+   "Pâte feuilletée": true,
+   "Pâte à pizza": true,
+   "Raclette nature-fumée": true,
+   "Raclette aux 3 poivres": true,
+   "Emmental râpé": true,
+   "3 fromages râpés": true,
+   "Parmesan râpé": true,
+   "Fromage ail et fines herbes": true,
+   "St Môret": true,
+   "Fromage aux noix": true,
+   "Crème épaisse": true,
+   "Yaourts à la grecque": true,
+   "Lait délactosé (6 L)": true,
+   "Tzatziki": true,
+   "Blinis": true,
+   "Baguettes": true,
+   "Pizzas surgelées (x4)": true,
+   "Pommes de terre micro-ondes": true,
+   "Farine T45": true,
+   "Chocolat pâtissier": true,
+   "Sauce soja sucrée": true,
+   "Sauce sriracha": true
+  },
+  "flora_placard_custom": {
+   "🛒 Autres achats": [
+    "Gambas cuites",
+    "Jambon de Paris",
+    "Lardons fumés (x2)",
+    "Charcuterie pour raclette",
+    "Saucisses cocktail",
+    "Galettes de blé noir (x2)",
+    "Pâte feuilletée",
+    "Pâte à pizza",
+    "Raclette nature-fumée",
+    "Raclette aux 3 poivres",
+    "Emmental râpé",
+    "3 fromages râpés",
+    "Parmesan râpé",
+    "Fromage ail et fines herbes",
+    "St Môret",
+    "Fromage aux noix",
+    "Crème épaisse",
+    "Yaourts à la grecque",
+    "Lait délactosé (6 L)",
+    "Tzatziki",
+    "Blinis",
+    "Baguettes",
+    "Pizzas surgelées (x4)",
+    "Pommes de terre micro-ondes",
+    "Farine T45",
+    "Chocolat pâtissier",
+    "Sauce soja sucrée",
+    "Sauce sriracha"
+   ]
+  }
+ }
+}
