@@ -78,7 +78,9 @@
     if (b) return b.lastChild.textContent + (i ? ', à confirmer' : '');
     return i ? 'Recherche d\'emploi' : 'À noter';
   }
+  function unRepas() { return !!window.floraRepas && floraRepas.actif(); } // réglage du profil (flora-repas.js)
   function resumeRepas() {
+    if (unRepas()) return floraRepas.resume();
     var n = 0, a = 0;
     REPAS_SLOTS.forEach(function(x) { var r = _journalRepas[x.key]; if (r) { n++; if (r.fromAgenda) a++; } });
     return n ? n + ' repas' + (a === n ? ' repris de l\'agenda' : ' noté' + s(n)) : 'À noter';
@@ -157,7 +159,7 @@
     ['reveil', 'soleil', 'Au réveil', function() { var m = HUMEURS.filter(function(x) { return x[0] === _journalMood; })[0]; return m ? m[1] : 'À noter'; }, corpsReveil],
     ['douleurs', 'douleur', 'Douleurs', resumeDouleurs, corpsDouleurs],
     ['travail', 'travail', 'Travail ou repos', resumeTravail, function() { return ''; }],
-    ['repas', 'menu', 'Mes repas', resumeRepas, function() { return renderRepasBlock(); }],
+    ['repas', 'menu', 'Mes repas', resumeRepas, function() { return unRepas() ? floraRepas.corps() : renderRepasBlock(); }],
     ['habitudes', '', 'Eau, café et habitudes', resumeHabitudes, corpsHabitudes],
     ['symptomes', 'journal', 'Symptômes et notes', resumeSymptomes, corpsSymptomes]
   ];
@@ -180,7 +182,7 @@
       RUBRIQUES.map(function(r) {
         var on = r[0] === ouverte;
         return '<section class="jr-rub"><button type="button" class="jr-ligne" data-jr="' + r[0] + '" aria-expanded="' + on + '" aria-controls="jr-corps-' + r[0] + '">' + (r[1] ? floraIcone(r[1]) : goutte()) +
-          '<span><strong>' + r[2] + '</strong><small id="jr-resume-' + r[0] + '"></small></span>' + trait('M6 9.500 12 15.500l6-6') + '</button>' +
+          '<span><strong>' + (r[0] === 'repas' && unRepas() ? 'Ce que j\'ai mangé' : r[2]) + '</strong><small id="jr-resume-' + r[0] + '"></small></span>' + trait('M6 9.500 12 15.500l6-6') + '</button>' +
           '<div class="jr-corps" id="jr-corps-' + r[0] + '"' + (on ? '' : ' hidden') + '>' + r[4]() + '</div></section>';
       }).join('') +
       '<div class="jr-garder"><div class="save-confirm hidden" id="save-confirm" role="status">✅ Entrée sauvegardée !</div>' +

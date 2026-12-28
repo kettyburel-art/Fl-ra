@@ -178,7 +178,7 @@ function coursesCalculer(jours) {
   for (var i = 0; i < jours; i++) {
     var jour = agenda[dateKey(d)] || {};
     ['petitdej', 'dejeuner', 'snack', 'diner'].forEach(function(slug) {
-      if (i === 0 && ((h >= 11 && slug === 'petitdej') || (h >= 15 && slug === 'dejeuner') || (h >= 18 && slug === 'snack') || (h >= 22 && slug === 'diner'))) return;
+      if (i === 0 && ((h >= 11 && slug === 'petitdej') || (h >= (window.floraRepas && floraRepas.actif() ? 21 : 15) && slug === 'dejeuner') || (h >= 18 && slug === 'snack') || (h >= 22 && slug === 'diner'))) return;
       var r = trouverRepas(jour[slug]);
       if (!r) return;
       repas.push({ jour: d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' }), r: r });
