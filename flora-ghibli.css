@@ -584,3 +584,28 @@ button.shopping-item { width: 100%; min-height: 48px; border: 0; text-align: lef
 .travail-table small { display: block; color: var(--text-light); font-size: .74rem; }
 #travail-modal .field { width: 100%; min-height: 48px; font-size: 1rem; margin: 0; }
 #travail-jour .nuit-titre { margin-bottom: 10px; }
+.travail-grille .tj-E { background: #ece3f5; } [data-theme="dark"] .travail-grille .tj-E { background: #4b3f68; }
+.travail-choix-3 button { font-size: .8rem; }
+
+/* ================================================================
+   20. MON SUIVI COMPLET (HISTORIQUE)
+   ================================================================ */
+.suivi-outils { display: flex; gap: 8px; margin-bottom: 10px; }
+.suivi-outils > * { flex: 1; padding: 12px 8px; font-size: .85rem; text-align: center; cursor: pointer; }
+.suivi-outils input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.suivi-outils label:focus-within { outline: 3px solid var(--gold); }
+.suivi-ajout { margin-bottom: 12px; }
+.suivi-filtres { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.suivi-filtres button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--cream-dark); background: var(--cream); color: var(--text-dark); font: 600 .84rem var(--font-body); cursor: pointer; }
+.suivi-filtres button.active, [data-theme="dark"] .suivi-filtres button.active { background: #4a6b3a; border-color: #4a6b3a; color: #fffdf3; }
+.suivi-mois { margin: 18px 0 8px; font-size: 1.05rem; color: var(--text-dark); }
+.suivi-mois::first-letter { text-transform: uppercase; }
+.suivi-corps { color: var(--text-mid); font-size: .86rem; line-height: 1.5; }
+.suivi-corps p { margin: 6px 0 0; }
+.suivi-ligne { display: flex; align-items: flex-start; gap: 6px; }
+.suivi-ligne p { flex: 1; }
+.suivi-ligne button { flex: 0 0 44px; height: 44px; margin: -4px -8px 0 0; border: 0; background: none; color: var(--text-mid); font-size: .9rem; cursor: pointer; }
+.suivi-avenir { border-style: dashed; border-color: var(--accent); }
+#suivi-modal .field { width: 100%; min-height: 48px; font-size: 1rem; margin: 0; }
+#historique-list .hist-date { text-transform: none; }
+#historique-list .hist-date::first-letter { text-transform: uppercase; }
