@@ -4,7 +4,7 @@
 // - Réseau lent (plus de 2,5 s) ou absent : version enregistrée sur l'appareil
 // - Polices : enregistrées une fois pour toutes
 // ===========================================
-const CACHE_NAME = 'flora-cache-v3.8.0';
+const CACHE_NAME = 'flora-cache-v3.9.0';
 const DELAI_RESEAU = 2500;
 
 const CORE_ASSETS = [
@@ -15,6 +15,7 @@ const CORE_ASSETS = [
   './flora-ghibli.css',
   './flora-accueil.css',
   './flora-journal.css',
+  './flora-placard.css',
   './flora_recettes.js',
   './flora-icones.js',
   './flora-accueil.js',
@@ -26,6 +27,7 @@ const CORE_ASSETS = [
   './flora-travail.js',
   './flora-sante.js',
   './flora-journal.js',
+  './flora-placard.js',
   './flora-ghibli-anim.js',
   './manifest.json',
   './icon.svg'
