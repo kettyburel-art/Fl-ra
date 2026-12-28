@@ -312,12 +312,12 @@ function coursesRanger() {
     n++;
   });
   if (!n) return;
-  try { localStorage.setItem('flora_placard_custom', JSON.stringify(floraPlacardCustom)); } catch (x) {}
-  coursesGarder(e);
-  saveState();
+  var enregistre = savePlacardCustom();
+  if (enregistre) enregistre = saveState();
+  if (enregistre) coursesGarder(e); // les produits restent dans la liste si le placard n'est pas enregistré
   initPlacard();
   generateShoppingList(true);
-  showFloraDataToast('🗄️ Placard à jour', n + ' produit' + (n > 1 ? 's' : '') + ' rangé' + (n > 1 ? 's' : ''), 'success');
+  if (enregistre) showFloraDataToast('🗄️ Placard à jour', n + ' produit' + (n > 1 ? 's' : '') + ' rangé' + (n > 1 ? 's' : ''), 'success');
 }
 
 document.addEventListener('click', function(ev) {

@@ -802,6 +802,7 @@ function saveFavoris() {
     localStorage.setItem('flora_favoris', JSON.stringify(floraFavoris));
   } catch (e) {
     console.error('[Flōra] Erreur save favoris:', e);
+    alerteNonEnregistre();
   }
 }
 
@@ -940,20 +941,21 @@ function lireDonnee(cle) {
   return {};
 }
 
+// Prévient quand le téléphone refuse d'enregistrer (mémoire pleine, navigation privée…)
+function alerteNonEnregistre() {
+  showFloraDataToast('⚠️ Non enregistré', 'Le téléphone a refusé l\'enregistrement (mémoire pleine ?). Libère de la place, puis réessaie sans fermer Flōra.', 'error');
+}
+
+// Renvoie true seulement si tout est vraiment enregistré
 function saveState() {
-  // Sauvegarder le journal en PRIORITÉ pour qu'une erreur ailleurs ne le casse pas
-  try {
-    localStorage.setItem('flora_journal', JSON.stringify(journal || {}));
-  } catch(e) { console.error('[Flōra] Erreur save journal:', e); }
-  try {
-    localStorage.setItem('flora_profile', JSON.stringify(profile || {}));
-  } catch(e) { console.error('[Flōra] Erreur save profile:', e); }
-  try {
-    localStorage.setItem('flora_agenda', JSON.stringify(agenda || {}));
-  } catch(e) { console.error('[Flōra] Erreur save agenda:', e); }
-  try {
-    localStorage.setItem('flora_placard', JSON.stringify(placardItems || {}));
-  } catch(e) { console.error('[Flōra] Erreur save placard:', e); }
+  var ok = true;
+  // Le journal en PRIORITÉ ; chaque donnée séparément pour qu'une erreur ne bloque pas les autres
+  [['flora_journal', journal], ['flora_profile', profile], ['flora_agenda', agenda], ['flora_placard', placardItems]].forEach(function(x) {
+    try { localStorage.setItem(x[0], JSON.stringify(x[1] || {})); }
+    catch(e) { ok = false; console.error('[Flōra] Erreur save ' + x[0] + ':', e); }
+  });
+  if (!ok) alerteNonEnregistre();
+  return ok;
 }
 
 // ============================
@@ -1664,8 +1666,11 @@ function loadPlacardCustom() {
 function savePlacardCustom() {
   try {
     localStorage.setItem('flora_placard_custom', JSON.stringify(floraPlacardCustom));
+    return true;
   } catch (e) {
     console.error('[Flōra] Erreur save placard custom:', e);
+    alerteNonEnregistre();
+    return false;
   }
 }
 
@@ -1735,6 +1740,7 @@ function togglePlacardItem(item, el) {
     localStorage.setItem('flora_placard', JSON.stringify(placardItems));
   } catch(e) {
     console.error('[Flōra] Erreur sauvegarde placard:', e);
+    alerteNonEnregistre();
   }
 }
 
@@ -1878,14 +1884,15 @@ function confirmAddPlacardItem() {
   // Ajout
   if (!floraPlacardCustom[cat]) floraPlacardCustom[cat] = [];
   floraPlacardCustom[cat].push(name);
-  savePlacardCustom();
+  var enregistre = savePlacardCustom();
 
   // Cocher automatiquement le nouvel item (l'utilisatrice l'ajoute parce qu'elle l'a)
   placardItems[name] = true;
-  localStorage.setItem('flora_placard', JSON.stringify(placardItems));
+  enregistre = saveState() && enregistre;
 
   closePlacardAddModal();
   renderPlacard();
+  if (!enregistre) return;
 
   // Toast de confirmation
   var toast = document.createElement('div');
@@ -1919,7 +1926,7 @@ function removeCustomPlacardItem(event, itemEl) {
   // Décocher si coché
   if (placardItems[name]) {
     delete placardItems[name];
-    localStorage.setItem('flora_placard', JSON.stringify(placardItems));
+    saveState();
   }
   renderPlacard();
 }
@@ -1946,8 +1953,11 @@ function loadMyRecettes() {
 function saveMyRecettes() {
   try {
     localStorage.setItem('flora_my_recettes', JSON.stringify(floraMyRecettes));
+    return true;
   } catch (e) {
     console.error('[Flōra] Erreur save mes recettes:', e);
+    alerteNonEnregistre();
+    return false;
   }
 }
 
@@ -2246,6 +2256,7 @@ function saveMyRecipe(idOrNull) {
   }
 
   loadMyRecettes();
+  var recettesAvant = floraMyRecettes.slice();
   var newRecipe;
   if (idOrNull == null || idOrNull === 'null') {
     // Création
@@ -2278,7 +2289,7 @@ function saveMyRecipe(idOrNull) {
     });
     newRecipe = floraMyRecettes[idx];
   }
-  saveMyRecettes();
+  if (!saveMyRecettes()) { floraMyRecettes = recettesAvant; return; } // la fenêtre reste ouverte pour réessayer
   mergeMyRecettesIntoGlobal();
 
   // Rafraîchir les vues qui dépendent de RECETTES
@@ -2772,9 +2783,10 @@ function importBatchToAgenda() {
     agenda[dk]['diner']    = pick(dins)?.id;
   }
 
-  saveState();
+  const enregistre = saveState();
   if (typeof checkBadges === 'function') checkBadges();
   showPage('agenda');
+  if (!enregistre) return;
 
   const msg = document.createElement('div');
   msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--accent-fond);color:var(--white);padding:10px 20px;border-radius:99px;font-size:0.85rem;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.2);';
@@ -3212,12 +3224,13 @@ function closeQuickJournal() {
 
 function saveQuickJournal() {
   var modal = document.getElementById('quick-journal-modal');
-  if (modal) modal.dataset._saved = '1';
 
   // Réutilise saveJournal existante : préserve les autres champs (cycles, repas,
   // médicaments...) parce que saveJournal sérialise les variables _journalX en mémoire,
   // qui n'ont pas été touchées hors qualité / douleur / humeur.
-  if (typeof saveJournal === 'function') saveJournal();
+  // Si l'enregistrement échoue, la fenêtre reste ouverte pour pouvoir réessayer.
+  if (!saveJournal()) return;
+  if (modal) modal.dataset._saved = '1';
 
   // Re-render l'onglet Aujourd'hui pour que les changements soient visibles
   if (typeof renderJournalToday === 'function') renderJournalToday();
@@ -3832,15 +3845,20 @@ function saveJournal() {
     ts: Date.now()
   });
 
-  saveState();
+  const enregistre = saveState();
   updateDashboard();
+  const c = document.getElementById('save-confirm');
+  if (!enregistre) {
+    if (c) c.classList.add('hidden');
+    return false;
+  }
   if (typeof checkBadges === 'function') checkBadges();
 
-  const c = document.getElementById('save-confirm');
   if (c) {
     c.classList.remove('hidden');
     setTimeout(() => c.classList.add('hidden'), 2500);
   }
+  return true;
 }
 
 // Tabs
@@ -5185,9 +5203,10 @@ function addToAgenda(recetteId) {
 function quickAddToAgenda(dk, slug, recId, overlayEl) {
   if (!agenda[dk]) agenda[dk] = {};
   agenda[dk][slug] = recId;
-  saveState();
+  const enregistre = saveState();
   if (overlayEl) overlayEl.remove();
   renderAgenda();
+  if (!enregistre) return;
 
   const msg = document.createElement('div');
   msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--accent-fond);color:var(--white);padding:10px 20px;border-radius:99px;font-size:0.85rem;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.2);white-space:nowrap;';
@@ -6190,9 +6209,10 @@ function applyMenuToAgenda() {
     if (snId)   agenda[dk]['snack']    = snId;
   });
 
-  saveState();
+  const enregistre = saveState();
   if (typeof checkBadges === 'function') checkBadges();
   showPage('agenda');
+  if (!enregistre) return;
 
   // Toast confirmation
   const msg = document.createElement('div');
@@ -6261,12 +6281,12 @@ function saveProfil(btn) {
     profile.cycleEnabled = cycleEl.checked;
   }
 
-  saveState();
+  const enregistre = saveState();
   updateDashboard();
   loadProfil();
 
   // Feedback
-  if (btn) {
+  if (btn && enregistre) {
     btn.textContent = '✅ Enregistré !';
     setTimeout(() => btn.textContent = 'Enregistrer', 2000);
   }
@@ -7578,6 +7598,118 @@ function exportFloraData() {
   );
 }
 
+// Prépare la fusion d'une sauvegarde avec les données de l'appareil, sans rien écrire
+function preparerImport(parsed) {
+  const completer = parsed._meta.mode === 'completer';
+  const corrigerJours = parsed._meta.corriger || [];
+  const aEcrire = {};
+  const estObjet = function(v) { return !!v && typeof v === 'object' && !Array.isArray(v); };
+
+  // Donnée actuelle ; si elle est illisible, une copie de secours est conservée
+  const actuel = function(key, vide) {
+    const brut = localStorage.getItem(key);
+    if (brut === null) return vide;
+    try {
+      const v = JSON.parse(brut);
+      if (v && typeof v === 'object' && Array.isArray(v) === Array.isArray(vide)) return v;
+    } catch(e) {}
+    aEcrire[key + '_secours'] = brut;
+    return vide;
+  };
+  // Listes : garder tout ce qui est sur l'appareil, ajouter ce qui manque
+  const union = function(ici, fichier, cle) {
+    const vus = {};
+    ici.forEach(function(x) { vus[cle(x)] = true; });
+    return ici.concat(fichier.filter(function(x) {
+      const k = cle(x);
+      if (vus[k]) return false;
+      vus[k] = true;
+      return true;
+    }));
+  };
+  const LISTES = ['flora_my_recettes', 'flora_douleurs_admin', 'flora_sans_emploi'];
+
+  Object.keys(parsed.data).forEach(function(key) {
+    if (!FLORA_DATA_KEYS.includes(key)) return; // sécurité
+    const value = parsed.data[key];
+    let r;
+
+    if (key === 'flora_theme') {
+      if (typeof value === 'string') aEcrire[key] = value;
+      return;
+    }
+    if (LISTES.includes(key) ? !Array.isArray(value) : !estObjet(value)) {
+      throw new Error('Le fichier est abîmé (' + key + '). Rien n\'a été modifié.');
+    }
+
+    // Journal, agenda, travail : par date
+    if (key === 'flora_journal' || key === 'flora_agenda' || key === 'flora_travail') {
+      const existing = actuel(key, {});
+      r = Object.assign({}, existing, value);
+      Object.keys(existing).forEach(function(k) {
+        if (completer) {
+          // Agenda : compléter seulement les repas encore vides du jour
+          // Journal : un jour listé dans _meta.corriger est corrigé, le reste de ce jour est gardé
+          const corriger = key === 'flora_journal' && value[k] && corrigerJours.includes(k);
+          r[k] = key === 'flora_agenda' ? Object.assign({}, value[k] || {}, existing[k]) : corriger ? Object.assign({}, existing[k], value[k]) : existing[k];
+        } else if (key === 'flora_journal' && value[k] && existing[k] && existing[k].ts && value[k].ts && existing[k].ts > value[k].ts) {
+          r[k] = existing[k]; // la version de l'appareil est plus récente
+        }
+      });
+    }
+    // Suivi santé : ajouter sans doubler
+    else if (key === 'flora_sante') r = santeFusion(actuel(key, {}), value);
+    // Douleurs et périodes sans emploi : ajouter ce qui manque
+    else if (key === 'flora_douleurs_admin') r = union(actuel(key, []), value, function(x) { return x && x.id ? 'id' + x.id : JSON.stringify(x); });
+    else if (key === 'flora_sans_emploi') r = union(actuel(key, []), value, function(x) { return x && x.du ? x.du : JSON.stringify(x); });
+    // Recettes perso : ajouter ou mettre à jour par identifiant, sans toucher aux autres
+    else if (key === 'flora_my_recettes') {
+      const nouvelles = {};
+      value.forEach(function(x) { nouvelles[x.id] = true; });
+      r = actuel(key, []).filter(function(x) { return !nouvelles[x.id]; }).concat(value);
+    }
+    // Prises : moment par moment, ce qui est noté sur l'appareil est gardé
+    else if (key === 'flora_prises') {
+      const ici = actuel(key, {});
+      r = Object.assign({}, value, ici);
+      Object.keys(ici).forEach(function(j) { r[j] = Object.assign({}, value[j] || {}, ici[j]); });
+    }
+    // Ordonnance : jamais remplacée par une ancienne ; reprise seulement si l'appareil n'en a pas
+    else if (key === 'flora_ordonnance') {
+      const o = actuel(key, {});
+      r = (o.matin || []).length || (o.soir || []).length ? o : value;
+    }
+    // Favoris, badges, anciens médicaments : tout garder, l'appareil a priorité
+    else if (key === 'flora_favoris' || key === 'flora_badges' || key === 'flora_medications') r = Object.assign({}, value, actuel(key, {}));
+    else if (key === 'flora_placard_custom') {
+      r = actuel(key, {});
+      Object.keys(value).forEach(function(cat) {
+        r[cat] = (r[cat] || []).concat(value[cat].filter(function(x) { return (r[cat] || []).indexOf(x) < 0; }));
+      });
+    }
+    // Profil, placard, repas libres, codes : compléter, le fichier a priorité
+    else r = Object.assign({}, actuel(key, {}), value);
+
+    aEcrire[key] = JSON.stringify(r);
+  });
+  return aEcrire;
+}
+
+// Tout ou rien : si une écriture échoue, les données d'avant sont remises
+function ecrireTout(aEcrire) {
+  const cles = Object.keys(aEcrire), avant = {};
+  cles.forEach(function(k) { avant[k] = localStorage.getItem(k); });
+  try {
+    cles.forEach(function(k) { localStorage.setItem(k, aEcrire[k]); });
+  } catch(e) {
+    console.error('Erreur import :', e);
+    // Libérer d'abord la place prise, puis remettre chaque donnée
+    cles.forEach(function(k) { try { localStorage.removeItem(k); } catch(_) {} });
+    cles.forEach(function(k) { if (avant[k] !== null) { try { localStorage.setItem(k, avant[k]); } catch(_) {} } });
+    throw new Error('La mémoire du téléphone est pleine. Rien n\'a été modifié.');
+  }
+}
+
 function importFloraData(input) {
   const file = input.files && input.files[0];
   if (!file) return;
@@ -7636,7 +7768,7 @@ function importFloraData(input) {
         confirmMsg += '   • ' + currentAgendaCount + ' jour' + (currentAgendaCount > 1 ? 's' : '') + ' d\'agenda\n\n';
         confirmMsg += parsed._meta.mode === 'completer'
           ? 'Ce que tu as déjà rempli dans ton app sera conservé' + ((parsed._meta.corriger || []).length ? ', sauf la nuit du ' + parsed._meta.corriger.map(function(k) { return new Date(k + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }); }).join(', ') + ' qui était fausse.' : ' tel quel.')
-          : 'Les données seront FUSIONNÉES (les entrées du même jour seront remplacées).';
+          : 'Rien de plus récent ne sera effacé dans ton journal, tes douleurs, tes favoris et tes prises. Ton ordonnance actuelle sera gardée.\n\n⚠️ Le profil, les menus et les jours de travail du fichier remplaceront ceux des mêmes jours.';
       } else {
         confirmMsg += 'Aucune donnée de journal sur cet appareil pour le moment.';
       }
@@ -7646,58 +7778,8 @@ function importFloraData(input) {
         return;
       }
       
-      // FUSION (merge) plutôt que remplacement total
-      let imported = 0;
-      Object.entries(parsed.data).forEach(([key, value]) => {
-        if (!FLORA_DATA_KEYS.includes(key)) return; // sécurité
-        
-        try {
-          // Pour journal et agenda : merge par date
-          if (key === 'flora_journal' || key === 'flora_agenda' || key === 'flora_travail') {
-            const existing = JSON.parse(localStorage.getItem(key) || '{}');
-            const merged = Object.assign({}, existing, value);
-            if (parsed._meta.mode === 'completer') {
-              Object.keys(existing).forEach(function(k) {
-                // Agenda : compléter seulement les repas encore vides du jour
-                // Journal : un jour listé dans _meta.corriger est corrigé, le reste de ce jour est gardé
-                const corriger = key === 'flora_journal' && value[k] && (parsed._meta.corriger || []).includes(k);
-                merged[k] = key === 'flora_agenda' ? Object.assign({}, value[k] || {}, existing[k]) : corriger ? Object.assign({}, existing[k], value[k]) : existing[k];
-              });
-            }
-            localStorage.setItem(key, JSON.stringify(merged));
-          } 
-          // Suivi santé : ajouter sans doubler
-          else if (key === 'flora_sante') {
-            localStorage.setItem(key, JSON.stringify(santeFusion(JSON.parse(localStorage.getItem(key) || '{}'), value)));
-          }
-          // Recettes perso : ajouter ou mettre à jour par identifiant, sans toucher aux autres
-          else if (key === 'flora_my_recettes' && Array.isArray(value)) {
-            const nouvelles = {};
-            value.forEach(function(r) { nouvelles[r.id] = true; });
-            const gardees = JSON.parse(localStorage.getItem(key) || '[]').filter(function(r) { return !nouvelles[r.id]; });
-            localStorage.setItem(key, JSON.stringify(gardees.concat(value)));
-          }
-          // Placard et repas libres : compléter sans rien effacer
-          else if (key === 'flora_placard' || key === 'flora_custom_meals' || key === 'flora_codes' || key === 'flora_prises') {
-            localStorage.setItem(key, JSON.stringify(Object.assign({}, JSON.parse(localStorage.getItem(key) || '{}'), value)));
-          }
-          else if (key === 'flora_placard_custom') {
-            const perso = JSON.parse(localStorage.getItem(key) || '{}');
-            Object.keys(value).forEach(function(cat) {
-              perso[cat] = (perso[cat] || []).concat(value[cat].filter(function(x) { return (perso[cat] || []).indexOf(x) < 0; }));
-            });
-            localStorage.setItem(key, JSON.stringify(perso));
-          }
-          // Pour le reste : remplacement direct
-          else {
-            const valueToStore = typeof value === 'string' ? value : JSON.stringify(value);
-            localStorage.setItem(key, valueToStore);
-          }
-          imported++;
-        } catch(err) {
-          console.error('Erreur import clé', key, err);
-        }
-      });
+      // FUSION : tout est préparé d'abord, puis écrit d'un bloc (tout ou rien)
+      ecrireTout(preparerImport(parsed));
       
       // Reset input
       input.value = '';
@@ -9232,17 +9314,21 @@ function confirmTicketImport() {
   }
 
   // 3. Sauvegarder
+  var enregistre = true;
   try {
     localStorage.setItem('flora_placard', JSON.stringify(placardItems));
     localStorage.setItem('flora_placard_custom', JSON.stringify(floraPlacardCustom));
   } catch (e) {
     console.error('[Ticket] save error:', e);
+    enregistre = false;
+    alerteNonEnregistre();
   }
 
   // 4. Re-render
   if (typeof initPlacard === 'function') initPlacard();
 
   closeTicketImportModal();
+  if (!enregistre) return;
 
   // Toast
   var msg = checkedCount + ' coché(s)' + (addedCount > 0 ? ' · ' + addedCount + ' ajouté(s)' : '');
@@ -9785,7 +9871,7 @@ function nuitEcrire(n) {
   try {
     if (n) localStorage.setItem(NUIT_CLE, JSON.stringify(n));
     else localStorage.removeItem(NUIT_CLE);
-  } catch(e) { console.error('[Flōra] nuit:', e); }
+  } catch(e) { console.error('[Flōra] nuit:', e); alerteNonEnregistre(); }
 }
 function nuitHeure(ts) {
   var d = new Date(ts);
@@ -9934,7 +10020,12 @@ function nuitFinir() {
   }
   e.ts = Date.now();
   journal[jour] = e;
-  saveState();
+  if (!saveState()) {
+    // Rien n'est clos : on remet le jour comme avant pour pouvoir réessayer sans compter deux fois
+    if (n.entreeAvant) journal[jour] = n.entreeAvant; else delete journal[jour];
+    renderNuit();
+    return;
+  }
   n.etat = 'finie'; n.jour = jour; n.total = n.sieste ? total : e.totalSleep; n.approx = approx; n.avant = copie; n.finTs = Date.now();
   _nuitEcran = null;
   nuitEcrire(n);
