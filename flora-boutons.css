@@ -1,0 +1,121 @@
+/* ================================================================
+   FLŌRA — BOUTONS (voir flora-boutons.js)
+   Quatre rôles, une seule famille :
+   principal (vert, fleurs) · second (papier, bord vert)
+   choix (papier, bord brun ; choisi = vert) · rond (flèches, croix)
+   À charger EN DERNIER.
+   ================================================================ */
+:root { --bt-bord: #d8c39a; --bt-choisi: #4a6b3a; --bt-choisi-texte: #fffdf3; --bt-pied: #35502a; }
+[data-theme="dark"] { --bt-bord: #56648f; --bt-pied: #263b1f; }
+
+.fl-ico { flex: none; }
+.btn-primary .fl-ico, .btn-secondary .fl-ico, .btn-link .fl-ico, .jtab .fl-ico, .chip .fl-ico,
+.agenda-toggle-btn .fl-ico, .suivi-filtres .fl-ico, .quick-btn-save .fl-ico, .meal-empty-action .fl-ico { width: 22px; height: 22px; }
+
+/* ---------- principal ---------- */
+.btn-primary, .quick-btn-save, .jr-enregistrer, .pl-scan, .flora-btn-primary,
+[data-theme="dark"] .btn-primary, [data-theme="dark"] .quick-btn-save {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 50px; border-radius: 999px; border: 1.5px solid var(--bt-pied);
+  background-color: var(--bt-choisi); background-image: none; color: var(--bt-choisi-texte);
+  box-shadow: 0 3px 0 var(--bt-pied); text-shadow: none; line-height: 1.25;
+}
+.btn-primary.full-width {
+  display: flex;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='66' height='34' viewBox='0 0 66 34'%3E%3Cg fill='none' stroke='%239cc27a' stroke-width='1.600' stroke-linecap='round'%3E%3Cpath d='M20 34V20M33 34V24M45 34V27M27 34c0-5-2-7-4-9M39 34c0-4 2-6 4-8'/%3E%3C/g%3E%3Cg fill='%23fffaf0'%3E%3Ccircle cx='20' cy='12' r='3'/%3E%3Ccircle cx='24' cy='15' r='3'/%3E%3Ccircle cx='22.500' cy='19.500' r='3'/%3E%3Ccircle cx='17.500' cy='19.500' r='3'/%3E%3Ccircle cx='16' cy='15' r='3'/%3E%3C/g%3E%3Ccircle cx='20' cy='16' r='2.300' fill='%23f2c35e'/%3E%3Cg fill='%23f0b0a4'%3E%3Ccircle cx='33' cy='18.500' r='2.300'/%3E%3Ccircle cx='36' cy='21' r='2.300'/%3E%3Ccircle cx='34.800' cy='24' r='2.300'/%3E%3Ccircle cx='31.200' cy='24' r='2.300'/%3E%3Ccircle cx='30' cy='21' r='2.300'/%3E%3C/g%3E%3Ccircle cx='33' cy='21.500' r='1.700' fill='%23f2c35e'/%3E%3Ccircle cx='45' cy='26' r='2.400' fill='%23fbe08f'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important; background-position: left 4px bottom !important;
+  padding-left: 48px; padding-right: 48px;
+}
+.btn-primary:active, .quick-btn-save:active, .jr-enregistrer:active, .pl-scan:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--bt-pied); }
+.btn-primary .fl-ico, .quick-btn-save .fl-ico { color: var(--bt-choisi-texte); }
+.btn-primary .fl-ico *, .quick-btn-save .fl-ico * { fill: none; stroke: var(--bt-choisi-texte); }
+
+/* ---------- second ---------- */
+.btn-secondary, .quick-btn-cancel, [data-theme="dark"] .quick-btn-cancel, .btn-danger, .meal-empty-action, .meal-empty-action-libre {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; border-radius: 999px; border: 1.5px solid var(--accent);
+  background: var(--white); color: var(--accent); font-family: var(--font-body); font-weight: 600; box-shadow: none;
+}
+.btn-secondary.full-width { display: flex; }
+.quick-btn-cancel, [data-theme="dark"] .quick-btn-cancel { border-color: var(--bt-bord); color: var(--text-dark); }
+.btn-danger, [data-theme="dark"] .btn-danger { border-color: currentColor; color: #a8432f; }
+[data-theme="dark"] .btn-danger { color: #f0a48e; }
+.btn-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-family: var(--font-body); }
+
+/* ---------- choix ---------- */
+.chip, .sleep-chip, .budget-chip, .jr-puce, .symptome-chip, .rp-puce, .insights-period-btn, .courses-chip, .suivi-filtres button, .myr-tag-label,
+[data-theme="dark"] .chip, [data-theme="dark"] .insights-period-btn, [data-theme="dark"] .suivi-filtres button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; border-radius: 999px; border: 1.5px solid var(--bt-bord);
+  background: var(--white); color: var(--text-dark); box-shadow: none;
+}
+.sleep-chip { padding-left: 18px; padding-right: 18px; }
+.chip.active, .sleep-chip.active, .budget-chip.active, .insights-period-btn.active, .courses-chip.active, .suivi-filtres button.active, .myr-tag-label:has(input:checked),
+[data-theme="dark"] .chip.active, [data-theme="dark"] .sleep-chip.active, [data-theme="dark"] .budget-chip.active, [data-theme="dark"] .insights-period-btn.active, [data-theme="dark"] .suivi-filtres button.active {
+  background: var(--bt-choisi); border-color: var(--bt-choisi); color: var(--bt-choisi-texte); box-shadow: none;
+}
+.insights-period-selector, [data-theme="dark"] .insights-period-selector { background: none; padding: 0; gap: 8px; }
+.insights-period-btn { padding: 10px 4px; white-space: nowrap; flex: 1; }
+
+/* onglets : deux moitiés d'une même pastille */
+.journal-tabs:not(.jr-onglets) .jtab { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+#page-recettes .journal-tabs, #page-generateur .journal-tabs, #page-douleurs .journal-tabs, .agenda-view-toggle {
+  gap: 4px; padding: 4px; border-radius: 999px; border: 1.5px solid var(--bt-bord); background: var(--white);
+}
+#page-recettes .jtab, #page-generateur .jtab, #page-douleurs .jtab, .agenda-toggle-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+  border: 0; border-radius: 999px; background: transparent; color: var(--text-dark); box-shadow: none;
+}
+#page-recettes .jtab.active, #page-generateur .jtab.active, #page-douleurs .jtab.active, .agenda-toggle-btn.active { background: var(--bt-choisi); color: var(--bt-choisi-texte); box-shadow: none; }
+
+/* ---------- rond ---------- */
+.back-btn, .date-nav-btn, .agenda-nav-btn, .agenda-nav button, .modal-close,
+[data-theme="dark"] .back-btn, [data-theme="dark"] .agenda-nav-btn {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; padding: 0;
+  width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 50%;
+  border: 1.5px solid var(--bt-bord); background: var(--white); color: var(--accent); box-shadow: none;
+}
+.bt-chevron { width: 22px; height: 22px; display: block; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.my-recipe-edit-btn, .my-recipe-delete-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0; border-radius: 50%; }
+.my-recipe-edit-btn .fl-ico, .my-recipe-delete-btn .fl-ico { width: 20px; height: 20px; }
+
+/* routine d'étirements : même vert que le reste */
+.etirements-routine-btn, [data-theme="dark"] .etirements-routine-btn { background: var(--bt-choisi); border: 1.5px solid var(--bt-pied); border-radius: 26px; box-shadow: 0 3px 0 var(--bt-pied); }
+
+/* ---------- page Recettes ---------- */
+#page-recettes .search-bar { display: block; width: 100%; }
+#page-recettes .search-bar input {
+  width: 100%; max-width: none; box-sizing: border-box; min-height: 48px; border-radius: 999px; border: 1.5px solid var(--bt-bord); padding-left: 48px;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a6a52' stroke-width='2.200' stroke-linecap='round'%3E%3Ccircle cx='10.500' cy='10.500' r='6'/%3E%3Cpath d='M15 15l5 5'/%3E%3C/svg%3E") no-repeat 16px center / 22px;
+}
+.bt-categories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 14px; }
+.bt-categories .bt-categorie, [data-theme="dark"] .bt-categories .bt-categorie {
+  position: relative; flex-direction: column; gap: 0; padding: 0; min-height: 92px; overflow: hidden;
+  border: 2px solid var(--bt-bord); border-radius: 24px; background: var(--white); color: var(--text-dark);
+}
+.bt-scene { display: block; width: 100%; height: 60px; }
+.bt-scene .bt-trait { stroke: #5a4632; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bt-scene .bt-tige { fill: none; stroke: #4f7a3a; stroke-width: 2; stroke-linecap: round; }
+.bt-categorie span { flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; font: 600 .9rem var(--font-body); padding: 5px 2px 6px; }
+.bt-categories .bt-categorie.active, [data-theme="dark"] .bt-categories .bt-categorie.active { background: var(--bt-choisi); border-color: var(--bt-choisi); color: var(--bt-choisi-texte); box-shadow: 0 0 0 2px var(--cream), 0 0 0 4px var(--bt-choisi); }
+.bt-filtres { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.bt-filtres .chip { padding: 0 14px 0 10px; font: 600 .86rem var(--font-body); }
+.bt-filtres .chip.active .fl-ico { color: var(--bt-choisi-texte); }
+@media (max-width: 340px) { .bt-categorie span { font-size: .8rem; } }
+
+/* ---------- agenda (ses styles sont ajoutés par app.js) ---------- */
+#page-agenda .agenda-view-toggle { gap: 4px; padding: 4px; border: 1.5px solid var(--bt-bord); background: var(--white); }
+#page-agenda .agenda-toggle-btn { color: var(--text-dark); }
+#page-agenda .agenda-toggle-btn.active { background: var(--bt-choisi); color: var(--bt-choisi-texte); box-shadow: none; }
+#page-agenda .agenda-nav-btn { width: 44px; height: 44px; border: 1.5px solid var(--bt-bord); background: var(--white); color: var(--accent); }
+
+/* ---------- détails ---------- */
+.my-recipe-edit-btn { right: 54px; }
+.my-recipe-delete-btn .fl-ico { stroke: #b5482f; stroke-width: 2.6; }
+[data-theme="dark"] .my-recipe-edit-btn .fl-ico { stroke: #5a4431; }
+.recipe-actions .btn-primary:not(:first-child) { background: var(--white) !important; border-color: var(--accent); box-shadow: none; }
+.recipe-actions .btn-primary:not(:first-child) .fl-ico * { stroke: var(--accent); }
+.dol-eva-btn { height: 44px; border-radius: 12px; }
+/* nuit : avertissements des Compléments lisibles, choix d'emoji moins éblouissant */
+[data-theme="dark"] #complements-list div[style*="border-left"] { background: #4a3c22 !important; color: #ffe9b8 !important; }
+[data-theme="dark"] .myr-emoji-grid { background: #1b2340; }
