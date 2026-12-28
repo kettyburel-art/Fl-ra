@@ -195,8 +195,13 @@ function coursesCalculer(jours) {
   }
   // Placard : on compare les produits reconnus, pas les libellés exacts
   var chezMoi = {};
+  // Plats préparés, desserts, boissons : « Nems au poulet » ne veut pas dire qu'il y a du poulet à cuisiner
+  var prepares = {};
+  Object.keys(floraPlacardCustom).forEach(function(cat) {
+    if (/plats|épicerie asiatique|desserts|boissons préparées/i.test(cat)) floraPlacardCustom[cat].forEach(function(x) { prepares[x] = true; });
+  });
   Object.keys(placardItems).forEach(function(k) {
-    if (placardItems[k]) { var p = coursesProduit(k); if (p) chezMoi[p.nom.replace(' (surgelé)', '')] = true; }
+    if (placardItems[k] && !prepares[k]) { var p = coursesProduit(k); if (p) chezMoi[p.nom.replace(' (surgelé)', '')] = true; }
   });
   var e = coursesEtat(), res = { repas: repas, acheter: [], maison: [], verifier: [], etat: e };
   Object.keys(produits).forEach(function(k) {
