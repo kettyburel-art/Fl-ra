@@ -3648,7 +3648,9 @@ function renderJournalToday() {
   }).join('');
 
   // Médication & Rituels
-  const medsList = ['Tramadol','Lyrica','Fer','Magnésium','Autre'];
+  // L'ordonnance se note en un clic (flora-prises.js) ; ici, le reste. Les anciennes saisies restent visibles.
+  const medsList = ['Fer','Magnésium','Autre'];
+  _journalMeds.forEach(function(m) { if (medsList.indexOf(m) < 0) medsList.unshift(m); });
   const medsHTML = medsList.map(m => {
     const active = _journalMeds.includes(m);
     return '<span onclick="toggleJMed(\'' + m + '\')" style="padding:6px 14px;border-radius:99px;background:' + (active ? 'var(--accent-fond)' : 'var(--cream)') + ';border:1.5px solid ' + (active ? 'var(--accent-fond)' : 'var(--cream-dark)') + ';font-size:0.82rem;color:' + (active ? 'var(--texte-sur-fond)' : 'var(--text-mid)') + ';cursor:pointer;user-select:none;">' + m + '</span>';
@@ -3752,7 +3754,7 @@ function renderJournalToday() {
 
     // MÉDICATION
     '<div class="journal-block">' +
-      '<div class="jblock-title">💊 Médication du soir</div>' +
+      '<div class="jblock-title">💊 Compléments et autres</div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">' + medsHTML + '</div>' +
     '</div>' +
 
@@ -4820,6 +4822,8 @@ function exportJournalPDF() {
 
     var meds = (e.meds2 && e.meds2.length) ? e.meds2.join(', ')
               : (e.meds && e.meds.length ? e.meds.join(', ') : '—');
+    var prises = typeof prisesEnTexte === 'function' ? prisesEnTexte(date) : '';
+    if (prises) meds = prises + (meds === '—' ? '' : ' — ' + meds);
     var symp = (e.symptomes && e.symptomes.length) ? e.symptomes.join(', ')
               : (e.symptoms && e.symptoms.length ? e.symptoms.join(', ') : '—');
     var notes = [nuitEnTexte(e), e.notes2 || e.notes || ''].filter(Boolean).join(' — ');
@@ -4967,6 +4971,7 @@ function renderHistorique() {
           ${e.symptoms && e.symptoms.length ? `<span class="hist-stat">🔹 ${e.symptoms.slice(0,2).join(', ')}</span>` : ''}
         </div>
         ${nuitEnTexte(e) ? `<div style="font-size:0.8rem;color:var(--text-mid);margin-top:8px;">${escapeHtml(nuitEnTexte(e))}</div>` : ''}
+        ${typeof prisesEnTexte === 'function' && prisesEnTexte(date) ? `<div style="font-size:0.8rem;color:var(--text-mid);margin-top:8px;">💊 ${escapeHtml(prisesEnTexte(date))}</div>` : ''}
         ${e.notes ? `<div style="font-size:0.8rem;color:var(--text-mid);margin-top:8px;font-style:italic;">"${escapeHtml(e.notes)}"</div>` : ''}
       </div>`;
   }).join('');
@@ -7835,12 +7840,15 @@ const FLORA_DATA_KEYS = [
   'flora_placard',
   'flora_profile',
   'flora_medications',
+  'flora_ordonnance',
+  'flora_prises',
   'flora_douleurs_admin',
   'flora_favoris',
   'flora_badges',
   'flora_custom_meals',
   'flora_my_recettes',
   'flora_placard_custom',
+  'flora_codes',
   'flora_theme'
 ];
 
@@ -7987,7 +7995,7 @@ function importFloraData(input) {
             localStorage.setItem(key, JSON.stringify(gardees.concat(value)));
           }
           // Placard et repas libres : compléter sans rien effacer
-          else if (key === 'flora_placard' || key === 'flora_custom_meals') {
+          else if (key === 'flora_placard' || key === 'flora_custom_meals' || key === 'flora_codes' || key === 'flora_prises') {
             localStorage.setItem(key, JSON.stringify(Object.assign({}, JSON.parse(localStorage.getItem(key) || '{}'), value)));
           }
           else if (key === 'flora_placard_custom') {
@@ -10351,6 +10359,7 @@ function renderNuit() {
     var page = el && el.closest('.page');
     if (el) el.innerHTML = page && page.classList.contains('hidden') ? '' : nuitHTML();
   });
+  if (typeof renderPrises === 'function') renderPrises(); // carte « Mes médicaments », juste dessous
 }
 setInterval(function() { // « au lit depuis… » reste à jour
   if (!document.hidden && _nuitEcran === null && nuitLire()) renderNuit();
@@ -10381,7 +10390,7 @@ document.addEventListener('visibilitychange', function() {
     ['flora-repas-libre-modal', 'closeRepasLibre'], ['repas-libre-modal', 'closeRepasLibreModal'],
     ['repas-recette-modal', 'closeRepasRecetteSelector'], ['ticket-import-modal', 'closeTicketImportModal'],
     ['quick-journal-modal', 'closeQuickJournal'], ['my-recipe-modal', 'closeMyRecipeModal'],
-    ['placard-add-modal', 'closePlacardAddModal'],
+    ['prises-modal', 'closePrises'], ['scan-modal', 'closeScan'], ['placard-add-modal', 'closePlacardAddModal'],
     ['recette-modal', 'closeModal']
   ];
   var cur = { d: 0, page: 'accueil', ov: 0 }, ignorer = 0, prevu = false, scrolls = {};

@@ -492,3 +492,63 @@ button.shopping-item { width: 100%; min-height: 48px; border: 0; text-align: lef
 .card-douleurs { background: linear-gradient(135deg, #fff0e8, #fde4dc); border: 1px solid #f3cdbf; }
 [data-theme="dark"] .card.card-douleurs { background: #3a3350 !important; border-color: #6b5a78 !important; }
 [data-theme="dark"] .courses-chip:not(.active) { border-color: #4a5880; }
+
+/* ================================================================
+   17. SCANNER
+   ================================================================ */
+#scan-modal { position: fixed; inset: 0; z-index: 10050; display: flex; flex-direction: column; background: #10182b; color: #fffdf3; padding-top: env(safe-area-inset-top); }
+.scan-haut { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 18px; font-family: var(--font-body); }
+.scan-x { width: 48px; height: 48px; border: 0; border-radius: 50%; background: transparent; color: #fffdf3; font-size: 1.2rem; cursor: pointer; }
+.scan-vue { position: relative; flex: 1 1 0; min-height: 130px; overflow: hidden; background: #000; }
+.scan-vue video { width: 100%; height: 100%; object-fit: cover; }
+.scan-cadre { position: absolute; left: 50%; top: 50%; width: min(80%, 340px); height: 130px; max-height: 70%; transform: translate(-50%, -50%); border: 3px solid #b9dc9a; border-radius: 18px; box-shadow: 0 0 0 100vmax rgba(8, 14, 30, .45); }
+.scan-lampe { position: absolute; right: 12px; bottom: 12px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: rgba(16, 24, 43, .85); color: #fffdf3; font: 600 .88rem var(--font-body); }
+.scan-lampe[aria-pressed="true"] { background: #f6d36b; color: #33290a; }
+.scan-lampe[hidden], #scan-autres[hidden] { display: none; }
+.scan-bas { flex: 0 1 auto; overflow-y: auto; padding: 16px 18px calc(16px + env(safe-area-inset-bottom)); background: var(--cream); color: var(--text-dark); border-radius: 22px 22px 0 0; margin-top: -18px; position: relative; z-index: 1; max-height: 76%; }
+#scan-etat { margin: 0 0 12px; font-weight: 600; line-height: 1.4; }
+.scan-ligne { display: flex; gap: 8px; }
+.scan-ligne .field { flex: 1; min-width: 0; }
+.scan-photo { display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 4px 0 8px; color: var(--accent); font-weight: 600; cursor: pointer; }
+.scan-photo input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.scan-photo:focus-within { outline: 3px solid var(--gold); border-radius: 12px; }
+.scan-produit { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+.scan-produit img { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 12px; }
+.scan-produit span { display: block; font-size: .85rem; color: var(--text-mid); }
+.scan-alerte { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: #fff4d6; color: #6d480f; font-size: .88rem; }
+#scan-fiche label { display: block; margin: 8px 0 4px; font-size: .82rem; color: var(--text-mid); }
+#scan-fiche .field { width: 100%; min-height: 48px; font-size: 1rem; }
+.scan-simple { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: 600 .9rem var(--font-body); text-decoration: underline; cursor: pointer; }
+.scan-boutons { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; margin-top: 16px; }
+.scan-avec-fiche #scan-fin { display: none; }
+.scan-sans-camera .scan-vue { display: none; }
+.scan-sans-camera .scan-bas { flex: 1; max-height: none; margin: 0; }
+
+/* ================================================================
+   18. MÉDICAMENTS EN UN CLIC
+   ================================================================ */
+.prises-carte .nuit-titre { margin-bottom: 10px; }
+.prises-rangee { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.prise-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 104px; padding: 12px 8px; border-radius: 18px; border: 2px solid var(--cream-dark); background: var(--cream); color: var(--text-dark); font: 500 .88rem/1.35 var(--font-body); cursor: pointer; }
+.prise-btn strong { font-size: 1.05rem; margin-bottom: 4px; }
+.prise-btn.prise-actuelle, [data-theme="dark"] .prise-btn.prise-actuelle { background: #4a6b3a; border-color: #4a6b3a; color: #fffdf3; }
+.prise-btn.prise-faite { background: var(--selection); border-color: var(--accent); color: var(--text-dark); }
+.prise-heure { font-weight: 700; font-size: 1rem; }
+.prise-btn:active { transform: scale(.98); }
+.prises-choix { display: grid; gap: 10px; }
+#prises-modal .field { width: 100%; min-height: 48px; font-size: 1rem; margin: 0; }
+.prises-label { display: block; margin: 16px 0 6px; font-weight: 700; color: var(--text-dark); }
+.prises-ligne { display: grid; grid-template-columns: 1.5fr 1fr 40px; gap: 8px; margin-bottom: 8px; }
+.prises-ligne button { border: 0; background: none; color: var(--text-mid); font-size: 1rem; cursor: pointer; }
+.prises-coche { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text-dark); }
+.prises-coche input { width: 22px; height: 22px; accent-color: #4a6b3a; }
+.prises-erreur { margin: 10px 0 0; color: #a33f2a; font-size: .88rem; font-weight: 600; }
+.prises-erreur:empty { display: none; }
+[data-theme="dark"] .prises-erreur { color: #ffb59e; }
+.prises-total { margin-top: 12px; font-size: .9rem; color: var(--text-dark); }
+.prises-total p { margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: #fff4d6; color: #6d480f; }
+.prises-histo { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 6px; align-items: center; font-size: .86rem; color: var(--text-dark); }
+.prises-histo b { text-align: center; }
+.prises-histo button { min-height: 44px; border-radius: 12px; border: 1.5px dashed var(--cream-dark); background: transparent; color: var(--text-mid); font: 500 .84rem var(--font-body); cursor: pointer; }
+.prises-histo button.faite { border: 1.5px solid var(--accent); background: var(--selection); color: var(--text-dark); font-weight: 700; }
+[data-theme="dark"] .quick-btn-cancel { background: #3a4770; color: #f3ecd9; }

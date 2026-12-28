@@ -515,7 +515,7 @@
       <div class="journal-block">
         <div class="jblock-title">🔒 Tes données</div>
         <p style="font-size:0.88rem;color:var(--text-mid);line-height:1.7;">
-          Ton journal, ton agenda et ton placard restent <strong>uniquement sur cet appareil</strong>. Pense à les exporter de temps en temps : Journal → Historique → Exporter.
+          Ton journal, ton agenda et ton placard restent <strong>uniquement sur cet appareil</strong>. Quand tu scannes un produit, seul le numéro du code-barres est envoyé à Open Food Facts, la base libre qui donne son nom. Pense à les exporter de temps en temps : Journal → Historique → Exporter.
         </p>
       </div>
       <div class="journal-block">
@@ -547,9 +547,12 @@
         🛒 Ma liste de courses d'après l'agenda
       </button>
 
-      <!-- Bouton ajouter -->
-      <button class="btn-primary full-width" style="margin-bottom:16px;" onclick="openPlacardAddModal()">
-        + Ajouter un ingrédient personnalisé
+      <!-- Ajouter un produit -->
+      <button class="btn-primary full-width" style="margin-bottom:12px;" onclick="openScan()">
+        📷 Scanner un code-barres
+      </button>
+      <button class="btn-secondary full-width" style="margin-bottom:16px;" onclick="openPlacardAddModal()">
+        + Ajouter un aliment à la main
       </button>
 
       <!-- Bouton importer un ticket -->
@@ -798,7 +801,7 @@
 
         <div class="journal-block">
           <div class="jblock-title">💊 Médicaments pris</div>
-          <input type="text" class="field" id="dol-meds" placeholder="Ex : Tramadol LP 150" />
+          <input type="text" class="field" id="dol-meds" placeholder="Ex : paracétamol 1 g" />
         </div>
 
         <div class="journal-block">
@@ -1023,6 +1026,8 @@
 <script src="flora-illustrations.js"></script>
 <script src="app.js"></script>
 <script src="flora-courses.js"></script>
+<script src="flora-scan.js"></script>
+<script src="flora-prises.js"></script>
 <script src="flora-ghibli-anim.js"></script>
 </body>
 </html>

@@ -10,6 +10,9 @@
 var COURSES_REGLES = [
   ['viande', 'Thon frais=thon (cru|rouge)|pave.*thon', 'Sardines fraîches=sardines? fraiche', 'Maquereaux frais=maquereaux?.*frais'],
   ['pain', 'Pain=(^|de )pains?\\b(?!.*epice)'],
+  ['epicerie', 'Pâte à tartiner=tartiner', 'Biscuits=biscuit|cookie|gaufrette|madeleine', 'Céréales=\\bcereales\\b|muesli', 'Jus de fruits=pur jus|jus de fruits|multifruit|nectar', 'Sodas=soda|limonade|\\bcola\\b'],
+  ['frais', 'Desserts=creme dessert|liegeois|\\bflan'],
+  ['surgele', 'Glaces=\\bglaces?\\b(?!.*(eau|sucre))|sorbet'],
   ['base', 'Épices à pain d\'épices=pain d.epice', 'Bouquet garni=^garni|bouquet garni', 'Eau=^eau\\b(?!.*(coco|fleur))|glacons', 'Sel=^(gros |fleur de )?sel\\b|sel sante', 'Poivre=poivre\\b'],
   ['frais', 'Lait végétal=(lait|boisson).*(amande|avoine|soja|\\briz|noisette|millet|vegetal)'],
   ['epicerie', 'Huile essentielle=huile essentielle', 'Tomates séchées=tomates? sechee', 'Beurre de coco=beurre de coco', 'Confiture=confiture', 'Jus de pomme=jus de pomme', 'Jus d\'orange=jus d.orange pur', 'Pétales de maïs=petales? de mais', 'Beurre de cacahuète=beurre de caca', 'Purée d\'amande=(puree|beurre) d.amande', 'Beurre de cajou=(beurre|puree) de (noix de )?cajou', 'Tahini=tahin', 'Lait de coco=(lait|creme) de coco', 'Eau de coco=eau de coco',
