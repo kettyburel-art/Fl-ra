@@ -246,6 +246,7 @@
         <button class="jtab active" onclick="switchJTab('today', this)">Aujourd'hui</button>
         <button class="jtab" onclick="switchJTab('stats', this)">📊 Stats</button>
         <button class="jtab" onclick="switchJTab('calendrier', this)">📅 Calendrier</button>
+        <button class="jtab" id="jtab-btn-travail" onclick="switchJTab('travail', this)">💼 Travail</button>
         <button class="jtab" onclick="switchJTab('historique', this)">📜 Historique</button>
       </div>
 
@@ -269,6 +270,11 @@
       <!-- Onglet Calendrier -->
       <div id="jtab-calendrier" class="hidden">
         <div id="calendar-journal-container"></div>
+      </div>
+
+      <!-- Onglet Travail (flora-travail.js) -->
+      <div id="jtab-travail" class="hidden">
+        <div id="travail-container"></div>
       </div>
 
       <!-- Onglet Historique -->
@@ -817,8 +823,8 @@
         </div>
 
         <div class="journal-block">
-          <div class="jblock-title">📝 Arrêt de travail (jours)</div>
-          <input type="number" class="field" id="dol-arret" min="0" max="30" placeholder="0" />
+          <div class="jblock-title">📝 Arrêt de travail</div>
+          <button type="button" class="btn-secondary full-width" onclick="ouvrirPeriodeTravail('A')">🩺 Noter un arrêt</button>
         </div>
 
         <div class="journal-block">
@@ -1028,6 +1034,7 @@
 <script src="flora-courses.js"></script>
 <script src="flora-scan.js"></script>
 <script src="flora-prises.js"></script>
+<script src="flora-travail.js"></script>
 <script src="flora-ghibli-anim.js"></script>
 </body>
 </html>

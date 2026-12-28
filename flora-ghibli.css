@@ -552,3 +552,35 @@ button.shopping-item { width: 100%; min-height: 48px; border: 0; text-align: lef
 .prises-histo button { min-height: 44px; border-radius: 12px; border: 1.5px dashed var(--cream-dark); background: transparent; color: var(--text-mid); font: 500 .84rem var(--font-body); cursor: pointer; }
 .prises-histo button.faite { border: 1.5px solid var(--accent); background: var(--selection); color: var(--text-dark); font-weight: 700; }
 [data-theme="dark"] .quick-btn-cancel { background: #3a4770; color: #f3ecd9; }
+
+/* ================================================================
+   19. TRAVAIL, REPOS, ARRÊTS
+   ================================================================ */
+.travail-choix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.travail-choix-3 { grid-template-columns: repeat(3, 1fr); margin-top: 12px; }
+.travail-choix button { min-height: 62px; padding: 8px 2px; border-radius: 16px; border: 1.5px solid var(--cream-dark); background: var(--cream); color: var(--text-dark); font: 600 .84rem/1.45 var(--font-body); cursor: pointer; }
+.travail-choix button.active, [data-theme="dark"] .travail-choix button.active { background: #4a6b3a; border-color: #4a6b3a; color: #fffdf3; }
+.travail-mois { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; color: var(--text-dark); }
+.travail-mois strong::first-letter { text-transform: uppercase; }
+.travail-grille { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.travail-grille b { text-align: center; font-size: .76rem; color: var(--text-light); }
+.travail-grille button { min-height: 48px; padding: 3px 0; border-radius: 11px; border: 1.5px solid transparent; background: transparent; color: var(--text-dark); font: 600 .84rem/1.2 var(--font-body); cursor: pointer; }
+.travail-grille i { display: block; font-style: normal; font-size: .86rem; min-height: 1.1em; }
+.travail-grille .tj-T { background: #dcebf7; } .travail-grille .tj-R, .travail-grille .tj-F { background: #e7f1d9; } .travail-grille .tj-C, .travail-grille .tj-S { background: #fff0c9; } .travail-grille .tj-A { background: #fbd9cd; } .travail-grille .tj-x { background: var(--cream-dark); }
+[data-theme="dark"] .travail-grille .tj-T { background: #2f4a70; } [data-theme="dark"] .travail-grille .tj-R, [data-theme="dark"] .travail-grille .tj-F { background: #37523a; } [data-theme="dark"] .travail-grille .tj-C, [data-theme="dark"] .travail-grille .tj-S { background: #5d4f26; } [data-theme="dark"] .travail-grille .tj-A { background: #6e3a35; }
+.travail-grille .tj-estime { border: 1.5px dashed var(--text-light); }
+.travail-grille .tj-auj { outline: 2px solid var(--gold); outline-offset: 1px; }
+.travail-legende { margin: 12px 0 0; font-size: .86rem; line-height: 1.6; color: var(--text-mid); }
+.travail-note { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--cream); color: var(--text-dark); font-size: .88rem; }
+.travail-note button { margin-top: 10px; }
+.travail-ans { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 10px; }
+.travail-ans div { flex: 1; min-width: 88px; padding: 10px; border-radius: 14px; background: var(--cream); text-align: center; font-size: .82rem; color: var(--text-mid); }
+.travail-ans b { font-size: 1.4rem; color: var(--text-dark); }
+.travail-arret { display: flex; justify-content: space-between; gap: 10px; padding: 11px 0; border-top: 1px solid var(--cream-dark); font-size: .9rem; color: var(--text-dark); }
+.travail-arret b { white-space: nowrap; }
+.travail-table { width: 100%; border-collapse: collapse; font-size: .86rem; color: var(--text-dark); }
+.travail-table th { text-align: left; font-weight: 600; padding: 8px 4px; } .travail-table thead th { font-size: .76rem; color: var(--text-light); text-align: center; }
+.travail-table td { text-align: center; border-top: 1px solid var(--cream-dark); padding: 8px 4px; } .travail-table tbody th { border-top: 1px solid var(--cream-dark); }
+.travail-table small { display: block; color: var(--text-light); font-size: .74rem; }
+#travail-modal .field { width: 100%; min-height: 48px; font-size: 1rem; margin: 0; }
+#travail-jour .nuit-titre { margin-bottom: 10px; }

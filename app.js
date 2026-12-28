@@ -3414,6 +3414,7 @@ function setJournalDate() {
   const el = document.getElementById('journal-entry-date');
   if (el) el.textContent = lbl;
   if (typeof renderNuit === 'function') renderNuit();
+  if (typeof renderTravailJour === 'function') renderTravailJour();
   const next = document.getElementById('journal-next-btn');
   if (next) {
     next.disabled = isToday;
@@ -3924,7 +3925,7 @@ function saveJournal() {
 
 // Tabs
 function switchJTab(tab, btn) {
-  ['today','stats','calendrier','historique'].forEach(t => {
+  ['today','stats','calendrier','travail','historique'].forEach(t => {
     const el = document.getElementById('jtab-' + t);
     if (el) el.classList.add('hidden');
   });
@@ -3941,6 +3942,7 @@ function switchJTab(tab, btn) {
   }
   if (tab === 'stats') renderJournalStats();
   if (tab === 'calendrier') renderJournalCalendar();
+  if (tab === 'travail' && typeof renderTravail === 'function') renderTravail();
   if (tab === 'historique') renderHistorique();
 }
 
@@ -4905,6 +4907,7 @@ function exportJournalPDF() {
   html +=   '</tr></thead>';
   html +=   '<tbody>' + rows + '</tbody>';
   html += '</table>';
+  if (typeof travailPourPDF === 'function') html += travailPourPDF();
 
   html += '<div class="legende"><strong>Légende douleurs :</strong> R = au réveil · J = en journée · N = pendant la nuit · Échelle 0-10 · — = non noté. ';
   html += '<strong>≈</strong> : horaires incomplets, nuit non comptée dans le sommeil moyen. ';
@@ -4964,6 +4967,7 @@ function renderHistorique() {
       <div class="hist-entry">
         <div class="hist-date">${label}</div>
         <div class="hist-stats">
+          ${typeof travailEtiquette === 'function' && travailEtiquette(date) ? `<span class="hist-stat">${travailEtiquette(date)}</span>` : ''}
           <span class="hist-stat">🌙 ${sleepLabel} ${stars}</span>
           ${e.energie && !e.cycles2 ? `<span class="hist-stat">⚡ ${e.energie}/10</span>` : ''}
           ${typeof e.douleur === 'number' ? `<span class="hist-stat">💢 douleur ${e.douleur}/10</span>` : ''}
@@ -7842,6 +7846,7 @@ const FLORA_DATA_KEYS = [
   'flora_medications',
   'flora_ordonnance',
   'flora_prises',
+  'flora_travail',
   'flora_douleurs_admin',
   'flora_favoris',
   'flora_badges',
@@ -7976,7 +7981,7 @@ function importFloraData(input) {
         
         try {
           // Pour journal et agenda : merge par date
-          if (key === 'flora_journal' || key === 'flora_agenda') {
+          if (key === 'flora_journal' || key === 'flora_agenda' || key === 'flora_travail') {
             const existing = JSON.parse(localStorage.getItem(key) || '{}');
             const merged = Object.assign({}, existing, value);
             if (parsed._meta.mode === 'completer') {
@@ -9048,7 +9053,6 @@ function saveDouleur() {
     stress: parseInt(document.getElementById('dol-stress').value) || 5,
     meds: (document.getElementById('dol-meds').value || '').trim(),
     action: document.getElementById('dol-action').value || '',
-    arret: parseInt(document.getElementById('dol-arret').value) || 0,
     notes: (document.getElementById('dol-notes').value || '').trim()
   };
 
@@ -9078,7 +9082,7 @@ function resetDouleurForm() {
   if (stressInput) stressInput.value = 5;
   var stressVal = document.getElementById('dol-stress-val');
   if (stressVal) stressVal.textContent = '5';
-  ['dol-meds', 'dol-action', 'dol-arret', 'dol-notes'].forEach(function(id) {
+  ['dol-meds', 'dol-action', 'dol-notes'].forEach(function(id) {
     var el = document.getElementById(id);
     if (el) el.value = '';
   });
@@ -9180,7 +9184,8 @@ function renderDouleurStats() {
   });
 
   var crises = last30.filter(function(e) { return e.eva >= 7; }).length;
-  var arretTotal = last30.reduce(function(s, e) { return s + (e.arret || 0); }, 0);
+  // Le calendrier de travail fait foi ; les anciennes saisies en nombre de jours restent comptées
+  var arretTotal = Math.max(typeof travailArretsRecents === 'function' ? travailArretsRecents(30) : 0, last30.reduce(function(s, e) { return s + (e.arret || 0); }, 0));
   var avgEva = last30.length ? (last30.reduce(function(s, e) { return s + e.eva; }, 0) / last30.length).toFixed(1) : '–';
   var urgencesTotal = entries.filter(function(e) { return e.action === 'urgences'; }).length;
 
@@ -10390,7 +10395,7 @@ document.addEventListener('visibilitychange', function() {
     ['flora-repas-libre-modal', 'closeRepasLibre'], ['repas-libre-modal', 'closeRepasLibreModal'],
     ['repas-recette-modal', 'closeRepasRecetteSelector'], ['ticket-import-modal', 'closeTicketImportModal'],
     ['quick-journal-modal', 'closeQuickJournal'], ['my-recipe-modal', 'closeMyRecipeModal'],
-    ['prises-modal', 'closePrises'], ['scan-modal', 'closeScan'], ['placard-add-modal', 'closePlacardAddModal'],
+    ['travail-modal', 'closeTravail'], ['prises-modal', 'closePrises'], ['scan-modal', 'closeScan'], ['placard-add-modal', 'closePlacardAddModal'],
     ['recette-modal', 'closeModal']
   ];
   var cur = { d: 0, page: 'accueil', ov: 0 }, ignorer = 0, prevu = false, scrolls = {};

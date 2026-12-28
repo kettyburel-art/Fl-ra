@@ -18,6 +18,7 @@ Les informations de l'application ne remplacent pas un avis médical.
 | `flora-courses.js` | Liste de courses d'après l'agenda |
 | `flora-scan.js` | Ajout au placard par code-barres |
 | `flora-prises.js` | Suivi des prises en un clic (l'ordonnance reste sur l'appareil) |
+| `flora-travail.js` | Jours travaillés, repos, congés et arrêts |
 | `flora-zbar.js` | Lecteur de codes de secours, [zbar-wasm](https://github.com/undecaf/zbar-wasm) (LGPL-2.1+) |
 | `flora_recettes.js` | Recettes |
 | `flora-illustrations.js` | Illustrations des recettes |
