@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="style.css" />
 <link rel="stylesheet" href="flora_modals.css" />
 <link rel="stylesheet" href="flora-ghibli.css" />
+<link rel="stylesheet" href="flora-accueil.css" />
 </head>
 <body>
 
@@ -24,7 +25,7 @@
 <div id="splash">
   <div class="splash-inner">
     <div class="splash-logo">Flōra</div>
-    <p class="splash-sub">Votre allié bien-être au quotidien</p>
+    <p class="splash-sub">Ton allié bien-être au quotidien</p>
     <div class="splash-loader"></div>
   </div>
 </div>
@@ -40,15 +41,15 @@
       <div class="onboard-art">🌿</div>
       <h2>Bienvenue dans Flōra</h2>
       <p>Une application pensée pour les personnes vivant avec le SJSR, la douleur chronique et les inflammations.</p>
-      <p style="font-size:0.82rem;color:var(--text-light);margin-top:8px;">Nous allons personnaliser votre expérience en 4 questions. Moins d'une minute.</p>
+      <p style="font-size:0.82rem;color:var(--text-light);margin-top:8px;">Quatre questions pour adapter Flōra à toi. Moins d'une minute.</p>
       <button class="btn-primary" onclick="nextStep(2)">Commencer →</button>
     </div>
     <!-- Étape 2 — Prénom + objectif -->
     <div class="onboard-step" data-step="2">
       <div class="onboard-progress"><div class="onboard-progress-fill" style="width:40%"></div></div>
       <div class="onboard-art">✨</div>
-      <h2>Parlez-nous de vous</h2>
-      <input class="field" type="text" id="ob-name" placeholder="Votre prénom" autocomplete="given-name" />
+      <h2>Parle-nous de toi</h2>
+      <input class="field" type="text" id="ob-name" placeholder="Ton prénom" autocomplete="given-name" />
       <select class="field" id="ob-goal" aria-label="Objectif principal">
         <option value="">Mon objectif principal…</option>
         <option value="sommeil">Améliorer mon sommeil</option>
@@ -63,7 +64,7 @@
     <div class="onboard-step" data-step="3">
       <div class="onboard-progress"><div class="onboard-progress-fill" style="width:60%"></div></div>
       <div class="onboard-art">🦵</div>
-      <h2>Votre SJSR</h2>
+      <h2>Ton SJSR</h2>
       <p style="font-size:0.85rem;color:var(--text-mid);margin-bottom:16px;">Combien de nuits difficiles par semaine en moyenne ?</p>
       <div class="onboard-choices">
         <button class="onboard-choice" onclick="selectChoice(this,'ob-sjsr-freq','0')">Aucune ou rarement</button>
@@ -72,7 +73,7 @@
         <button class="onboard-choice" onclick="selectChoice(this,'ob-sjsr-freq','5+')">Presque toutes les nuits</button>
       </div>
       <input type="hidden" id="ob-sjsr-freq" value="" />
-      <p style="font-size:0.85rem;color:var(--text-mid);margin:16px 0 10px;">Prenez-vous un traitement pour le SJSR ?</p>
+      <p style="font-size:0.85rem;color:var(--text-mid);margin:16px 0 10px;">Prends-tu un traitement pour le SJSR ?</p>
       <div class="onboard-choices onboard-choices-2col">
         <button class="onboard-choice" onclick="selectChoice(this,'ob-traitement','oui')">Oui</button>
         <button class="onboard-choice" onclick="selectChoice(this,'ob-traitement','non')">Non</button>
@@ -84,8 +85,8 @@
     <div class="onboard-step" data-step="4">
       <div class="onboard-progress"><div class="onboard-progress-fill" style="width:80%"></div></div>
       <div class="onboard-art">🥗</div>
-      <h2>Votre alimentation</h2>
-      <p style="font-size:0.85rem;color:var(--text-mid);margin-bottom:16px;">Cochez ce qui vous correspond :</p>
+      <h2>Ton alimentation</h2>
+      <p style="font-size:0.85rem;color:var(--text-mid);margin-bottom:16px;">Coche ce qui te correspond :</p>
       <div class="onboard-checks">
         <label class="onboard-check-item">
           <input type="checkbox" id="ob-sg" />
@@ -119,7 +120,7 @@
     <div class="onboard-step" data-step="5">
       <div class="onboard-progress"><div class="onboard-progress-fill" style="width:100%"></div></div>
       <div class="onboard-art">🎯</div>
-      <h2>Votre programme Flōra</h2>
+      <h2>Ton programme Flōra</h2>
       <div id="onboard-recap" class="onboard-recap"></div>
       <button class="btn-primary" onclick="saveOnboarding()">Commencer mon programme 🌱</button>
     </div>
@@ -129,7 +130,7 @@
 <!-- ================================================================
      APP SHELL
      ================================================================ -->
-<div id="app" class="hidden">
+<div id="app" class="hidden" data-page="accueil">
 
   <!-- HEADER -->
   <header id="app-header">
@@ -138,8 +139,8 @@
     </div>
     <div class="header-right">
       <span id="header-greeting"></span>
-      <button class="icon-btn" onclick="ouvrirCourses()" title="Liste de courses" aria-label="Liste de courses">🛒</button>
-      <button class="icon-btn" onclick="showPage('profil')" title="Profil">👤</button>
+      <button class="icon-btn" onclick="ouvrirCourses()" title="Liste de courses" aria-label="Liste de courses" data-ico="courses">🛒</button>
+      <button class="icon-btn" onclick="showPage('profil')" title="Profil" aria-label="Profil" data-ico="profil">👤</button>
     </div>
   </header>
 
@@ -150,88 +151,51 @@
 
     <!-- ============== ACCUEIL ============== -->
     <section id="page-accueil" class="page active">
+      <!-- Prairie : le ciel suit l'heure (flora-accueil.js), herbes et fleurs (flora-ghibli-anim.js) -->
       <div class="page-hero">
         <div class="hero-text">
-          <h1 id="dash-greeting">Bonjour !</h1>
+          <h1 id="dash-greeting">Bonjour</h1>
           <p id="dash-date"></p>
         </div>
-        <div class="hero-badge" id="streak-badge">🔥 <span id="streak-count">0</span>j</div>
+        <div id="fl-plat" class="fl-plat hidden"></div>
       </div>
 
-      <!-- Streak animé -->
-      <div class="streak-big" id="streak-big">
-        <div class="streak-flame">🔥</div>
-        <div class="streak-info">
-          <div class="streak-count-big">0 <span style="font-size:1rem;opacity:.7">jour</span></div>
-          <div class="streak-label">de suivi consécutif</div>
-          <div class="streak-message">Commencez votre suivi aujourd'hui 🌱</div>
-        </div>
-      </div>
-
-      <!-- Nudge journal -->
-      <div id="journal-nudge" class="journal-nudge"></div>
-
-      <!-- 4 cards principales -->
-      <div class="card-grid">
-        <div class="card card-journal" onclick="showPage('journal')">
-          <div class="card-icon">🌙</div>
-          <div class="card-body">
-            <div class="card-title">Journal du jour</div>
-            <div class="card-sub" id="journal-today-status">Aucune entrée aujourd'hui</div>
-          </div>
-          <div class="card-arrow">→</div>
-        </div>
-        <div class="card card-recette" id="card-recette-jour" onclick="openRecetteDuJour()">
-          <div class="card-icon" id="rdj-emoji">🥗</div>
-          <div class="card-body">
-            <div class="card-title">Recette du jour</div>
-            <div class="card-sub" id="recette-du-jour">Chargement…</div>
-          </div>
-          <div class="card-arrow">→</div>
-        </div>
-        <div class="card card-agenda" onclick="showPage('agenda')">
-          <div class="card-icon">📅</div>
-          <div class="card-body">
-            <div class="card-title">Mon agenda</div>
-            <div class="card-sub" id="agenda-today">Voir le menu du jour</div>
-          </div>
-          <div class="card-arrow">→</div>
-        </div>
-        <div class="card card-generateur" onclick="showPage('generateur')">
-          <div class="card-icon">✨</div>
-          <div class="card-body">
-            <div class="card-title">Générateur</div>
-            <div class="card-sub">Créer un menu semaine</div>
-          </div>
-          <div class="card-arrow">→</div>
-        </div>
-        <!-- Carte Suivi Douleurs -->
-        <div class="card card-douleurs" id="card-douleurs" onclick="showPage('douleurs')">
-          <div class="card-icon">🩺</div>
-          <div class="card-body">
-            <div class="card-title">Suivi douleurs</div>
-            <div class="card-sub" id="douleurs-today-status">Note ta première douleur</div>
-          </div>
-          <div class="card-arrow">→</div>
-        </div>
-      </div>
-
-      <!-- Bloc repas du jour (rempli par renderTodayMealsBlock) -->
-      <div id="today-meals-block" class="today-meals-block hidden">
-        <div class="section-title" style="margin-top:0;">🍽️ Aujourd'hui</div>
+      <!-- Repas du jour (renderTodayMeals) -->
+      <section id="today-meals-block" class="today-meals-block">
+        <h2 id="fl-repas-titre">Les repas du jour</h2>
         <div id="today-meals-list"></div>
-      </div>
+      </section>
 
-      <!-- Conseil SJSR rotatif -->
-      <div class="conseil-sjsr" id="conseil-sjsr" onclick="nextConseil()">
-        <div class="conseil-icon" id="conseil-icon">🦵</div>
-        <div class="conseil-text" id="conseil-text">Chargement…</div>
-        <div class="conseil-next">Suivant →</div>
-      </div>
+      <!-- À noter : sommeil (renderNuit) et médicaments (renderPrises) se dessinent dans leurs deux blocs -->
+      <section id="fl-noter" class="fl-rubrique">
+        <h2>À noter</h2>
+        <div class="nuit-carte" id="nuit-accueil"></div>
+        <div class="nuit-carte prises-carte" id="prises-accueil"></div>
+        <div class="fl-duo">
+          <button type="button" onclick="showPage('journal')"><span data-ico="journal"></span><strong>Journal du jour</strong><small id="journal-today-status"></small></button>
+          <button type="button" class="fl-duo-douleur" id="card-douleurs" onclick="showPage('douleurs')"><span data-ico="douleur"></span><strong>Une douleur</strong><small id="douleurs-today-status"></small></button>
+        </div>
+      </section>
 
-      <!-- Synthèse bien-être hebdo -->
-      <div class="section-title">Ma semaine</div>
-      <div class="wellbeing-chart" id="week-chart"></div>
+      <section class="fl-rubrique">
+        <h2>Mes nuits de la semaine</h2>
+        <div id="week-chart" class="fl-nuits"></div>
+        <p id="fl-semaine-texte" class="fl-aide"></p>
+      </section>
+
+      <section class="fl-rubrique">
+        <h2>En cuisine</h2>
+        <button type="button" class="fl-ligne" onclick="ouvrirCourses()"><span class="fl-ligne-ico" data-ico="courses"></span><span>Liste de courses</span></button>
+        <button type="button" class="fl-ligne" onclick="showPage('generateur')"><span class="fl-ligne-ico" data-ico="menu"></span><span>Créer les menus de la semaine</span></button>
+        <button type="button" class="fl-ligne" onclick="showPage('placard')"><span class="fl-ligne-ico" data-ico="placard"></span><span>Mon placard</span></button>
+        <button type="button" class="fl-ligne" id="card-recette-jour" onclick="openRecetteDuJour()"><span class="fl-ligne-ico" id="rdj-emoji"></span><span>Recette du jour<small id="recette-du-jour"></small></span></button>
+      </section>
+
+      <section class="fl-rubrique fl-conseil" id="conseil-sjsr">
+        <h2>Le conseil du jour</h2>
+        <p id="conseil-text"></p>
+        <div class="fl-liens"><button type="button" onclick="nextConseil()">Lire un autre conseil</button></div>
+      </section>
     </section>
 
     <!-- ============== JOURNAL ============== -->
@@ -338,7 +302,7 @@
         <div class="journal-block">
           <div class="jblock-title">💊 Compléments alimentaires SJSR / TDAH</div>
           <p style="font-size:0.82rem;color:var(--text-mid);margin-bottom:16px;">
-            Basé sur les dernières recherches cliniques. Consultez toujours votre médecin avant toute supplémentation.
+            Basé sur les dernières recherches cliniques. Consulte toujours ton médecin avant toute supplémentation.
           </p>
         </div>
         <div id="complements-list"></div>
@@ -603,7 +567,7 @@
       <div class="journal-block">
         <div class="jblock-title">📦 Ce que j'ai déjà</div>
         <p style="font-size:0.8rem;color:var(--text-light);margin-bottom:12px;">
-          Cochez les ingrédients déjà dans votre cuisine.
+          Coche les ingrédients déjà dans ta cuisine.
         </p>
         <div id="placard-categories"></div>
         <button class="btn-primary full-width" style="margin-top:16px" onclick="filterRecettesByPlacard()">
@@ -863,27 +827,27 @@
        ================================================================ -->
   <nav id="bottom-nav">
     <button class="nav-btn active" onclick="showPage('accueil')" data-page="accueil">
-      <span class="nav-icon">🏠</span>
+      <span class="nav-icon" data-ico="maison">🏠</span>
       <span class="nav-label">Accueil</span>
     </button>
     <button class="nav-btn" onclick="showPage('journal')" data-page="journal">
-      <span class="nav-icon">🌙</span>
+      <span class="nav-icon" data-ico="lune">🌙</span>
       <span class="nav-label">Journal</span>
     </button>
     <button class="nav-btn" onclick="showPage('agenda')" data-page="agenda">
-      <span class="nav-icon">📅</span>
+      <span class="nav-icon" data-ico="agenda">📅</span>
       <span class="nav-label">Agenda</span>
     </button>
     <button class="nav-btn" onclick="showPage('placard')" data-page="placard">
-      <span class="nav-icon">🗄️</span>
+      <span class="nav-icon" data-ico="placard">🗄️</span>
       <span class="nav-label">Placard</span>
     </button>
     <button class="nav-btn" onclick="showPage('recettes')" data-page="recettes">
-      <span class="nav-icon">🥗</span>
+      <span class="nav-icon" data-ico="recettes">🥗</span>
       <span class="nav-label">Recettes</span>
     </button>
     <button class="nav-btn" onclick="showPage('profil')" data-page="profil">
-      <span class="nav-icon">👤</span>
+      <span class="nav-icon" data-ico="profil">👤</span>
       <span class="nav-label">Profil</span>
     </button>
   </nav>
@@ -1030,6 +994,7 @@
 
 <script src="flora_recettes.js"></script>
 <script src="flora-illustrations.js"></script>
+<script src="flora-icones.js"></script>
 <script src="app.js"></script>
 <script src="flora-courses.js"></script>
 <script src="flora-scan.js"></script>
@@ -1037,5 +1002,6 @@
 <script src="flora-travail.js"></script>
 <script src="flora-sante.js"></script>
 <script src="flora-ghibli-anim.js"></script>
+<script src="flora-accueil.js"></script>
 </body>
 </html>

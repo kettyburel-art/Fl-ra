@@ -107,11 +107,12 @@
   }
 
   // ---------- la carte ----------
+  function ico(nom) { return typeof floraIcone === 'function' ? floraIcone(nom) : ''; }
   function carteHTML() {
-    var O = ordonnance(), tete = '<div class="nuit-titre">💊 Mes médicaments</div>';
+    var O = ordonnance(), tete = '<div class="nuit-titre">Mes médicaments</div>';
     if (!O.matin.length && !O.soir.length) {
       return tete + '<div class="nuit-info">Note ton ordonnance une seule fois. Ensuite, un clic suffira à chaque prise.</div>' +
-        '<button type="button" class="nuit-btn" data-prise="ordonnance">📝 Remplir mon ordonnance</button>';
+        '<button type="button" class="nuit-btn" data-prise="ordonnance">' + ico('ordonnance') + 'Remplir mon ordonnance</button>';
     }
     if (question) {
       var q = question, a = ' data-moment="' + q.moment + '"';
@@ -126,12 +127,12 @@
     var html = tete + '<div class="prises-rangee">' + ['matin', 'soir'].filter(function(m) { return O[m].length || J[m]; }).map(function(m) {
       var x = J[m], M = MOMENTS[m];
       return '<button type="button" class="prise-btn' + (x ? ' prise-faite' : m === actuel ? ' prise-actuelle' : '') + '" data-prise="clic" data-moment="' + m + '">' +
-        '<strong>' + (x ? '✓ ' + M.nom + ' pris' : M.icone + ' ' + M.nom) + '</strong>' +
+        '<strong>' + (x ? '✓ ' + M.nom + ' pris' : ico(m === 'matin' ? 'soleil' : 'lune') + ' ' + M.nom) + '</strong>' +
         (x ? '<span class="prise-heure">à ' + joli(x.t) + '</span>' : '') +
         (x ? x.m : O[m]).map(function(y) { return '<span>' + h(y.n) + (y.d ? ' <b>' + h(y.d) + '</b>' : '') + '</span>'; }).join('') +
         '</button>';
     }).join('') + '</div><div class="nuit-liens">';
-    if (annulable) html += '<button type="button" class="nuit-lien" data-prise="annuler">↩︎ Annuler</button><button type="button" class="nuit-lien" data-prise="modifier">✏️ Corriger</button>';
+    if (annulable) html += '<button type="button" class="nuit-lien" data-prise="annuler">Annuler</button><button type="button" class="nuit-lien" data-prise="modifier">Corriger</button>';
     else html += '<button type="button" class="nuit-lien" data-prise="historique">Historique</button><button type="button" class="nuit-lien" data-prise="ordonnance">Mon ordonnance</button>';
     return html + '</div>';
   }

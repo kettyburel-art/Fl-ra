@@ -1032,7 +1032,7 @@ function buildOnboardRecap() {
   const recs = [];
 
   if (sjsrFreq === '5+' || sjsrFreq === '3-4') {
-    recs.push({ icon: '🦵', text: 'Priorité fer + magnésium — recettes spéciales SJSR sélectionnées pour vous' });
+    recs.push({ icon: '🦵', text: 'Priorité fer + magnésium — recettes spéciales SJSR sélectionnées pour toi' });
     recs.push({ icon: '🌙', text: 'Journal sommeil avancé avec suivi SJSR nuit par nuit' });
   } else if (sjsrFreq === '1-2') {
     recs.push({ icon: '🦵', text: 'Recettes riches en magnésium et oméga-3 pour les jambes' });
@@ -1048,7 +1048,7 @@ function buildOnboardRecap() {
   }
 
   if (sg || sl) {
-    recs.push({ icon: '🌾', text: 'Toutes vos recettes sont 100% sans gluten et sans lactose' });
+    recs.push({ icon: '🌾', text: 'Toutes tes recettes sont 100% sans gluten et sans lactose' });
   }
 
   // Toujours
@@ -1125,16 +1125,17 @@ function askNotificationPermission() {
   if (Notification.permission !== 'denied') {
     // Afficher d'abord un message doux avant la demande système
     const banner = document.createElement('div');
+    banner.id = 'rappels-bandeau';
     banner.style.cssText = 'position:fixed;bottom:80px;left:16px;right:16px;background:var(--accent-fond);color:var(--white);border-radius:var(--radius-lg);padding:16px 18px;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.25);';
     banner.innerHTML = `
-      <div style="font-weight:600;margin-bottom:6px;">🌙 Rappels bien-être</div>
-      <div style="font-size:0.82rem;opacity:.85;margin-bottom:12px;">Activez les rappels pour votre journal du soir (uniquement quand l'app est ouverte).</div>
+      <div style="font-weight:600;margin-bottom:6px;">Rappel du soir</div>
+      <div style="font-size:0.82rem;opacity:.85;margin-bottom:12px;">Veux-tu un rappel pour ton journal du soir ? Il s'affiche seulement si l'app est ouverte.</div>
       <div style="display:flex;gap:8px;">
-        <button onclick="Notification.requestPermission().then(p=>{if(p==='granted')scheduleNotifications();});this.closest('[style]').remove();"
+        <button onclick="Notification.requestPermission().then(p=>{if(p==='granted')scheduleNotifications();});document.getElementById('rappels-bandeau').remove();"
           style="flex:1;padding:9px;border:none;border-radius:var(--radius-md);background:var(--white);color:var(--green-deep);font-weight:600;font-family:var(--font-body);cursor:pointer;">
-          Activer ✓
+          Activer le rappel
         </button>
-        <button onclick="this.closest('[style]').remove();"
+        <button onclick="document.getElementById('rappels-bandeau').remove();"
           style="padding:9px 14px;border:1.5px solid rgba(255,255,255,.3);border-radius:var(--radius-md);background:none;color:var(--white);font-family:var(--font-body);cursor:pointer;">
           Plus tard
         </button>
@@ -1161,7 +1162,7 @@ function scheduleNotifications() {
 
   if (now.getHours() >= 21 && !journalRempli) {
     new Notification('Flōra 🌿', {
-      body: 'C\'est l\'heure de votre journal du soir. Comment se sont passées vos jambes cette nuit ?',
+      body: 'C\'est l\'heure de ton journal du soir. Comment se sont passées tes jambes cette nuit ?',
       icon: '/Fl-ra/icon.svg',
       badge: '/Fl-ra/icon.svg',
       tag: 'flora-journal-soir'
@@ -1181,7 +1182,7 @@ function scheduleNotifications() {
       );
       if (stillEmpty && Notification.permission === 'granted') {
         new Notification('Flōra 🌿', {
-          body: 'C\'est l\'heure de votre journal du soir. Comment se sont passées vos jambes cette nuit ?',
+          body: 'C\'est l\'heure de ton journal du soir. Comment se sont passées tes jambes cette nuit ?',
           icon: '/Fl-ra/icon.svg',
           badge: '/Fl-ra/icon.svg',
           tag: 'flora-journal-soir'
@@ -2880,6 +2881,9 @@ function showPage(page) {
     return;
   }
 
+  const appPage = document.getElementById('app');
+  if (appPage) appPage.setAttribute('data-page', page);
+
   // Activer le bouton nav correspondant — sans template literal
   document.querySelectorAll('.nav-btn').forEach(function(btn) {
     if (btn.getAttribute('data-page') === page) btn.classList.add('active');
@@ -2915,14 +2919,14 @@ function showPage(page) {
 // ============================
 function updateDashboard() {
   if (typeof renderNuit === 'function') renderNuit();
-  const name = (profile && profile.name) || 'vous';
+  const name = (profile && profile.name) || '';
   const hour = new Date().getHours();
   let greeting = 'Bonsoir';
   if (hour < 12) greeting = 'Bonjour';
-  else if (hour < 18) greeting = 'Bonne après-midi';
+  else if (hour < 18) greeting = 'Bon après-midi';
 
   const dgEl = document.getElementById('dash-greeting');
-  if (dgEl) dgEl.textContent = greeting + ', ' + name + ' 🌿';
+  if (dgEl) dgEl.textContent = greeting + (name ? ', ' + name : '');
   const hgEl = document.getElementById('header-greeting');
   if (hgEl) hgEl.textContent = name;
 
@@ -2941,7 +2945,7 @@ function updateDashboard() {
   const journalStatus = document.getElementById('journal-today-status');
   if (journalStatus) {
     journalStatus.textContent = (journal && journal[today])
-      ? '✅ Entrée du jour enregistrée'
+      ? 'Noté aujourd\'hui'
       : 'Aucune entrée aujourd\'hui';
   }
 
@@ -2975,91 +2979,7 @@ function updateDashboard() {
   }
 }
 
-function renderWeekChart() {
-  const container = document.getElementById('week-chart');
-  if (!container) return;
-  container.innerHTML = '';
-  const maxH = 56; // hauteur max en px (conteneur 96px - padding - label)
-
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date();
-    d.setDate(d.getDate() - i);
-    const k = dateKey(d);
-    const entry = journal[k];
-    const dayLabel = JOURS[(d.getDay() + 6) % 7];
-
-    const energie = entry ? entry.energie : 0;
-    const heightPx = entry ? Math.max(3, Math.round(((energie || 0) / 10) * maxH)) : 3;
-
-    const wrap = document.createElement('div');
-    wrap.className = 'chart-bar-wrap';
-    wrap.innerHTML = `
-      <div class="chart-bar ${entry ? 'filled' : ''}"
-           style="height:${heightPx}px"
-           title="${entry ? `Énergie: ${energie}/10` : 'Pas de données'}"></div>
-      <div class="chart-day">${dayLabel}</div>
-    `;
-    container.appendChild(wrap);
-  }
-}
-
-// ============================================================
-// VUE "À MANGER AUJOURD'HUI" (sur l'accueil)
-// ============================================================
-// Affiche les repas planifiés du jour en lien direct vers les recettes.
-// Si aucun repas planifié, le bloc reste masqué.
-function renderTodayMeals() {
-  var block = document.getElementById('today-meals-block');
-  var list  = document.getElementById('today-meals-list');
-  if (!block || !list) return;
-
-  var todayKey = dateKey(new Date());
-  var entry = agenda[todayKey];
-
-  // Configuration des slots dans l'ordre chronologique
-  var slots = [
-    { key: 'petitdej', emoji: '🌅', label: 'Petit-déjeuner' },
-    { key: 'dejeuner', emoji: '☀️', label: 'Déjeuner' },
-    { key: 'snack',    emoji: '🍎', label: 'Collation' },
-    { key: 'diner',    emoji: '🌙', label: 'Dîner' }
-  ];
-
-  // Construction des items remplis
-  var items = [];
-  if (entry) {
-    slots.forEach(function(slot) {
-      var v = entry[slot.key];
-      var r = trouverRepas(v);
-      if (!r) return;
-      items.push({ slot: slot, recette: r });
-    });
-  }
-
-  // Si aucun repas planifié → masquer le bloc
-  if (!items.length) {
-    block.classList.add('hidden');
-    list.innerHTML = '';
-    return;
-  }
-
-  // Sinon construire la liste
-  block.classList.remove('hidden');
-  var html = '';
-  items.forEach(function(it) {
-    var r = it.recette;
-    var fnCall = r.libre ? 'showPage(\'agenda\')' : 'openRecette(' + r.id + ')';
-    html += '<div class="today-meal-item" onclick="' + fnCall + '">';
-    html +=   '<div class="today-meal-emoji">' + recetteVisuel(r) + '</div>';
-    html +=   '<div class="today-meal-info">';
-    html +=     '<div class="today-meal-slot">' + it.slot.emoji + ' ' + it.slot.label + '</div>';
-    html +=     '<div class="today-meal-name">' + escapeHtml(r.nom) + '</div>';
-    html +=     '<div class="today-meal-meta">⏱ ' + r.temps + (r.calories ? ' · ' + r.calories + ' kcal' : '') + '</div>';
-    html +=   '</div>';
-    html +=   '<div class="today-meal-arrow">›</div>';
-    html += '</div>';
-  });
-  list.innerHTML = html;
-}
+// renderTodayMeals() et renderWeekChart() : voir flora-accueil.js
 
 // ============================================================
 // BANDEAU D'INCITATION À SAISIR LE JOURNAL
@@ -5137,18 +5057,18 @@ function renderStats() {
 // CONSEILS SJSR ROTATIFS
 // ============================
 const CONSEILS_SJSR = [
-  { icon: '🩸', text: 'Associez toujours vos sources de fer à de la vitamine C (citron, poivron) pour multiplier par 3 leur absorption.' },
-  { icon: '🦵', text: 'Le magnésium bisglycinate pris le soir réduit significativement les impatiences nocturnes. Privilégiez les eaux riches en magnésium.' },
+  { icon: '🩸', text: 'Associe toujours tes sources de fer à de la vitamine C (citron, poivron) pour multiplier par 3 leur absorption.' },
+  { icon: '🦵', text: 'Le magnésium bisglycinate pris le soir réduit significativement les impatiences nocturnes. Privilégie les eaux riches en magnésium.' },
   { icon: '🐟', text: 'Les oméga-3 (sardines, maquereaux, saumon) réduisent l\'inflammation des nerfs responsable du SJSR. Objectif : 3 fois par semaine.' },
-  { icon: '☕', text: 'La caféine amplifie les symptômes SJSR. Évitez-la après 14h — cela inclut le thé, le cola et le chocolat noir en excès.' },
-  { icon: '🌙', text: '1 cycle de sommeil = 90 min. Programmez votre réveil sur un multiple de 90 min pour vous réveiller en phase légère.' },
-  { icon: '🫘', text: 'Les lentilles beluga (noires) sont les plus riches en fer végétal. Cuisez-les avec du jus de citron pour maximiser l\'absorption.' },
+  { icon: '☕', text: 'La caféine amplifie les symptômes SJSR. Évite-la après 14h — cela inclut le thé, le cola et le chocolat noir en excès.' },
+  { icon: '🌙', text: '1 cycle de sommeil = 90 min. Programme ton réveil sur un multiple de 90 min pour te réveiller en phase légère.' },
+  { icon: '🫘', text: 'Les lentilles beluga (noires) sont les plus riches en fer végétal. Cuis-les avec du jus de citron pour maximiser l\'absorption.' },
   { icon: '🧠', text: 'Le SJSR et le TDAH partagent souvent une carence en dopamine. Les protéines au petit-déjeuner (œufs, sardines) boostent sa production.' },
-  { icon: '🏃', text: 'L\'exercice modéré (marche, yoga) améliore le SJSR. Évitez les efforts intenses le soir — ils aggravent les symptômes nocturnes.' },
-  { icon: '🥬', text: 'Les épinards cuits libèrent plus de fer que crus. Faites-les tomber à la poêle avec de l\'ail et un filet de citron en fin de cuisson.' },
-  { icon: '💊', text: 'Si votre ferritine est < 75 µg/L, demandez à votre médecin une supplémentation en fer — c\'est le premier traitement du SJSR léger.' },
+  { icon: '🏃', text: 'L\'exercice modéré (marche, yoga) améliore le SJSR. Évite les efforts intenses le soir — ils aggravent les symptômes nocturnes.' },
+  { icon: '🥬', text: 'Les épinards cuits libèrent plus de fer que crus. Fais-les tomber à la poêle avec de l\'ail et un filet de citron en fin de cuisson.' },
+  { icon: '💊', text: 'Si ta ferritine est < 75 µg/L, demande à ton médecin une supplémentation en fer — c\'est le premier traitement du SJSR léger.' },
   { icon: '🌿', text: 'La valériane et la passiflore ont des effets prouvés sur l\'endormissement. À infuser 8 min, 30 min avant le coucher.' },
-  { icon: '🫀', text: 'La betterave améliore la circulation sanguine dans les jambes grâce à ses nitrates naturels. Consommez-en 3 fois par semaine.' },
+  { icon: '🫀', text: 'La betterave améliore la circulation sanguine dans les jambes grâce à ses nitrates naturels. Manges-en 3 fois par semaine.' },
 ];
 
 let conseilIdx = new Date().getDate() % CONSEILS_SJSR.length;
@@ -5190,8 +5110,8 @@ function getStreak() {
 }
 
 function getStreakMessage(n) {
-  if (n === 0) return 'Commencez votre suivi aujourd\'hui 🌱';
-  if (n === 1) return 'Premier jour — continuez !';
+  if (n === 0) return 'Commence ton suivi aujourd\'hui';
+  if (n === 1) return 'Premier jour, continue !';
   if (n < 7)   return `${n} jours de suite — bel élan !`;
   if (n < 14)  return 'Une semaine complète 🎉';
   if (n < 30)  return 'Régulière et déterminée 💚';
@@ -5708,6 +5628,7 @@ function setAgendaMeal(dk, repas, recId) {
   // Bug fix : forcer le re-render du drawer si le jour est sélectionné
   _agendaSelectedDay = dk;
   renderAgenda();
+  if (typeof renderTodayMeals === 'function') renderTodayMeals(); // plat choisi depuis l'accueil
   if (typeof renderAgendaDayDrawer === 'function') {
     setTimeout(function() { renderAgendaDayDrawer(dk); }, 50);
   }
@@ -8707,7 +8628,7 @@ function updateDouleursTodayStatus() {
   if (!status) return;
   var entries = loadDouleurs();
   if (entries.length === 0) {
-    status.textContent = 'Note ta première douleur';
+    status.textContent = 'Noter la première';
     return;
   }
   var now = Date.now();
@@ -10052,18 +9973,19 @@ function nuitHTML() {
     return '<button class="nuit-btn' + (second ? ' nuit-btn-2' : '') + '" onclick="' + action + '">' + txt + '</button>';
   }
   function lien(action, txt) { return '<button class="nuit-lien" onclick="' + action + '">' + txt + '</button>'; }
+  function ico(nom) { return typeof floraIcone === 'function' ? floraIcone(nom) : ''; }
   var jourSieste = h >= 11 && h < 19;
 
   if (!n) {
-    return btn('nuitCoucher()', jourSieste ? '😴 Je fais une sieste' : '🌙 Je me couche');
+    return btn('nuitCoucher()', jourSieste ? ico('lit') + 'Je fais une sieste' : ico('lune') + 'Je me couche').replace('nuit-btn"', jourSieste ? 'nuit-btn nuit-btn-calme"' : 'nuit-btn"');
   }
   var der = n.segs[n.segs.length - 1];
   if (n.etat === 'finie') {
     html += '<div class="nuit-titre">' + (n.sieste ? 'Sieste enregistrée' : 'Nuit enregistrée') + ' ✓</div>' +
       '<div class="nuit-info">' + (n.total ? (n.approx ? 'Environ ' : '') + nuitDuree(n.total * 60000) + ' de sommeil' : 'Pas dormi') + '</div>' +
-      '<div class="nuit-rangee">' + btn('nuitCoucher()', jourSieste ? '😴 Je fais une sieste' : '🛏️ Je me recouche', true) +
-      btn('nuitCompleter()', '⚡ Noter douleur et humeur') + '</div>' +
-      '<div class="nuit-liens">' + lien('nuitAnnuler()', '↩︎ Annuler') + '</div>';
+      '<div class="nuit-rangee">' + btn('nuitCoucher()', ico('lit') + (jourSieste ? 'Je fais une sieste' : 'Je me recouche'), true) +
+      btn('nuitCompleter()', 'Noter douleur et humeur') + '</div>' +
+      '<div class="nuit-liens">' + lien('nuitAnnuler()', 'Annuler') + '</div>';
     return html;
   }
   if (_nuitEcran === 'dormi' || (n.etat === 'levee' && n.fini && der.s === undefined)) {
@@ -10074,21 +9996,21 @@ function nuitHTML() {
       if (typeof choix[i][0] === 'number' && choix[i][0] > 0 && choix[i][0] >= min) continue;
       html += btn('nuitDormi(' + choix[i][0] + ')', choix[i][1], true);
     }
-    return html + '</div><div class="nuit-liens">' + lien('nuitAnnuler()', '↩︎ Annuler') + '</div>';
+    return html + '</div><div class="nuit-liens">' + lien('nuitAnnuler()', 'Annuler') + '</div>';
   }
   var ts = n.etat === 'couchee' ? der.c : der.l;
-  html += '<div class="nuit-titre">' + (n.etat === 'couchee' ? (n.sieste ? '😴 En sieste' : '🌙 Au lit') : '🚶 Levée') + ' depuis ' + nuitJoli(nuitHeure(ts)) + '</div>' +
+  html += '<div class="nuit-titre">' + (n.etat === 'couchee' ? (n.sieste ? 'En sieste' : 'Au lit') : 'Levée') + ' depuis ' + nuitJoli(nuitHeure(ts)) + '</div>' +
     '<div class="nuit-info">' + nuitDuree(Date.now() - ts) + (n.segs.length > 1 ? ' · ' + (n.segs.length - (n.etat === 'couchee' ? 1 : 0)) + ' lever' + (n.segs.length - (n.etat === 'couchee' ? 1 : 0) > 1 ? 's' : '') + ' cette nuit' : '') + '</div>';
   if (_nuitEcran === 'heure') {
     html += '<div class="nuit-rangee"><input type="time" id="nuit-heure" class="field" aria-label="Heure exacte" value="' + nuitHeure(ts) + '">' +
       btn('nuitCorrigerHeure(document.getElementById(\'nuit-heure\').value)', 'Valider') + '</div>';
   } else if (n.etat === 'couchee') {
-    html += n.sieste ? btn('nuitLever(true)', '☀️ Je me lève')
-      : '<div class="nuit-rangee">' + btn('nuitLever(false)', '🚶 Je me lève') + btn('nuitLever(true)', '☀️ Debout pour la journée', true) + '</div>';
+    html += n.sieste ? btn('nuitLever(true)', ico('soleil') + 'Je me lève')
+      : '<div class="nuit-rangee">' + btn('nuitLever(false)', ico('marche') + 'Je me lève') + btn('nuitLever(true)', ico('soleil') + 'Debout pour la journée', true) + '</div>';
   } else {
-    html += '<div class="nuit-rangee">' + btn('nuitCoucher()', '🛏️ Je me recouche') + btn('nuitTerminer()', '☀️ Ma nuit est finie', true) + '</div>';
+    html += '<div class="nuit-rangee">' + btn('nuitCoucher()', ico('lit') + 'Je me recouche') + btn('nuitTerminer()', ico('soleil') + 'Ma nuit est finie', true) + '</div>';
   }
-  return html + '<div class="nuit-liens">' + lien('nuitOuvrirHeure()', '✏️ Corriger l\'heure') + lien('nuitAnnuler()', '↩︎ Annuler') + '</div>';
+  return html + '<div class="nuit-liens">' + lien('nuitOuvrirHeure()', 'Corriger l\'heure') + lien('nuitAnnuler()', 'Annuler') + '</div>';
 }
 
 function renderNuit() {
