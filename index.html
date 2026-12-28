@@ -207,11 +207,11 @@
 
       <!-- Onglets : Aujourd'hui / Stats / Calendrier / Historique -->
       <div class="journal-tabs">
-        <button class="jtab active" onclick="switchJTab('today', this)">Aujourd'hui</button>
-        <button class="jtab" onclick="switchJTab('stats', this)">📊 Stats</button>
-        <button class="jtab" onclick="switchJTab('calendrier', this)">📅 Calendrier</button>
-        <button class="jtab" id="jtab-btn-travail" onclick="switchJTab('travail', this)">💼 Travail</button>
-        <button class="jtab" onclick="switchJTab('historique', this)">📜 Historique</button>
+        <button class="jtab active" onclick="switchJTab('today', this)"><span data-ico="soleil"></span>Aujourd'hui</button>
+        <button class="jtab" onclick="switchJTab('stats', this)"><span data-ico="stats"></span>Stats</button>
+        <button class="jtab" onclick="switchJTab('calendrier', this)"><span data-ico="agenda"></span>Calendrier</button>
+        <button class="jtab" id="jtab-btn-travail" onclick="switchJTab('travail', this)"><span data-ico="travail"></span>Travail</button>
+        <button class="jtab" onclick="switchJTab('historique', this)"><span data-ico="ordonnance"></span>Historique</button>
       </div>
 
       <!-- Onglet Aujourd'hui (rempli par renderJournalToday) -->
