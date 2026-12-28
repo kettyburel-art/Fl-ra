@@ -93,6 +93,7 @@
     var e = d.j, l = '', p = [];
     function puce(x) { p.push('<span class="hist-stat">' + x + '</span>'); }
     if (typeof travailEtiquette === 'function' && !d.arret && (e || d.dol.length) && travailEtiquette(d.k)) puce(h(travailEtiquette(d.k)));
+    if (window.floraPas && floraPas.texte(d.k)) puce(floraPas.texte(d.k));
     if (e) {
       var so = sommeilTexte(e), dl = douleursTexte(e);
       if (so) puce('🌙 ' + h(so) + ' ' + etoiles(e));
@@ -169,7 +170,7 @@
 
   // ---------- PDF ----------
   window.exportJournalPDF = function() {
-    if (!Object.keys(suivi()).length) { alert('Rien à exporter pour l\'instant.'); return; }
+    if (!Object.keys(suivi()).length && !(window.floraPas && floraPas.tuile('0000'))) { alert('Rien à exporter pour l\'instant.'); return; }
     fenetre('Mon suivi en PDF', '<p class="travail-legende" style="margin:0 0 12px;">Nuits, douleurs, crises, médicaments, arrêts et rendez-vous. Quelle période ?</p><div class="prises-choix">' +
       [['tout', 'Depuis le début'], ['an', 'Cette année'], ['trois', 'Les 3 derniers mois'], ['mois', 'Ce mois-ci']].map(function(x, i) {
         return '<button type="button" class="' + (i ? 'btn-secondary' : 'btn-primary') + ' full-width" data-suivi="pdf" data-f="' + x[0] + '">' + x[1] + '</button>';
@@ -209,6 +210,7 @@
     function ligneOrdo(m) { return Array.isArray(o[m]) && o[m].length ? (m === 'matin' ? 'Matin : ' : 'Soir : ') + o[m].map(function(x) { return h(x.n + (x.d ? ' ' + x.d : '')); }).join(', ') : ''; }
     var ordo = [ligneOrdo('matin'), ligneOrdo('soir')].filter(Boolean).join(' · ');
 
+    var pas = window.floraPas ? floraPas.tuile(min) : null;
     var nom = (typeof profile !== 'undefined' && profile && profile.name) || '';
     var H = '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Suivi santé' + (nom ? ' — ' + h(nom) : '') + '</title><style>' +
       '*{box-sizing:border-box}body{font:14px/1.45 Georgia,serif;color:#1e2d26;background:#fff;margin:0;padding:24px;max-width:1000px}h1{font-size:24px;color:#2d4a3e;margin:0 0 2px}h2{font-size:17px;color:#2d4a3e;margin:24px 0 8px;break-after:avoid}' +
@@ -217,7 +219,7 @@
       'ul{margin:0;padding-left:18px}.d{width:130px}.c{background:#fdf1ea}.p{position:fixed;right:12px;bottom:12px;padding:14px 18px;background:#3d6b58;color:#fff;border:0;border-radius:10px;font:16px Georgia,serif}@page{size:A4 landscape;margin:12mm}@media print{body{padding:0;max-width:none}.p{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>' +
       '<button class="p" onclick="window.print()">🖨️ Imprimer ou enregistrer en PDF</button>' +
       '<h1>Suivi santé' + (nom ? ' — ' + h(nom) : '') + '</h1><p class="g">' + (K.length ? 'Du ' + court(K[0]) + ' au ' + court(auj) + ' · ' : '') + 'édité le ' + a.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + '</p>' +
-      '<div class="ts">' + tuile(so.length ? duree(moy(so)) : '—', 'Sommeil moyen', 'sur ' + so.length + ' nuit' + s(so.length) + ' notée' + s(so.length)) + tuile(dl.length ? nb(moy(dl)) + '/10' : '—', 'Douleur moyenne', 'sur ' + dl.length + ' jour' + s(dl.length) + ' noté' + s(dl.length)) + tuile(ja, 'Jours d\'arrêt', A.length + ' arrêt' + s(A.length)) + '</div>' +
+      '<div class="ts">' + tuile(so.length ? duree(moy(so)) : '—', 'Sommeil moyen', 'sur ' + so.length + ' nuit' + s(so.length) + ' notée' + s(so.length)) + tuile(dl.length ? nb(moy(dl)) + '/10' : '—', 'Douleur moyenne', 'sur ' + dl.length + ' jour' + s(dl.length) + ' noté' + s(dl.length)) + tuile(ja, 'Jours d\'arrêt', A.length + ' arrêt' + s(A.length)) + (pas ? tuile(pas.v, 'Pas par jour', 'sur ' + pas.n + ' jour' + s(pas.n) + ' noté' + s(pas.n)) : '') + '</div>' +
       (ordo ? '<h2>Traitement en cours</h2><p style="margin:0">' + ordo + '</p>' : '');
 
     if (A.length) H += '<h2>Arrêts de travail</h2><p style="margin:0 0 6px">' + parAn(A) + '</p><ul>' + A.map(function(p) { return '<li>' + (p.n > 1 ? 'Du ' + court(p.du) + ' au ' + court(p.au) + ' : ' + p.n + ' jours' : 'Le ' + court(p.du) + ' : 1 jour') + '</li>'; }).join('') + '</ul>';
@@ -236,6 +238,8 @@
       return '<tr' + (crise.length ? ' class="c"' : '') + '><td>' + jour(k).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) + (typeof travailEtiquette === 'function' && travailEtiquette(k).indexOf('Arrêt') >= 0 ? '<br><small>en arrêt</small>' : '') + '</td>' +
         '<td>' + (so2 || '—') + (lev ? '<br><small>' + lev + ' lever' + s(lev) + '</small>' : '') + (etoiles(e) ? '<br><small>qualité ' + (e.qualite2 || e.qualite) + '/5</small>' : '') + '</td><td>' + (dt.replace(/ · /g, '<br>') || '—') + '</td><td>' + C.join('<br>') + '</td></tr>';
     }).join('') + '</tbody></table>';
+
+    if (pas) H += floraPas.tableau(min);
 
     var R = [], Q = {}, V = [];
     K.forEach(function(k) {

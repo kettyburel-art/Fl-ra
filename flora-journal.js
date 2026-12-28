@@ -164,6 +164,8 @@
     ['symptomes', 'journal', 'Symptômes et notes', resumeSymptomes, corpsSymptomes]
   ];
 
+  if (window.floraPas) RUBRIQUES.splice(5, 0, ['pas', '', 'Mes pas', floraPas.resume, floraPas.corps, floraPas.icone]); // flora-pas.js
+
   // ---------- affichage ----------
   function resumes() {
     RUBRIQUES.forEach(function(r) { var el = $('jr-resume-' + r[0]); if (el) el.textContent = r[3](); });
@@ -181,7 +183,7 @@
     z.innerHTML = '<div class="jr-tete"><h3>Ma journée</h3><button type="button" class="jr-rapide" data-jr-rapide>Noter en 30 secondes</button></div>' +
       RUBRIQUES.map(function(r) {
         var on = r[0] === ouverte;
-        return '<section class="jr-rub"><button type="button" class="jr-ligne" data-jr="' + r[0] + '" aria-expanded="' + on + '" aria-controls="jr-corps-' + r[0] + '">' + (r[1] ? floraIcone(r[1]) : goutte()) +
+        return '<section class="jr-rub"><button type="button" class="jr-ligne" data-jr="' + r[0] + '" aria-expanded="' + on + '" aria-controls="jr-corps-' + r[0] + '">' + (r[5] || (r[1] ? floraIcone(r[1]) : goutte())) +
           '<span><strong>' + (r[0] === 'repas' && unRepas() ? 'Ce que j\'ai mangé' : r[2]) + '</strong><small id="jr-resume-' + r[0] + '"></small></span>' + trait('M6 9.500 12 15.500l6-6') + '</button>' +
           '<div class="jr-corps" id="jr-corps-' + r[0] + '"' + (on ? '' : ' hidden') + '>' + r[4]() + '</div></section>';
       }).join('') +

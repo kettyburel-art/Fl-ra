@@ -104,3 +104,20 @@
 #page-journal.jr .jr-enregistrer { width: 100%; min-height: 54px; border: 0; border-radius: 999px; background: var(--accent-fond); color: #fffdf3; font: 700 1.05rem var(--font-body); cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { #page-journal.jr .jr-ligne > svg:last-child { transition: none; } }
 @media (min-width: 640px) { #page-journal.jr .jr-echelle { grid-template-columns: repeat(11, minmax(0, 1fr)); } }
+
+/* ---------- Mes pas (flora-pas.js) ---------- */
+#page-journal .pas-aide { margin: 0 0 4px; font-size: .9rem; line-height: 1.45; color: var(--text-mid); }
+#page-journal.jr .jr-corps .pas-champ { width: 112px; min-height: 46px; padding: 0 14px; text-align: right; font-weight: 700; }
+#page-journal .pas-champ[aria-invalid="true"] { border-color: #b5482f !important; }
+#page-journal .pas-etat { min-height: 1.4em; margin: 6px 0 0; font-size: .9rem; color: var(--accent); }
+#page-journal .pas-etat.pas-erreur { color: #a8432f; font-weight: 700; }
+[data-theme="dark"] #page-journal .pas-etat.pas-erreur { color: #f0a48e; }
+.pas-carte { margin-bottom: 12px; padding: 16px; border-radius: 22px; background: var(--white); color: var(--text-dark); }
+.pas-carte h3 { margin: 0 0 6px; font: 700 1rem var(--font-body); color: var(--accent); }
+.pas-grand { margin: 0; font-size: .95rem; }
+.pas-grand strong { font: 600 1.7rem var(--font-display); }
+.pas-petit { margin: 2px 0 0; font-size: .85rem; line-height: 1.45; color: var(--text-mid); }
+.pas-barres { display: flex; align-items: flex-end; gap: 4px; height: 84px; margin-top: 14px; border-bottom: 1.5px solid var(--earth-light); }
+.pas-barres span { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.pas-barres i { display: block; width: 100%; border-radius: 6px 6px 0 0; background: #7eab5c; }
+.pas-dates { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: .78rem; color: var(--text-mid); }

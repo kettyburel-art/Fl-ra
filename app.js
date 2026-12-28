@@ -7535,6 +7535,7 @@ const FLORA_DATA_KEYS = [
   'flora_travail',
   'flora_sans_emploi',
   'flora_sante',
+  'flora_pas',
   'flora_douleurs_admin',
   'flora_favoris',
   'flora_badges',
@@ -7659,6 +7660,8 @@ function preparerImport(parsed) {
     }
     // Suivi santé : ajouter sans doubler
     else if (key === 'flora_sante') r = santeFusion(actuel(key, {}), value);
+    // Pas : ajouter les jours manquants
+    else if (key === 'flora_pas') r = window.floraPas ? floraPas.fusion(actuel(key, {}), value) : Object.assign({}, value, actuel(key, {}));
     // Douleurs et périodes sans emploi : ajouter ce qui manque
     else if (key === 'flora_douleurs_admin') r = union(actuel(key, []), value, function(x) { return x && x.id ? 'id' + x.id : JSON.stringify(x); });
     else if (key === 'flora_sans_emploi') r = union(actuel(key, []), value, function(x) { return x && x.du ? x.du : JSON.stringify(x); });
@@ -7759,6 +7762,8 @@ function importFloraData(input) {
       const nbTravail = parsed.data.flora_travail ? Object.keys(parsed.data.flora_travail).length : 0;
       if (nbSante) confirmMsg += '   • ' + nbSante + ' crises, rendez-vous et examens\n';
       if (nbTravail) confirmMsg += '   • ' + nbTravail + ' jours de travail, repos ou arrêt\n';
+      const nbPas = parsed.data.flora_pas ? Object.keys(parsed.data.flora_pas).length : 0;
+      if (nbPas) confirmMsg += '   • ' + nbPas + ' jours de pas\n';
       if (nbPlac) confirmMsg += '   • ' + nbPlac + ' produits du placard\n';
       confirmMsg += '\n';
       
@@ -7787,7 +7792,7 @@ function importFloraData(input) {
       // Feedback puis reload pour appliquer les changements
       showFloraDataToast(
         '✅ Import réussi',
-        [journalCount ? journalCount + ' nuit(s) ou jour(s) de journal' : '', agendaCount ? agendaCount + ' jours de menu' : '', nbRec ? nbRec + ' recettes' : '', nbSante ? nbSante + ' crises, rendez-vous et examens' : ''].filter(Boolean).join(' · ') + '. Rechargement…',
+        [journalCount ? journalCount + ' nuit(s) ou jour(s) de journal' : '', agendaCount ? agendaCount + ' jours de menu' : '', nbRec ? nbRec + ' recettes' : '', nbPas ? nbPas + ' jours de pas' : '', nbSante ? nbSante + ' crises, rendez-vous et examens' : ''].filter(Boolean).join(' · ') + '. Rechargement…',
         'success'
       );
       
