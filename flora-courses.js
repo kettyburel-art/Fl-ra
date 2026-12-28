@@ -65,10 +65,20 @@ function coursesSansAccent(s) {
 }
 
 // « jus de citron bio (option) » → { nom: 'Citrons', rayon: 'legumes' }
+// Plats et produits tout prêts : « Nems au poulet » est un paquet de nems, pas du poulet
+var COURSES_PREPARES = [
+  [/^nems?\b/, 'Nems', 'surgele'], [/^gyozas?\b/, 'Gyoza', 'surgele'], [/^samou?ss?as?\b/, 'Samoussas', 'surgele'], [/^ha kao\b/, 'Ha kao', 'surgele'], [/^siu mai\b/, 'Siu mai', 'surgele'],
+  [/^(nouilles )?udon\b/, 'Nouilles udon', 'epicerie'], [/^ramen\b/, 'Ramen', 'epicerie'], [/^dal makhani\b/, 'Dal makhani', 'epicerie'], [/^dal palak\b/, 'Dal palak', 'epicerie'], [/^rajma pulao\b/, 'Rajma pulao', 'epicerie'],
+  [/^soupe miso\b/, 'Soupe miso', 'epicerie'], [/^ssamjang\b/, 'Ssamjang', 'epicerie'], [/^papadums?\b/, 'Papadums', 'epicerie']
+];
+
 function coursesProduit(texte) {
   var brut = String(texte).replace(/\([^)]*\)?/g, ' ').replace(/\s+/g, ' ').trim();
   var s = coursesSansAccent(brut).replace(/^\W+/, '');
   if (!s) return null;
+  for (var k = 0; k < COURSES_PREPARES.length; k++) {
+    if (COURSES_PREPARES[k][0].test(s)) return { nom: COURSES_PREPARES[k][1], rayon: COURSES_PREPARES[k][2], pret: true };
+  }
   var R = coursesRegles(), i, choix = s.split(/ ou /);
   for (var c = 0; c < choix.length; c++) { // « St Môret ou crème » : le premier produit reconnu
     for (i = 0; i < R.length; i++) {
@@ -201,7 +211,7 @@ function coursesCalculer(jours) {
     if (/plats|épicerie asiatique|desserts|boissons préparées/i.test(cat)) floraPlacardCustom[cat].forEach(function(x) { prepares[x] = true; });
   });
   Object.keys(placardItems).forEach(function(k) {
-    if (placardItems[k] && !prepares[k]) { var p = coursesProduit(k); if (p) chezMoi[p.nom.replace(' (surgelé)', '')] = true; }
+    if (placardItems[k]) { var p = coursesProduit(k); if (p && (p.pret || !prepares[k])) chezMoi[p.nom.replace(' (surgelé)', '')] = true; }
   });
   var e = coursesEtat(), res = { repas: repas, acheter: [], maison: [], verifier: [], etat: e };
   Object.keys(produits).forEach(function(k) {

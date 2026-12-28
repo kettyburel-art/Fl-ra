@@ -1,0 +1,315 @@
+{
+ "_meta": {
+  "app": "Flora",
+  "version": "1.2",
+  "schema": 1,
+  "mode": "completer",
+  "exportedAt": "2026-12-28T14:10:00.000Z"
+ },
+ "data": {
+  "flora_my_recettes": [
+   {
+    "id": 100601,
+    "cat": "dejeuner",
+    "premium": false,
+    "emoji": "🍛",
+    "nom": "Curry coco poulet-épinards, riz basmati",
+    "temps": "25 min",
+    "calories": 0,
+    "diff": "Facile",
+    "tags": [
+     "sg",
+     "sl"
+    ],
+    "benefices": "Une poêle et une casserole. Doux et réconfortant.",
+    "ingredients": [
+     "1 blanc de poulet",
+     "200 ml de lait de coco",
+     "100 g de riz basmati",
+     "2 poignées d'épinards",
+     "1/2 oignon",
+     "2 c. à c. de curry en poudre",
+     "1 c. à s. d'huile d'olive",
+     "Sel"
+    ],
+    "etapes": [
+     "Lance la cuisson du riz comme indiqué sur le paquet.",
+     "Coupe l'oignon et le poulet en petits morceaux. Fais-les dorer 6 minutes dans l'huile, à feu moyen.",
+     "Ajoute le curry, remue 30 secondes, puis verse le lait de coco. Laisse mijoter 10 minutes.",
+     "Vérifie que le poulet n'est plus rose au centre. Ajoute les épinards et remue 1 minute.",
+     "Sale, puis sers sur le riz."
+    ],
+    "isMyRecipe": true,
+    "createdAt": 1798466400001
+   },
+   {
+    "id": 100602,
+    "cat": "dejeuner",
+    "premium": false,
+    "emoji": "🥗",
+    "nom": "Bowl coréen poulet-ssamjang",
+    "temps": "20 min",
+    "calories": 0,
+    "diff": "Facile",
+    "tags": [
+     "sl"
+    ],
+    "benefices": "Salé, un peu piquant et croquant. Les crudités se remplacent par ce que tu as.",
+    "ingredients": [
+     "1 blanc de poulet",
+     "100 g de riz à sushi",
+     "1 c. à s. de ssamjang",
+     "1/4 concombre",
+     "1 carotte",
+     "1 c. à c. de miel",
+     "1 c. à c. de graines de sésame",
+     "1 c. à s. d'huile de sésame"
+    ],
+    "etapes": [
+     "Rince le riz, puis fais-le cuire comme indiqué sur le paquet.",
+     "Mélange le ssamjang, le miel et 2 cuillères à soupe d'eau.",
+     "Coupe le poulet en lamelles et fais-le cuire 7 à 8 minutes dans l'huile, jusqu'à ce qu'il ne soit plus rose au centre.",
+     "Verse la sauce sur le poulet et remue 1 minute.",
+     "Coupe le concombre et râpe la carotte. Mets tout dans un bol, sésame dessus."
+    ],
+    "isMyRecipe": true,
+    "createdAt": 1798466400002
+   },
+   {
+    "id": 100603,
+    "cat": "dejeuner",
+    "premium": false,
+    "emoji": "🍜",
+    "nom": "Udon sautés poulet-légumes",
+    "temps": "15 min",
+    "calories": 0,
+    "diff": "Facile",
+    "tags": [
+     "sl"
+    ],
+    "benefices": "Tout dans la même poêle, très peu de vaisselle.",
+    "ingredients": [
+     "200 g de nouilles udon",
+     "1 blanc de poulet",
+     "2 poignées de légumes pour wok surgelés",
+     "2 c. à s. de sauce soja",
+     "1 c. à c. de miel",
+     "1 c. à s. d'huile de sésame"
+    ],
+    "etapes": [
+     "Coupe le poulet en petits morceaux et fais-le dorer 6 minutes dans l'huile.",
+     "Ajoute les légumes encore surgelés et fais sauter 5 minutes à feu vif.",
+     "Ajoute les udon avec 3 cuillères à soupe d'eau et sépare-les doucement, 2 minutes.",
+     "Vérifie que le poulet est bien cuit, puis ajoute la sauce soja et le miel. Remue et sers."
+    ],
+    "isMyRecipe": true,
+    "createdAt": 1798466400003
+   },
+   {
+    "id": 100604,
+    "cat": "dejeuner",
+    "premium": false,
+    "emoji": "🍲",
+    "nom": "Soupe miso aux udon, œuf et champignons",
+    "temps": "12 min",
+    "calories": 0,
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "Une seule casserole. Idéal quand tu n'as pas envie de cuisiner.",
+    "ingredients": [
+     "1 sachet de soupe miso instantanée",
+     "200 g de nouilles udon",
+     "1 œuf",
+     "4 champignons",
+     "1 poignée d'épinards"
+    ],
+    "etapes": [
+     "Fais bouillir 500 ml d'eau dans une casserole.",
+     "Ajoute les champignons en lamelles et les udon, 3 minutes.",
+     "Casse l'œuf dans la casserole et laisse cuire 4 minutes, plus longtemps si tu aimes le jaune ferme.",
+     "Coupe le feu. Ajoute les épinards et la soupe miso, puis mélange doucement."
+    ],
+    "isMyRecipe": true,
+    "createdAt": 1798466400004
+   },
+   {
+    "id": 100605,
+    "cat": "dejeuner",
+    "premium": false,
+    "emoji": "🥟",
+    "nom": "Gyoza croustillants, riz et concombre",
+    "temps": "20 min",
+    "calories": 0,
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "Directement du congélateur à la poêle.",
+    "ingredients": [
+     "8 gyoza",
+     "80 g de riz à sushi",
+     "1/2 concombre",
+     "1 c. à s. de vinaigre de riz",
+     "1 c. à s. de sauce soja",
+     "1 c. à c. de graines de sésame",
+     "1 c. à s. d'huile de sésame"
+    ],
+    "etapes": [
+     "Lance la cuisson du riz.",
+     "Pose les gyoza encore surgelés dans la poêle huilée et fais dorer 2 minutes.",
+     "Ajoute un petit verre d'eau, couvre et laisse cuire le temps indiqué sur le paquet. Enlève le couvercle pour qu'ils redeviennent croustillants.",
+     "Coupe le concombre en rondelles, ajoute le vinaigre et le sésame.",
+     "Sers avec le riz et la sauce soja."
+    ],
+    "isMyRecipe": true,
+    "createdAt": 1798466400005
+   },
+   {
+    "id": 100606,
+    "cat": "dejeuner",
+    "premium": false,
+    "emoji": "🥗",
+    "nom": "Bo bun aux nems",
+    "temps": "20 min",
+    "calories": 0,
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "Chaud et froid, frais et croquant.",
+    "ingredients": [
+     "4 nems",
+     "80 g de vermicelles de riz",
+     "1 carotte",
+     "1/4 concombre",
+     "2 feuilles de salade",
+     "Menthe fraîche",
+     "2 c. à s. de sauce nuoc-mâm",
+     "1 c. à s. de cacahuètes"
+    ],
+    "etapes": [
+     "Fais cuire les nems au four, comme indiqué sur le paquet.",
+     "Trempe les vermicelles dans l'eau bouillante le temps indiqué, puis rince-les à l'eau froide.",
+     "Râpe la carotte, coupe le concombre et la salade.",
+     "Mets tout dans un grand bol, ajoute les nems coupés, la menthe, la sauce et les cacahuètes."
+    ],
+    "isMyRecipe": true,
+    "createdAt": 1798466400006
+   },
+   {
+    "id": 100607,
+    "cat": "dejeuner",
+    "premium": false,
+    "emoji": "🍛",
+    "nom": "Dal makhani, riz et papadums",
+    "temps": "15 min",
+    "calories": 0,
+    "diff": "Facile",
+    "tags": [
+     "vg"
+    ],
+    "benefices": "Presque rien à préparer : le sachet, le riz et une salade.",
+    "ingredients": [
+     "1 sachet de dal makhani",
+     "100 g de riz basmati",
+     "2 papadums",
+     "1/4 concombre",
+     "1 yaourt nature",
+     "1/2 citron"
+    ],
+    "etapes": [
+     "Fais cuire le riz.",
+     "Réchauffe le dal comme indiqué sur le sachet.",
+     "Coupe le concombre en petits dés et mélange-le au yaourt avec un peu de citron et de sel.",
+     "Fais gonfler les papadums comme indiqué sur le paquet.",
+     "Sers tout ensemble."
+    ],
+    "isMyRecipe": true,
+    "createdAt": 1798466400007
+   },
+   {
+    "id": 100608,
+    "cat": "dejeuner",
+    "premium": false,
+    "emoji": "🍜",
+    "nom": "Ramen complet œuf et légumes",
+    "temps": "10 min",
+    "calories": 0,
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "Le paquet de ramen, transformé en vrai repas.",
+    "ingredients": [
+     "1 paquet de ramen",
+     "1 œuf",
+     "2 poignées de légumes pour wok surgelés",
+     "1 oignon vert"
+    ],
+    "etapes": [
+     "Fais bouillir l'eau indiquée sur le paquet, avec les légumes surgelés.",
+     "Ajoute les nouilles et le sachet de soupe. Commence par la moitié du sachet si tu trouves ça trop salé.",
+     "Casse l'œuf dans la casserole et laisse cuire 4 minutes, plus longtemps si tu aimes le jaune ferme.",
+     "Coupe l'oignon vert par-dessus et sers."
+    ],
+    "isMyRecipe": true,
+    "createdAt": 1798466400008
+   },
+   {
+    "id": 100609,
+    "cat": "dejeuner",
+    "premium": false,
+    "emoji": "🥟",
+    "nom": "Assiette vapeur ha kao, siu mai et brocoli",
+    "temps": "20 min",
+    "calories": 0,
+    "diff": "Facile",
+    "tags": [],
+    "benefices": "Tout cuit ensemble à la vapeur.",
+    "ingredients": [
+     "4 ha kao",
+     "4 siu mai",
+     "1/2 brocoli",
+     "80 g de riz à sushi",
+     "1 c. à s. de sauce soja",
+     "1 c. à c. de graines de sésame"
+    ],
+    "etapes": [
+     "Lance la cuisson du riz.",
+     "Mets les bouchées encore surgelées dans le panier vapeur, sur du papier cuisson. Compte le temps indiqué sur le paquet.",
+     "Ajoute le brocoli en petits bouquets pour les 6 dernières minutes.",
+     "Sers avec la sauce soja et le sésame."
+    ],
+    "isMyRecipe": true,
+    "createdAt": 1798466400009
+   },
+   {
+    "id": 100610,
+    "cat": "dejeuner",
+    "premium": false,
+    "emoji": "🍚",
+    "nom": "Riz sauté poulet, œuf et petits pois",
+    "temps": "20 min",
+    "calories": 0,
+    "diff": "Facile",
+    "tags": [
+     "sg",
+     "sl"
+    ],
+    "benefices": "Une bonne façon d'utiliser un blanc de poulet et des petits pois surgelés.",
+    "ingredients": [
+     "100 g de riz basmati",
+     "1 blanc de poulet",
+     "2 œufs",
+     "2 poignées de petits pois surgelés",
+     "1/2 oignon",
+     "2 c. à s. de tamari sans gluten",
+     "1 c. à s. d'huile d'olive"
+    ],
+    "etapes": [
+     "Fais cuire le riz, puis égoutte-le bien.",
+     "Coupe le poulet et l'oignon en petits dés. Fais-les cuire 7 minutes dans l'huile.",
+     "Ajoute les petits pois encore surgelés, 3 minutes.",
+     "Pousse tout sur le côté, casse les œufs et brouille-les dans la poêle.",
+     "Vérifie que le poulet est bien cuit. Ajoute le riz et le tamari, puis fais sauter 2 minutes à feu vif."
+    ],
+    "isMyRecipe": true,
+    "createdAt": 1798466400010
+   }
+  ]
+ }
+}
