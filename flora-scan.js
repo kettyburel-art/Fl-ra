@@ -90,7 +90,7 @@
       '<div class="scan-vue"><video id="scan-video" playsinline muted autoplay></video><div class="scan-cadre" aria-hidden="true"></div>' +
         '<button type="button" id="scan-lampe" class="scan-lampe" data-scan="lampe" aria-pressed="false" hidden>🔦 Lampe</button></div>' +
       '<div class="scan-bas"><p id="scan-etat" role="status" aria-live="polite">Ouverture de l\'appareil photo…</p>' +
-        '<div id="scan-fiche"></div>' +
+        '<div id="scan-fiche"></div><div id="scan-idees"></div>' +
         '<div id="scan-autres"><form id="scan-form" class="scan-ligne"><input id="scan-code" class="field" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="Ou tape les chiffres du code" aria-label="Chiffres du code-barres" /><button type="submit" class="btn-secondary">OK</button></form>' +
         '<label class="scan-photo">🖼️ Lire le code sur une photo<input type="file" id="scan-photo" accept="image/*" /></label></div>' +
         '<button type="button" class="btn-primary full-width" id="scan-fin" data-scan="fermer">Terminer</button></div>';
@@ -253,12 +253,14 @@
     m.classList.add('scan-avec-fiche');
     $('scan-autres').hidden = true;
     S.fiche = { code: code };
+    montrerIdees('');
     var deja = p.nom && dansPlacard(p.nom);
     if (deja && placardItems[deja.nom]) {
       S.fiche.nom = deja.nom;
       etat('Déjà dans ton placard');
       z.innerHTML = '<div class="scan-produit"><div><strong>' + h(deja.nom) + '</strong></div></div>' +
         '<div class="scan-boutons"><button type="button" class="btn-secondary" data-scan="fini">Je l\'ai fini, retirer</button><button type="button" class="btn-primary" data-scan="suivant">Produit suivant</button></div>';
+      montrerIdees(deja.nom);
       return;
     }
     etat(p.panne ? 'Pas de réponse d\'Internet. Écris le nom : je le retiendrai pour ce code.'
@@ -302,6 +304,13 @@
     retenir(S.fiche.code, nom, cat);
     if (S.ajoutes.indexOf(nom) < 0) S.ajoutes.push(nom);
     suivant('✓ ' + nom + ' ajouté. Au suivant !');
+    montrerIdees(nom);
+  }
+
+  // Recettes créées avec le produit (flora-idees.js)
+  function montrerIdees(nom) {
+    var z = $('scan-idees');
+    if (z) z.innerHTML = nom && window.floraIdees ? floraIdees.pourScan(nom) : '';
   }
 
   function suivant(message) {
@@ -309,6 +318,7 @@
     if (!s || !m) return;
     m.classList.remove('scan-avec-fiche');
     $('scan-fiche').innerHTML = '';
+    montrerIdees('');
     $('scan-autres').hidden = false;
     $('scan-code').value = '';
     s.dernier = ''; s.vus = 0; s.vide = 0; s.pause = false;

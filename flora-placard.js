@@ -76,7 +76,7 @@
     page.innerHTML = '<div class="pl-ciel"><h2>Mon placard</h2><p id="pl-total"></p></div>' +
       '<button type="button" class="pl-scan" onclick="openScan()">' + trait('M3.500 8V4.500H7M17 4.500h3.500V8M20.500 16v3.500H17M7 19.500H3.500V16M7.500 8.500v7M11 8.500v7M13.500 8.500v7M16.500 8.500v7') + 'Scanner un produit</button>' +
       '<div class="pl-liens"><button type="button" onclick="openPlacardAddModal()">Ajouter à la main</button><button type="button" id="btn-ticket-import" onclick="openTicketImportModal()">Ticket de caisse</button></div>' +
-      '<h3>Chez toi</h3><div id="pl-etagere"></div>' +
+      '<h3>Chez toi</h3><div id="pl-etagere"></div><div id="pl-idees"></div>' +
       '<div class="pl-tuiles"><button type="button" onclick="generateShoppingList()">' + floraIcone('courses') + '<strong>Liste de courses</strong><span>D\'après ton agenda</span></button>' +
       '<button type="button" id="pl-budget" aria-expanded="false" aria-controls="pl-budget-corps"><svg class="fl-ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 9.500h20c1.500 0 2.500 1 2.500 2.500v13c0 1.500-1 2.500-2.500 2.500H7.500C6 27.500 5 26.500 5 25z" fill="#d9b483"/><path d="M5 9.500c0-2 1-3 3-3.500l14-2v5.500" fill="#fffaf0"/><path d="M20 16h7.500v5.500H20c-3.500 0-3.500-5.500 0-5.500z" fill="#f2c35e"/></svg><strong id="pl-budget-titre"></strong><span>Idées pour la semaine</span></button></div>' +
       '<div id="pl-budget-corps" hidden></div><div id="pl-resultat"></div>' +
@@ -127,6 +127,7 @@
     loadPlacardCustom();
     var R = rayons();
     etagere(R); listeRayons(R); montant();
+    if (window.floraIdees) floraIdees.peindre();
   }
 
   page.addEventListener('click', function(ev) {

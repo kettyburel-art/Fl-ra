@@ -63,3 +63,21 @@
 #page-placard.pl .pl-oter .pl-trait { width: 18px; height: 18px; vertical-align: middle; }
 #page-placard.pl .pl-ajout { min-height: 48px; margin: 12px 0; padding: 8px 18px; border: 0; border-radius: 24px; background: var(--green-pale); color: var(--text-dark); font-size: .95rem; font-weight: 700; overflow-wrap: anywhere; }
 @media (min-width: 640px) { #page-placard.pl .pl-planches { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+
+/* ---------- RECETTES CRÉÉES (flora-idees.js) ---------- */
+.id-choix { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-weight: 700; color: var(--text-dark); }
+.id-choix select { flex: 1; min-width: 0; min-height: 46px; }
+.id-liste { display: flex; flex-direction: column; gap: 10px; }
+.id-carte { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px; border: 1.5px solid var(--earth-light); border-radius: 18px; background: var(--white); color: var(--text-dark); font-family: var(--font-body); text-align: left; cursor: pointer; }
+.id-carte:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.id-image { flex: none; width: 84px; height: 66px; border-radius: 12px; overflow: hidden; }
+.id-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.id-texte { flex: 1; min-width: 0; }
+.id-texte strong { display: block; font-size: 1rem; line-height: 1.3; }
+.id-texte small { display: block; font-size: .88rem; line-height: 1.35; color: var(--text-mid); }
+.id-texte small.id-tout, .id-etat.id-tout { color: var(--accent); font-weight: 700; }
+.id-etat { margin-left: auto; padding-left: 10px; flex: none; font-size: .82rem; color: var(--text-mid); }
+.id-garder { margin-bottom: 12px; }
+#scan-idees .id-titre { margin: 12px 0 8px; font-weight: 700; }
+#scan-idees .id-image { width: 64px; height: 50px; }
+#scan-idees:not(:empty) { margin-bottom: 16px; }
