@@ -212,7 +212,7 @@
 
   // ---------- menus ----------
   function menuSemaine() {
-    var n = parseInt(($('gen-duree') || {}).value, 10) || 7, prio = ($('gen-priorite') || {}).value || 'anti-inflammatoire', L = applyProfileFilter(plats()), pris = {}, type = null, h = '', d = new Date(), z = $('generated-menu');
+    var n = parseInt(($('gen-duree') || {}).value, 10) || 7, prio = ($('gen-priorite') || {}).value || 'varie', L = applyProfileFilter(plats()), pris = {}, type = null, h = '', d = new Date(), z = $('generated-menu');
     if (!L.length) { z.innerHTML = '<p class="rp-info">Aucun plat ne correspond à ton régime. Vérifie les réglages de ton profil.</p>'; z.classList.remove('hidden'); return; }
     for (var i = 0; i < n; i++) {
       var r = pickWeighted(L, prio, pris, type), k = dateKey(d);
@@ -221,7 +221,8 @@
         '<div class="gen-meal" onclick="openRecette(' + r.id + ')" style="cursor:pointer;"><div class="gen-meal-label">' + MOTS[momentDe(k)][0] + '</div><div class="gen-meal-name">' + r.emoji + ' ' + escapeHtml(r.nom) + '</div></div></div>';
       d.setDate(d.getDate() + 1);
     }
-    z.innerHTML = '<div class="rp-entete"><strong>Un plat par jour</strong><button type="button" class="btn-secondary" onclick="generateMenu()">Proposer autre chose</button></div>' + h + '<button class="btn-primary full-width" onclick="applyMenuToAgenda()">Mettre dans l\'agenda</button>';
+    var masques = plats().length - L.length;
+    z.innerHTML = (masques ? '<div class="rp-info">' + masques + ' plats ne sont pas proposés à cause des réglages de ton profil (sans gluten, sans lactose ou végétarien).<button type="button" onclick="showPage(\'profil\')">Voir mes réglages</button></div>' : '') + '<div class="rp-entete"><strong>Un plat par jour</strong><button type="button" class="btn-secondary" onclick="generateMenu()">Proposer autre chose</button></div>' + h + '<button class="btn-primary full-width" onclick="applyMenuToAgenda()">Mettre dans l\'agenda</button>';
     z.classList.remove('hidden');
     z.dataset.duree = n;
   }

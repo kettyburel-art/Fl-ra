@@ -695,7 +695,16 @@ function trouverRepas(id) {
     var m = getCustomMeal(id);
     return m ? { id: id, nom: m.nom || 'Repas libre', emoji: '✨', cat: 'dejeuner', temps: 'Repas libre', ingredients: m.ingredients || [], isMyRecipe: true, libre: true } : null;
   }
-  return RECETTES.find(function(x) { return x.id === id; }) || null;
+  return recetteParId(id) || null;
+}
+
+// Retrouve une recette par son numéro, même retirée des propositions (journal, agenda, favoris)
+function recetteParId(id) {
+  function memeId(x) { return x.id === id; }
+  return RECETTES.find(memeId) || (floraMyRecettes || []).find(memeId) || anciennesRecettes().find(memeId);
+}
+function anciennesRecettes() {
+  return typeof RECETTES_ANCIENNES !== 'undefined' ? RECETTES_ANCIENNES : [];
 }
 
 const RECETTES_PAR_CAT = {
@@ -763,7 +772,7 @@ const NUTRI_MAP = {
 // Enrichir chaque recette avec ses données nutritionnelles
 // Bug fix : protection si RECETTES n'est pas défini (flora_recettes.js manquant)
 if (typeof RECETTES !== 'undefined' && Array.isArray(RECETTES)) {
-  RECETTES.forEach(r => {
+  RECETTES.concat(anciennesRecettes()).forEach(r => {
     const n = NUTRI_MAP[r.id];
     if (n) {
       r.nutri      = { fer: n.fer, omega3: n.omega3, magnesium: n.magnesium, vitC: n.vitC, proteines: n.proteines, antioxydants: n.antioxydants };
@@ -1213,10 +1222,6 @@ function initLogin() {
   // Nettoyage doublons Autres achats (one-shot)
   if (typeof cleanAutresAchatsDuplicatesOnce === 'function') {
     cleanAutresAchatsDuplicatesOnce();
-  }
-  // Injection 14 recettes Ketty v1 (one-shot)
-  if (typeof injectKettyRecettesV1Once === 'function') {
-    injectKettyRecettesV1Once();
   }
 }
 
@@ -1970,7 +1975,11 @@ function mergeMyRecettesIntoGlobal() {
     if (RECETTES[i].id >= MY_RECIPE_ID_BASE) RECETTES.splice(i, 1);
   }
   // Puis ré-ajouter les actuelles
-  floraMyRecettes.forEach(function(r) { RECETTES.push(r); });
+  // Les 14 recettes ajoutées d'office en mai (100100 à 100113) restent dans « Mes recettes »,
+  // mais ne sont plus proposées
+  floraMyRecettes.forEach(function(r) {
+    if (r.id < 100100 || r.id > 100113) RECETTES.push(r);
+  });
 }
 
 // Génère un nouvel ID unique pour une recette perso
@@ -2842,7 +2851,7 @@ function initApp() {
   try {
     let rdjPool = RECETTES.slice();
     if (profile.carenceFer || profile.tdah) {
-      const motsFer = ['lentille', 'pois chiche', 'haricot', 'épinard', 'persil',
+      const motsFer = ['bœuf', 'steak', 'moules', 'lentille', 'pois chiche', 'haricot', 'épinard', 'persil',
                        'tofu', 'sardine', 'thon', 'maquereau', 'graine de courge',
                        'sésame', 'amande', 'noix', 'cacao', 'spiruline'];
       const ferRich = rdjPool.filter(r =>
@@ -4688,7 +4697,9 @@ function renderRecettes() {
   const grid   = document.getElementById('recettes-grid');
   if (!grid) return; // page Recettes pas encore montée — bug fix
 
-  let recettes = RECETTES.filter(r => {
+  // Une ancienne recette mise en favori reste visible dans les favoris
+  const source = currentFavorisFilter ? RECETTES.concat(anciennesRecettes()) : RECETTES;
+  let recettes = source.filter(r => {
     if (currentCatFilter && r.cat !== currentCatFilter) return false;
     if (currentFavorisFilter && !isFavori(r.id)) return false;
     if (search && !r.nom.toLowerCase().includes(search)) return false;
@@ -4797,7 +4808,7 @@ function renderRecettes() {
 }
 
 function openRecette(id) {
-  const r = RECETTES.find(x => x.id === id);
+  const r = recetteParId(id);
   if (!r) return;
 
   const modal   = document.getElementById('recette-modal');
@@ -4932,7 +4943,7 @@ function closeRecette() { closeModal(); }
 
 // Imprimer / enregistrer en PDF une recette (utile pour la cuisine sans téléphone)
 function printRecette(id) {
-  const r = RECETTES.find(x => x.id === id);
+  const r = recetteParId(id);
   if (!r) return;
 
   // Construire les sections d'ingrédients (avec gestion des séparateurs '— SECTION —')
@@ -4986,6 +4997,7 @@ function printRecette(id) {
     '<div class="meta">' +
       '<span>⏱ <strong>' + escapeHtml(r.temps) + '</strong></span>' +
       (r.calories ? '<span>🔥 <strong>' + r.calories + ' kcal</strong></span>' : '') +
+      (r.portion ? '<span>🍽 <strong>' + escapeHtml(r.portion) + '</strong></span>' : '') +
       '<span>📊 <strong>' + escapeHtml(r.diff) + '</strong></span>' +
     '</div>' +
     (r.benefices ? '<div class="benef">💡 ' + escapeHtml(r.benefices) + '</div>' : '') +
@@ -5003,7 +5015,7 @@ function printRecette(id) {
 }
 
 function shareRecette(id) {
-  const r = RECETTES.find(x => x.id === id);
+  const r = recetteParId(id);
   if (!r) return;
   const text = `🌿 ${r.emoji} ${r.nom}\n⏱ ${r.temps}${r.calories ? ' · ' + r.calories + ' kcal' : ''}\n\n${r.benefices}\n\nIngrédients :\n${r.ingredients.map(i=>'• '+i).join('\n')}\n\n👉 Flōra : https://kettyburel-art.github.io/Fl-ra/`;
   if (navigator.share) {
@@ -5151,7 +5163,7 @@ function renderStreakOnDashboard() {
 }
 
 function addToAgenda(recetteId) {
-  const r = RECETTES.find(x => x.id === recetteId);
+  const r = recetteParId(recetteId);
   if (!r) return;
 
   closeModal();
@@ -5410,7 +5422,7 @@ function renderAgendaDayDrawer(dk) {
     .map(r => {
       const recId = dayData[r.slug];
       if (!recId) return null;
-      const rec = RECETTES.find(x => x.id === recId);
+      const rec = recetteParId(recId);
       return rec ? rec.nom.split(/[·,-]/)[0].trim() : null;
     })
     .filter(Boolean)
@@ -5447,7 +5459,7 @@ function renderAgendaDayDrawer(dk) {
     }
     
     // Recette de la bibliothèque
-    const rec = recId ? RECETTES.find(x => x.id === recId) : null;
+    const rec = recId ? recetteParId(recId) : null;
 
     // Cas: aucune recette assignée
     if (!rec) {
@@ -5605,7 +5617,7 @@ function editAgendaMeal(dk, slug) {
 
   // Si une recette est en attente (depuis "Ajouter à l'agenda"), la placer directement
   if (window._pendingRecetteId) {
-    const pendingRec = RECETTES.find(x => x.id === window._pendingRecetteId);
+    const pendingRec = recetteParId(window._pendingRecetteId);
     if (pendingRec && pendingRec.cat === cat) {
       setAgendaMeal(dk, slug, window._pendingRecetteId);
       window._pendingRecetteId = null;
@@ -5890,8 +5902,8 @@ function generateBrunchMenu() {
   const picks = [];
   const shuffled = [...brunchs].sort(() => Math.random() - 0.5);
   // 1 sucré + 1 salé
-  const sucres = shuffled.filter(r => ['🥞','🫐','🧇','🍌','🌺','🍓','🫙'].includes(r.emoji));
-  const sales  = shuffled.filter(r => !['🥞','🫐','🧇','🍌','🌺','🍓','🫙'].includes(r.emoji));
+  const sucres = RECETTES.filter(r => r.cat === 'petit-dejeuner').sort(() => Math.random() - 0.5);
+  const sales  = shuffled;
 
   const pick1 = sucres[0] || shuffled[0];
   const pick2 = sales[0]  || shuffled[1];
@@ -5936,10 +5948,12 @@ function generateBrunchMenu() {
 // Détection du type d'ingrédient principal d'une recette
 function detectMainType(recette) {
   var allText = ((recette.ingredients || []).join(' ') + ' ' + (recette.nom || '')).toLowerCase();
+  // Pas deux jours de pâtes d'affilée
+  if (/^(p[âa]tes|spaghetti|linguine|lasagne|gratin de p)/i.test(recette.nom || '')) return 'pates';
   // Ordre = priorité (poisson gras avant poisson maigre)
   if (/saumon|maquereau|sardine|hareng|truite/.test(allText))         return 'poisson-gras';
   if (/cabillaud|colin|dorade|lieu|merlu|bar\b|sole/.test(allText))   return 'poisson-maigre';
-  if (/lentille|pois chiche|haricot|fève|edamame/.test(allText))      return 'legumineuse';
+  if (/lentille|pois chiche|haricots? (rouge|blanc|noir)|fève|edamame/.test(allText))      return 'legumineuse';
   if (/poulet|dinde|volaille/.test(allText))                          return 'volaille';
   if (/agneau|bœuf|boeuf|veau|porc/.test(allText))                    return 'viande-rouge';
   if (/tofu|tempeh|seitan/.test(allText))                             return 'tofu';
@@ -5950,6 +5964,7 @@ function detectMainType(recette) {
 
 // Score nutritionnel selon la priorité (0 à 1)
 function scorePriority(recette, priorite) {
+  if (priorite === 'varie') return 0;
   var text = ((recette.benefices || '') + ' ' + (recette.ingredients || []).join(' ') + ' ' + (recette.nom || '')).toLowerCase();
   if (priorite === 'sommeil') {
     var motsSommeil = ['magnésium', 'magnesium', 'tryptophane', 'mélatonine', 'melatonine', 'sommeil',
@@ -6006,7 +6021,7 @@ function generateMenu() {
   const dureeEl = document.getElementById('gen-duree');
   const priorEl = document.getElementById('gen-priorite');
   var duree    = dureeEl ? (parseInt(dureeEl.value, 10) || 7) : 7;
-  var priorite = priorEl ? priorEl.value : 'anti-inflammatoire';
+  var priorite = priorEl ? priorEl.value : 'varie';
 
   // 1. Pools filtrés par accès et profil
   function pool(cat) {
@@ -6573,7 +6588,7 @@ function renderRepasBlock() {
           '<button onclick="setRepasMode(\'' + s.key + '\',\'saute\')" class="repas-mode-btn">⏭️ Sauté</button>' +
         '</div>';
     } else if (r.type === 'recette') {
-      const recette = RECETTES.find(rec => rec.id === r.recetteId);
+      const recette = recetteParId(r.recetteId);
       const fromAgendaBadge = r.fromAgenda ?
         '<span style="font-size:0.65rem;background:var(--accent-fond);color:#fff;padding:2px 7px;border-radius:99px;margin-left:6px;vertical-align:middle;white-space:nowrap;">📅 prévu</span>' : '';
       contenu =
@@ -6711,7 +6726,7 @@ function clearRepas(slotKey) {
   if (current) {
     var nom = '';
     if (current.type === 'recette' && current.recetteId) {
-      var r = RECETTES.find(function(x) { return x.id === current.recetteId; });
+      var r = recetteParId(current.recetteId);
       nom = r ? ' « ' + r.nom + ' »' : '';
     } else if (current.type === 'libre' && current.titre) {
       nom = ' « ' + current.titre + '»';
@@ -7287,7 +7302,7 @@ function computeInsights(entries) {
         
         // Recette bibliothèque
         if (typeof recId === 'number' || (typeof recId === 'string' && !recId.startsWith('custom_'))) {
-          const recette = RECETTES.find(r => r.id === recId || r.id === parseInt(recId));
+          const recette = recetteParId(parseInt(recId));
           if (!recette) return;
           
           const tags = [];
@@ -7325,7 +7340,7 @@ function computeInsights(entries) {
         if (!repas || repas.type === 'saute') return;
         
         if (repas.type === 'recette' && repas.recetteId) {
-          const recette = RECETTES.find(r => r.id === repas.recetteId);
+          const recette = recetteParId(repas.recetteId);
           if (!recette) return;
           const tags = [];
           if (recette.nutri && recette.nutri.fer) tags.push('fer');
