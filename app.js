@@ -4700,7 +4700,7 @@ function renderRecettes() {
   // Une ancienne recette mise en favori reste visible dans les favoris
   const source = currentFavorisFilter ? RECETTES.concat(anciennesRecettes()) : RECETTES;
   let recettes = source.filter(r => {
-    if (currentCatFilter && r.cat !== currentCatFilter) return false;
+    if (currentCatFilter === 'sushi' ? !RECETTE_SUSHI.test(r.nom) : currentCatFilter && r.cat !== currentCatFilter) return false;
     if (currentFavorisFilter && !isFavori(r.id)) return false;
     if (search && !r.nom.toLowerCase().includes(search)) return false;
     // Filtre nutritionnel
@@ -5946,9 +5946,11 @@ function generateBrunchMenu() {
 //     (oméga-3) et ≥ 1 légumineuse sur la semaine
 
 // Détection du type d'ingrédient principal d'une recette
+var RECETTE_SUSHI = /sushi|maki|california|chirashi|nigiri|onigir|poke bowl/i;
 function detectMainType(recette) {
   var allText = ((recette.ingredients || []).join(' ') + ' ' + (recette.nom || '')).toLowerCase();
-  // Pas deux jours de pâtes d'affilée
+  // Pas deux jours de sushis ni de pâtes d'affilée
+  if (RECETTE_SUSHI.test(recette.nom || '')) return 'sushi';
   if (/^(p[âa]tes|spaghetti|linguine|lasagne|gratin de p)/i.test(recette.nom || '')) return 'pates';
   // Ordre = priorité (poisson gras avant poisson maigre)
   if (/saumon|maquereau|sardine|hareng|truite/.test(allText))         return 'poisson-gras';

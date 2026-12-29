@@ -8,8 +8,8 @@
 // Produits reconnus : [rayon, 'Nom affiché = expression à trouver', …]
 // L'ordre compte : la première expression trouvée l'emporte (du plus précis au plus général).
 var COURSES_REGLES = [
-  ['epicerie', 'Pâtes=coquillette|linguine', 'Pesto=pesto', 'Sauce nuoc-mâm=nuoc', 'Ketchup=ketchup', 'Coquilles à tacos=coquilles? a tacos', 'Corn flakes=corn flakes', 'Ras el hanout=ras el hanout', 'Maïs à pop-corn=pop.corn', 'Algue nori=\\bnori\\b'],
-  ['frais', 'Cheddar=cheddar', 'Reblochon=reblochon'],
+  ['epicerie', 'Pâtes=coquillette|linguine', 'Pesto=pesto', 'Sauce nuoc-mâm=nuoc', 'Ketchup=ketchup', 'Coquilles à tacos=coquilles? a tacos', 'Corn flakes=corn flakes', 'Ras el hanout=ras el hanout', 'Maïs à pop-corn=pop.corn', 'Algue nori=\\bnori\\b|algues?.*sushi', 'Vinaigre de riz=vinaigre.*sushi', 'Wasabi=wasabi', 'Gingembre mariné=gingembre.*(marine|rose|sushi)', 'Oignons frits=oignons? frit', 'Mirin=mirin', 'Mayonnaise=kewpie', 'Chapelure=panko', 'Edamames=edamame.*(boite|bocal)'],
+  ['frais', 'Surimi=surimi', 'Fromage frais=philadelphia|cream cheese', 'Cheddar=cheddar', 'Reblochon=reblochon'],
   ['legumes', 'Pousses de soja=pousses? de soja'],
   ['surgele', 'Frites surgelées=frites surgelees'],
   ['viande', 'Thon frais=thon (cru|rouge)|pave.*thon', 'Sardines fraîches=sardines? fraiche', 'Maquereaux frais=maquereaux?.*frais'],

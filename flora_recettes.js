@@ -1331,5 +1331,217 @@ const RECETTES = [
       'Secoue la casserole de temps en temps quand ça commence à éclater.',
       'Coupe le feu quand il n\'y a plus que quelques « pop » espacés. Attends un peu avant d\'ouvrir, puis sale.'
     ]
+  },
+  {
+    id: 257, cat: 'dejeuner', premium: false,
+    emoji: '🍣', nom: 'Chirashi au saumon et avocat',
+    temps: '35 min', portion: '2 personnes', diff: 'Facile',
+    tags: ['sl'],
+    nutri: { omega3: '++', proteines: '++' },
+    benefices: 'Un bol de riz vinaigré couvert de bonnes choses. Rien à rouler.',
+    ingredients: [
+      '200 g de riz à sushi',
+      '3 c. à s. de vinaigre de riz',
+      '1 c. à s. de sucre',
+      '200 g de saumon pour sushi ou de saumon fumé',
+      '1 avocat',
+      '1/2 concombre',
+      '2 œufs',
+      '2 c. à s. de sauce soja',
+      '1 c. à s. de graines de sésame',
+      '1 c. à s. d\'huile'
+    ],
+    etapes: [
+      'Rince le riz jusqu\'à ce que l\'eau soit claire et fais-le cuire comme indiqué sur le paquet. Mélange-le chaud avec le vinaigre et le sucre, puis laisse tiédir.',
+      'Bats les œufs, fais-en une omelette fine et bien prise, puis coupe-la en lanières.',
+      'Coupe le saumon, l\'avocat et le concombre en fines tranches.',
+      'Répartis le riz dans deux bols, dispose tout dessus, puis termine avec la sauce soja et le sésame.'
+    ],
+    conseil: 'Pour du poisson cru, demande au poissonnier s\'il peut se manger cru et s\'il a été congelé. Sinon, congèle-le 7 jours chez toi, ou prends du saumon fumé.'
+  },
+  {
+    id: 258, cat: 'dejeuner', premium: false,
+    emoji: '🍣', nom: 'California rolls au surimi et avocat',
+    temps: '45 min', portion: '2 personnes', diff: 'Facile',
+    tags: [],
+    nutri: { proteines: '+' },
+    benefices: 'Le riz à l\'extérieur, le croquant du sésame, et tout est déjà cuit.',
+    ingredients: [
+      '200 g de riz à sushi',
+      '3 c. à s. de vinaigre de riz',
+      '1 c. à s. de sucre',
+      '3 feuilles de nori',
+      '200 g de surimi',
+      '1 avocat',
+      '4 c. à s. de fromage frais',
+      '3 c. à s. de graines de sésame',
+      '2 c. à s. de sauce soja'
+    ],
+    etapes: [
+      'Rince le riz jusqu\'à ce que l\'eau soit claire et fais-le cuire comme indiqué sur le paquet. Mélange-le chaud avec le vinaigre et le sucre, puis laisse tiédir.',
+      'Pose une feuille de nori sur du film alimentaire. Étale le riz dessus avec les mains mouillées et parsème de sésame.',
+      'Retourne le tout : le riz est dessous. Tartine un peu de fromage frais, puis ajoute le surimi et l\'avocat en lamelles.',
+      'Roule bien serré en t\'aidant du film, sans l\'enfermer dedans.',
+      'Retire le film, coupe en 6 à 8 morceaux avec un couteau mouillé et sers avec la sauce soja.'
+    ],
+    conseil: 'Mange-les le jour même et garde-les au frigo en attendant.'
+  },
+  {
+    id: 259, cat: 'dejeuner', premium: false,
+    emoji: '🍣', nom: 'Makis maison au concombre et fromage frais',
+    temps: '40 min', portion: '2 personnes', diff: 'Facile',
+    tags: ['vg'],
+    benefices: 'Les plus simples pour commencer, et ceux qui partent en premier.',
+    ingredients: [
+      '200 g de riz à sushi',
+      '3 c. à s. de vinaigre de riz',
+      '1 c. à s. de sucre',
+      '4 feuilles de nori',
+      '1 concombre',
+      '6 c. à s. de fromage frais',
+      '2 c. à s. de sauce soja'
+    ],
+    etapes: [
+      'Rince le riz jusqu\'à ce que l\'eau soit claire et fais-le cuire comme indiqué sur le paquet. Mélange-le chaud avec le vinaigre et le sucre, puis laisse tiédir.',
+      'Coupe le concombre en longs bâtonnets, sans les graines.',
+      'Étale une fine couche de riz sur chaque feuille de nori, en laissant 2 cm libres en haut.',
+      'Ajoute le fromage frais et le concombre, roule bien serré et mouille le bord pour coller.',
+      'Coupe en 6 à 8 morceaux avec un couteau mouillé et sers avec la sauce soja.'
+    ],
+    conseil: 'Un torchon propre recouvert de film alimentaire remplace la natte en bambou. Mange-les le jour même et garde-les au frigo en attendant.'
+  },
+  {
+    id: 260, cat: 'dejeuner', premium: false,
+    emoji: '🍙', nom: 'Temakis à garnir à table',
+    temps: '35 min', portion: '2 personnes', diff: 'Facile',
+    tags: ['sl'],
+    nutri: { proteines: '++' },
+    benefices: 'Tout au milieu de la table, et chacun roule son cornet.',
+    ingredients: [
+      '200 g de riz à sushi',
+      '3 c. à s. de vinaigre de riz',
+      '1 c. à s. de sucre',
+      '6 feuilles de nori',
+      '200 g de crevettes cuites décortiquées',
+      '150 g de saumon fumé',
+      '1 avocat',
+      '1/2 concombre',
+      '1 carotte',
+      '2 c. à s. de mayonnaise',
+      '2 c. à s. de sauce soja'
+    ],
+    etapes: [
+      'Rince le riz jusqu\'à ce que l\'eau soit claire et fais-le cuire comme indiqué sur le paquet. Mélange-le chaud avec le vinaigre et le sucre, puis laisse tiédir.',
+      'Coupe l\'avocat, le concombre et la carotte en bâtonnets. Coupe les feuilles de nori en deux.',
+      'Mets le riz et les garnitures dans des petits bols, au milieu de la table.',
+      'Chacun pose un peu de riz et de garniture sur un coin de nori, puis roule en cornet. Mange aussitôt, tant que c\'est croustillant.'
+    ]
+  },
+  {
+    id: 261, cat: 'dejeuner', premium: false,
+    emoji: '🥗', nom: 'Poke bowl aux crevettes et mangue',
+    temps: '30 min', portion: '2 personnes', diff: 'Facile',
+    tags: ['sl'],
+    nutri: { proteines: '++', vitC: '++' },
+    benefices: 'Frais, sucré-salé, très coloré.',
+    ingredients: [
+      '150 g de riz à sushi',
+      '1 c. à s. de vinaigre de riz',
+      '250 g de crevettes cuites décortiquées',
+      '1 mangue',
+      '1 avocat',
+      '100 g d\'edamames surgelés',
+      '1 carotte',
+      '2 c. à s. de sauce soja',
+      '1 citron vert',
+      '1 c. à s. de graines de sésame'
+    ],
+    etapes: [
+      'Rince le riz, fais-le cuire comme indiqué sur le paquet, puis mélange-le avec le vinaigre.',
+      'Fais cuire les edamames comme indiqué sur le paquet.',
+      'Coupe la mangue et l\'avocat en dés, puis râpe la carotte.',
+      'Répartis le riz dans deux bols et ajoute tout le reste. Arrose de sauce soja et de citron vert, puis parsème de sésame.'
+    ]
+  },
+  {
+    id: 262, cat: 'dejeuner', premium: false,
+    emoji: '🌯', nom: 'Sushi burrito au poulet croustillant',
+    temps: '45 min', portion: '2 personnes', diff: 'Facile',
+    tags: [],
+    nutri: { proteines: '++' },
+    benefices: 'Un énorme maki qu\'on mange comme un wrap.',
+    ingredients: [
+      '200 g de riz à sushi',
+      '3 c. à s. de vinaigre de riz',
+      '1 c. à s. de sucre',
+      '4 feuilles de nori',
+      '2 blancs de poulet',
+      '1 œuf',
+      '6 c. à s. de chapelure',
+      '1 avocat',
+      '1 carotte',
+      '4 feuilles de salade',
+      '2 c. à s. de mayonnaise',
+      '3 c. à s. d\'huile'
+    ],
+    etapes: [
+      'Rince le riz jusqu\'à ce que l\'eau soit claire et fais-le cuire comme indiqué sur le paquet. Mélange-le chaud avec le vinaigre et le sucre, puis laisse tiédir.',
+      'Coupe le poulet en lanières. Passe-les dans l\'œuf battu, puis dans la chapelure.',
+      'Fais-les dorer 8 à 10 minutes dans l\'huile, jusqu\'à ce que le poulet ne soit plus rose au centre. Laisse tiédir.',
+      'Colle deux feuilles de nori ensemble en mouillant le bord. Étale le riz, puis ajoute la mayonnaise, la salade, la carotte râpée, l\'avocat et le poulet.',
+      'Roule bien serré, laisse reposer 2 minutes et coupe en deux. Fais pareil pour le deuxième.'
+    ],
+    conseil: 'Mange-les le jour même et garde-les au frigo en attendant.'
+  },
+  {
+    id: 263, cat: 'dejeuner', premium: false,
+    emoji: '🍣', nom: 'Nigiris au saumon fumé et à l\'omelette',
+    temps: '35 min', portion: '2 personnes', diff: 'Facile',
+    tags: ['sl'],
+    nutri: { omega3: '++', proteines: '++' },
+    benefices: 'Des petites bouchées, sans feuille d\'algue et sans rien rouler.',
+    ingredients: [
+      '200 g de riz à sushi',
+      '3 c. à s. de vinaigre de riz',
+      '1 c. à s. de sucre',
+      '150 g de saumon fumé',
+      '3 œufs',
+      '2 c. à s. de sauce soja',
+      '1 c. à s. d\'huile',
+      '1/2 concombre'
+    ],
+    etapes: [
+      'Rince le riz jusqu\'à ce que l\'eau soit claire et fais-le cuire comme indiqué sur le paquet. Mélange-le chaud avec le vinaigre et le sucre, puis laisse tiédir.',
+      'Bats les œufs avec un peu de sauce soja et fais-en une omelette épaisse, bien prise. Coupe-la en rectangles.',
+      'Mouille tes mains et forme des petits boudins de riz, bien tassés.',
+      'Pose dessus une tranche de saumon fumé ou d\'omelette et appuie doucement.',
+      'Sers avec le concombre en rondelles et le reste de la sauce soja.'
+    ],
+    conseil: 'Mange-les le jour même et garde-les au frigo en attendant.'
+  },
+  {
+    id: 264, cat: 'dejeuner', premium: false,
+    emoji: '🍙', nom: 'Onigirazu thon-œuf',
+    temps: '40 min', portion: '2 personnes', diff: 'Facile',
+    tags: ['sl'],
+    nutri: { proteines: '++' },
+    benefices: 'Un sandwich de riz, parfait à emporter.',
+    ingredients: [
+      '200 g de riz à sushi',
+      '4 feuilles de nori',
+      '1 boîte de thon au naturel',
+      '2 c. à s. de mayonnaise',
+      '2 œufs',
+      '1 carotte',
+      '4 feuilles de salade',
+      '1 c. à s. d\'huile'
+    ],
+    etapes: [
+      'Rince le riz et fais-le cuire comme indiqué sur le paquet. Laisse-le tiédir avec une pincée de sel.',
+      'Fais cuire les œufs au plat des deux côtés, jusqu\'à ce qu\'ils soient bien pris. Mélange le thon égoutté et la mayonnaise.',
+      'Pose une feuille de nori en losange. Mets un carré de riz au milieu, puis la salade, le thon, l\'œuf et la carotte râpée. Recouvre de riz.',
+      'Replie les quatre coins comme une enveloppe, emballe dans du film et laisse reposer 5 minutes. Coupe en deux.'
+    ],
+    conseil: 'Mange-les le jour même et garde-les au frigo en attendant.'
   }
 ];

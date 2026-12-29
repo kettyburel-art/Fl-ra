@@ -149,6 +149,10 @@
     algue: function () { return P('M-15 4 C-8 -11 2 1 6 -9 C12 -11 17 -3 11 3 C4 11 -10 13 -15 4Z', '#2f5f49') + L('M-9 3 Q0 -2 9 -4', '#6fa283', 1.7); },
     gingembre: function () { return P('M-13 3 C-11 -9 2 -6 4 -11 C12 -13 15 -3 9 0 C12 9 -9 13 -13 3Z', '#ecc98a') + E(-1, 1, 5, 3.4, '#f9e7ad', NO); },
     cannelle: function () { return P('M-31 5 L27 -11 L31 -3 L-27 13Z', '#a4623a') + E(29, -7, 3, 5, '#6d3d22') + L('M-24 6 L22 -7', '#cf9163', 1.7); },
+    maki: function () { return P('M-19 -5 L-19 11 C-19 22 19 22 19 11 L19 -5Z', '#2f4238') + E(0, -5, 19, 12, '#2f4238') + E(0, -5, 15.500, 9.200, '#fffdf5', NO) + E(-3, -6, 5.500, 3.600, '#f08a68', NO) + E(4.500, -4, 4.500, 3.200, '#9cc25a', NO) + shine('M-13 4 Q-12 10 -7 13', 0.35); },
+    california: function () { var s = P('M-19 -5 L-19 11 C-19 22 19 22 19 11 L19 -5Z', '#fbf3df') + E(0, -5, 19, 12, '#fffdf5') + E(0, -5, 10.500, 6.600, '#2f4238', NO) + E(0, -5, 8.600, 5.200, '#fffdf5', NO) + E(-2.500, -5.500, 4, 2.800, '#ee7a5e', NO) + E(3.500, -4, 3.600, 2.500, '#9cc25a', NO), i;
+      for (i = 0; i < 9; i++) s += E(-15 + i * 3.800, 6 + rnd() * 8, 1.500, 1, i % 3 ? '#d9a860' : '#4a3b33', NO); return s; },
+    nigiri: function () { return P('M-24 3 C-24 -5 24 -5 24 3 L23 12 C20 18 -20 18 -23 12Z', '#fffdf5') + P('M-27 2 C-25 -13 22 -15 27 -3 C28 3 24 5 20 3 C6 -1 -10 1 -22 6 C-26 7 -28 5 -27 2Z', '#f28f6b') + L('M-14 -7 q4 5 1 9 M-2 -9 q4 5 1 9 M10 -9 q4 5 1 9', '#fbd0ba', 2); },
     rouleau: roll('#f4efdd', '#e58a62'), rouleaufrit: roll('#e0a55c', '#7aa24e'),
     riz: grains('#fbf3df'), riznoir: grains('#54465a'), quinoa: grains('#ead39c'), rizcomplet: grains('#d9b787'), sarrasin: grains('#b08a5d'), millet: grains('#f3cb62'),
     polenta: function () { return P('M-46 12 C-50 -8 -30 -20 -6 -17 C18 -24 48 -12 46 8 C38 23 -34 24 -46 12Z', '#f6c750') + L('M-28 2 Q-8 -9 14 -4 M-8 10 Q12 3 30 7', '#fde597', 3); },
@@ -388,7 +392,15 @@
     253: R('rangee', 0, 'cookiechoco*5', { z: 1.5 }),
     254: R('coupe', '#6b3d28', 'mousse copeau*6'),
     255: R('creme', '#e8c680', 'pomme*5 epice*12 cannelle'),
-    256: R('bol', '#f7e3a4', 'mais*24 chipspomme*2')
+    256: R('bol', '#f7e3a4', 'mais*24 chipspomme*2'),
+    257: R('bol', '#fbf6ea', 'riz saumonfume*4 avocat*3 concombre*3 sesamenoir*14'),
+    258: R('rangee', 0, 'california*6', { z: 1.5, d: 'avocat*2 sesame*10' }),
+    259: R('rangee', 0, 'maki*6', { z: 1.5, d: 'concombre*3' }),
+    260: R('rangee', 0, 'maki*4', { z: 1.6, d: 'crevette*3 avocat*2 saumonfume*2' }),
+    261: R('bol', '#fbf6ea', 'riz crevette*4 mangue*4 avocat*2 edamame*7'),
+    262: R('rangee', 0, 'maki*2', { z: 2.3, d: 'poulet*3 avocat*2 salade*2' }),
+    263: R('rangee', 0, 'nigiri*5', { z: 1.5, d: 'concombre*3' }),
+    264: R('rangee', 0, 'maki*3', { z: 1.9, d: 'demioeuf*2 salade*2' })
   };
 
   /* Recettes ajoutées plus tard (ou recettes perso) : composition devinée */
@@ -396,7 +408,7 @@
     ['p[âa]tes|penne|coquillette|macaroni', 'penne*10'], ['spaghetti|nouille|tagliatelle|linguine', 'nouilles'], ['quinoa', 'quinoa'], ['\\briz\\b', 'riz'], ['polenta|semoule', 'polenta'], ['patate douce|frites', 'patatedouce*5'], ['pommes? de terre', 'pdt*5'], ['pois chiche', 'poischiche*8'], ['haricots? rouge', 'haricotrouge*8'], ['lentille', 'lentille*20'], ['brocoli', 'brocoli*4'], ['courgette', 'courgette*5'], ['champignon', 'champignon*5'], ['carotte', 'carotte*5'], ['poivron|fajita', 'poivron*5'], ['tomate', 'tomate*4'], ['aubergine', 'aubergine*4'], ['avocat|guacamole', 'avocat*3'], ['concombre', 'concombre*4'], ['[ée]pinard', 'feuille*4'], ['salade|laitue', 'salade*2'], ['potiron|potimarron|courge\\b|butternut', 'potiron*5'], ['ma[ïi]s', 'mais*14'], ['petits pois', 'petitpois*8'], ['cacahu[èe]te', 'cacahuete*5'], ['feta|mozzarella|fromage', 'feta*4'],
     ['fraise', 'fraise*4'], ['myrtille', 'myrtille*6'], ['framboise|fruits rouges', 'framboise*5'], ['banane', 'banane*6'], ['mangue', 'mangue*5'], ['pomme(?!s? de terre)', 'pomme*4'], ['chocolat|cacao', 'choco*4'], ['amande', 'amande*4'], ['noix', 'noix*4'], ['citron', 'citron'], ['basilic', 'basilic*2'], ['s[ée]same', 'sesame*14']];
   var KINDS = [['smoothie|jus|milk|latte|cocktail', 'verre', '#e59a86'], ['infusion|th[ée]\\b|chocolat chaud|tisane|caf[ée]', 'tasse', '#d9a860'], ['soupe|velout[ée]|potage|bouillon', 'soupe', '#eba24a'], ['curry|chili|dahl|dhal|tajine|mijot|rago[ûu]t|normande|blanquette', 'soupe', '#e5a544'], ['gratin|lasagne|parmentier|moussaka|tian', 'plat', '#f0c063'], ['pancake', 'pile', '#dfa75a'], ['tarte|quiche|pizza', 'tarte', '#f2c768'], ['wok|po[êe]l[ée]e|shakshuka|frittata|omelette|fajita', 'poele', '#cf8a3e'], ['bowl|bol|salade|riz|risotto|taboul[ée]', 'bol', '#f3e5bf'], ['porridge|yaourt|houmous|dip|cr[èe]me', 'creme', '#f0ddb4'], ['mousse|glace|sorbet|verrine', 'coupe', '#d99a8a']];
-  var TREATS = [['muffin', 'muffinchoco*3'], ['cookie', 'cookiechoco*5'], ['biscuit|sabl[ée]', 'biscuit*5'], ['ball|boule|truffe', 'boule*6'], ['barre', 'barre*4'], ['brownie', 'brownie*3'], ['gaufre', 'gaufre*2'], ['cr[êe]pe|galette', 'crepe*3'], ['toast|tartine', 'toastavocat*3'], ['burger|petits? pains?', 'petitpain*3'], ['wrap|rouleau|nem', 'rouleaufrit*4'], ['croque', 'croque*1'], ['cake|banana bread|pain\\b', 'bananabread*1']];
+  var TREATS = [['california', 'california*6'], ['nigiri', 'nigiri*5'], ['maki|onigir|sushi burrito', 'maki*5'], ['muffin', 'muffinchoco*3'], ['cookie', 'cookiechoco*5'], ['biscuit|sabl[ée]', 'biscuit*5'], ['ball|boule|truffe', 'boule*6'], ['barre', 'barre*4'], ['brownie', 'brownie*3'], ['gaufre', 'gaufre*2'], ['cr[êe]pe|galette', 'crepe*3'], ['toast|tartine', 'toastavocat*3'], ['burger|petits? pains?', 'petitpain*3'], ['wrap|rouleau|nem', 'rouleaufrit*4'], ['croque', 'croque*1'], ['cake|banana bread|pain\\b', 'bananabread*1']];
   function guess(r) {
     var name = String(r.nom || '').toLowerCase(), all = name + ' ' + String((r.ingredients || []).join(' ')).toLowerCase(), i, t = [], o;
     for (i = 0; i < TREATS.length; i++) if (new RegExp(TREATS[i][0]).test(name)) return R('rangee', 0, TREATS[i][1], { z: TREATS[i][1].indexOf('bread') > 0 ? 1.05 : 1.45 });

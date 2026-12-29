@@ -29,6 +29,8 @@
     'Lardons': ['150 g de lardons', 'lardons', 'les lardons', 'Fais dorer les lardons 6 minutes dans la poêle, sans huile.', 6],
     'Jambon': ['2 tranches de jambon', 'jambon', 'le jambon en morceaux', '', 0, 'fin'],
     'Thon en boîte': ['1 boîte de thon au naturel', 'thon', 'le thon égoutté', '', 0, 'fin'],
+    'Saumon fumé': ['150 g de saumon fumé', 'saumon fumé', 'le saumon fumé en lanières', '', 0, 'fin'],
+    'Surimi': ['200 g de surimi', 'surimi', 'le surimi', '', 0, 'fin'],
     'Pois chiches': ['1 boîte de pois chiches', 'pois chiches', 'les pois chiches rincés', '', 0, 'fin'],
     'Haricots rouges': ['1 boîte de haricots rouges', 'haricots rouges', 'les haricots rouges rincés', '', 0, 'fin'],
     'Tofu': ['200 g de tofu ferme', 'tofu', 'le tofu', 'Coupe le tofu en dés et fais-le dorer 8 minutes dans l\'huile.', 8],
@@ -82,6 +84,14 @@
   }
   function duree(c) { var t = 0; Object.keys(c).forEach(function(s) { if (P(c[s]) && s !== 'f') t += P(c[s])[4]; }); return Math.max(t + 7, (c.f ? P(c.f)[4] : 0) + 5); }
 
+  // ---------- les sushis ----------
+  var SUSHI = /sushi|vinaigre de riz|maki|\bnori\b|wasabi|surimi|riz.*(rond|japonais)/;
+  var RIZ = ['200 g de riz à sushi', '3 c. à s. de vinaigre de riz', '1 c. à s. de sucre'];
+  var RIZ_CUIT = 'Rince le riz jusqu\'à ce que l\'eau soit claire et fais-le cuire comme indiqué sur le paquet. Mélange-le chaud avec le vinaigre et le sucre, puis laisse tiédir.';
+  var JOUR = 'Mange-les le jour même et garde-les au frigo en attendant.';
+  var BATON = { 'Avocats': 'l\'avocat en lamelles', 'Concombre': 'le concombre en bâtonnets', 'Carottes': 'les carottes râpées' };
+  function prep(p) { return P(p)[3] || (p === 'Thon en boîte' ? 'Égoutte bien le thon.' : ''); }
+
   // ---------- les plats ----------
   // cases : p protéine, v légume, f féculent, g fromage ; le premier choix sert si rien n'est au placard
   var PLATS = [
@@ -94,13 +104,13 @@
     { id: 'tomate', emoji: '🍅', cases: { p: ['Bœuf haché', 'Poulet', 'Saucisses', 'Thon en boîte', 'Dinde', 'Crevettes', 'Cabillaud', 'Pois chiches', 'Haricots rouges'], v: ['Courgettes', 'Poivrons', 'Champignons', 'Aubergines', 'Carottes', 'Épinards'], f: ['Pâtes', 'Riz', 'Semoule', 'Gnocchis', 'Quinoa'] }, avec: ['Tomates concassées', 'Coulis de tomate'],
       nom: function(c) { return maj(P(c.f)[1]) + ' ' + au(c.p) + ', tomate et ' + P(c.v)[1]; }, plus: ['400 g de tomates concassées', '1 oignon', '1 gousse d\'ail', '1 c. à c. d\'origan', '1 c. à s. d\'huile d\'olive'], mot: 'Une bonne sauce tomate qui mijote, et tout le monde se ressert.',
       etapes: function(c) { return poele(c, 'Ajoute l\'oignon et l\'ail hachés, 3 minutes, puis les tomates et l\'origan. Remets {p}, sale et laisse mijoter 10 minutes.').concat(['Sers avec ' + P(c.f)[2] + '.']); } },
-    { id: 'creme', emoji: '🍄', cases: { p: ['Poulet', 'Lardons', 'Saumon', 'Jambon', 'Dinde', 'Porc', 'Saucisses'], v: ['Champignons', 'Épinards', 'Brocoli', 'Poireaux', 'Petits pois', 'Courgettes'], f: ['Pâtes', 'Gnocchis', 'Riz', 'Pommes de terre'] }, avec: ['Crème', 'Moutarde'],
+    { id: 'creme', emoji: '🍄', cases: { p: ['Poulet', 'Lardons', 'Saumon', 'Jambon', 'Dinde', 'Porc', 'Saucisses', 'Saumon fumé'], v: ['Champignons', 'Épinards', 'Brocoli', 'Poireaux', 'Petits pois', 'Courgettes'], f: ['Pâtes', 'Gnocchis', 'Riz', 'Pommes de terre'] }, avec: ['Crème', 'Moutarde'],
       nom: function(c) { return maj(P(c.f)[1]) + ' ' + au(c.p) + ', crème et ' + P(c.v)[1]; }, plus: ['15 cl de crème liquide', '1 c. à c. de moutarde', '1 oignon', '1 c. à s. d\'huile'], mot: 'Crémeux et réconfortant, sans rien de compliqué.',
       etapes: function(c) { return poele(c, 'Ajoute l\'oignon émincé 3 minutes, puis la crème et la moutarde. Remets {p} et réchauffe 3 minutes à feu doux.').concat(['Mélange avec ' + P(c.f)[2] + ', poivre et sers.']); } },
     { id: 'four', emoji: '🍗', cases: { p: ['Poulet', 'Saucisses', 'Saumon', 'Cabillaud', 'Dinde'], v: ['Carottes', 'Courgettes', 'Poivrons', 'Brocoli', 'Chou-fleur', 'Aubergines', 'Tomates'], f: ['Pommes de terre', 'Patates douces'] }, avec: ['Paprika', 'Huile d\'olive'],
       nom: function(c) { return maj(P(c.p)[1]) + ' au four, ' + P(c.f)[1] + ' et ' + P(c.v)[1]; }, plus: ['2 c. à s. d\'huile d\'olive', '1 c. à c. de paprika', '1/2 citron'], mot: 'Une seule plaque, et le four s\'occupe de tout.', temps: function() { return 50; },
       etapes: function(c) { var mer = MER.indexOf(c.p) >= 0; return ['Préchauffe le four à 200 °C.', 'Coupe ' + P(c.f)[2] + ' et ' + P(c.v)[2] + ' en petits morceaux. Mélange-les sur une plaque avec l\'huile, le paprika et du sel, puis enfourne ' + (mer ? 25 : 20) + ' minutes.', 'Ajoute ' + P(c.p)[2] + (c.p === 'Poulet' || c.p === 'Dinde' ? ' en morceaux' : '') + ' et remets au four ' + (mer ? '12 à 15 minutes, jusqu\'à ce que le poisson se détache facilement.' : '20 à 25 minutes. Vérifie que la viande est bien cuite au centre.'), 'Arrose de citron et sers.']; } },
-    { id: 'salade', emoji: '🥗', cases: { p: ['Thon en boîte', 'Poulet', 'Crevettes', 'Jambon', 'Saumon', 'Pois chiches'], v: ['Concombre', 'Avocats', 'Tomates', 'Maïs'], f: ['Riz', 'Pâtes', 'Semoule', 'Quinoa', 'Pommes de terre'] }, avec: ['Carottes', 'Citrons'],
+    { id: 'salade', emoji: '🥗', cases: { p: ['Thon en boîte', 'Poulet', 'Crevettes', 'Jambon', 'Saumon', 'Pois chiches', 'Surimi', 'Saumon fumé'], v: ['Concombre', 'Avocats', 'Tomates', 'Maïs'], f: ['Riz', 'Pâtes', 'Semoule', 'Quinoa', 'Pommes de terre'] }, avec: ['Carottes', 'Citrons'],
       nom: function(c) { return 'Salade de ' + P(c.f)[1] + ' ' + au(c.p) + ' et ' + P(c.v)[1]; }, plus: ['1 carotte', '1/2 citron', '2 c. à s. d\'huile d\'olive'], mot: 'Fraîche, complète, et facile à emporter.',
       etapes: function(c) { var E = [P(c.f)[3] + ' Rince à l\'eau froide et égoutte bien.']; if (P(c.p)[3]) E.push(P(c.p)[3]); return E.concat(['Râpe la carotte. Mélange-la avec ' + P(c.f)[2] + ', ' + P(c.p)[2] + ' et ' + P(c.v)[2] + '.', 'Assaisonne avec l\'huile, le citron, du sel et du poivre. Garde au frigo jusqu\'au repas.']); } },
     { id: 'rizsaute', emoji: '🍚', cases: { p: ['Jambon', 'Crevettes', 'Poulet', 'Lardons', 'Porc'], v: ['Petits pois', 'Carottes', 'Poivrons', 'Courgettes', 'Champignons'], f: ['Riz'] }, avec: ['Œufs', 'Sauce soja'],
@@ -125,15 +135,33 @@
       nom: function(c) { return 'Lentilles mijotées ' + au(c.p) + ' et ' + P(c.v)[1]; }, plus: ['150 g de lentilles vertes', '1 oignon', '1 c. à c. de thym', '1 c. à s. de moutarde', '1 c. à s. d\'huile'], mot: 'Un plat de bistrot, complet et pas cher.', temps: function(c) { return duree(c) + 28; },
       etapes: function(c) { return [P(c.p)[3] + ' Mets de côté.', 'Dans la même cocotte, fais cuire l\'oignon émincé avec ' + P(c.v)[3] + '.', 'Ajoute les lentilles rincées, le thym et 60 cl d\'eau. Laisse mijoter 25 à 30 minutes, jusqu\'à ce que les lentilles soient tendres.', 'Remets ' + P(c.p)[2] + ', réchauffe 3 minutes, sale et sers avec la moutarde.']; } },
     // ---------- riz à sushi ----------
-    { id: 'sushibowl', emoji: '🍣', si: /riz.*(sushi|rond|japonais)|sushi/, cases: { p: ['Saumon', 'Crevettes', 'Thon en boîte', 'Poulet', 'Gambas'], v: ['Avocats', 'Concombre'] }, avec: ['Riz', 'Sauce soja', 'Vinaigre de riz'],
+    { id: 'california', emoji: '🍣', si: SUSHI, cases: { p: ['Surimi', 'Crevettes', 'Saumon fumé', 'Thon en boîte', 'Saumon', 'Poulet'], v: ['Avocats', 'Concombre'] }, avec: [],
+      nom: function(c) { return 'California rolls ' + au(c.p) + ' et ' + P(c.v)[1]; }, plus: RIZ.concat(['3 feuilles de nori', '4 c. à s. de fromage frais', '3 c. à s. de graines de sésame', '2 c. à s. de sauce soja', '1 c. à s. d\'huile']), mot: 'Le riz à l\'extérieur, le croquant du sésame, et tout est cuit ou fumé.', temps: function() { return 45; },
+      etapes: function(c) { return [RIZ_CUIT, prep(c.p), 'Pose une feuille de nori sur du film alimentaire. Étale le riz dessus avec les mains mouillées et parsème de sésame.', 'Retourne le tout : le riz est dessous. Tartine un peu de fromage frais, puis ajoute ' + P(c.p)[2] + ' et ' + BATON[c.v] + '.', 'Roule bien serré en t\'aidant du film, sans l\'enfermer dedans. Retire le film, coupe en 6 à 8 morceaux avec un couteau mouillé et sers avec la sauce soja.']; }, conseil: JOUR },
+    { id: 'chirashi', emoji: '🍣', si: SUSHI, cases: { p: ['Saumon fumé', 'Crevettes', 'Surimi', 'Saumon', 'Gambas', 'Thon en boîte'], v: ['Avocats', 'Carottes'] }, avec: [],
+      nom: function(c) { return 'Chirashi ' + au(c.p) + ' et ' + P(c.v)[1]; }, plus: RIZ.concat(['2 œufs', '1/2 concombre', '2 c. à s. de sauce soja', '1 c. à s. de graines de sésame', '1 c. à s. d\'huile']), mot: 'Un bol de riz vinaigré couvert de bonnes choses. Rien à rouler.', temps: function() { return 35; },
+      etapes: function(c) { return [RIZ_CUIT, 'Bats les œufs, fais-en une omelette fine et bien prise, puis coupe-la en lanières.', prep(c.p), 'Répartis le riz dans deux bols. Dispose dessus ' + P(c.p)[2] + ', ' + BATON[c.v] + ', le concombre en tranches et l\'omelette.', 'Termine avec la sauce soja et le sésame.']; }, conseil: 'Mange-le le jour même.' },
+    { id: 'temaki', emoji: '🍙', si: SUSHI, cases: { p: ['Crevettes', 'Saumon fumé', 'Surimi', 'Poulet', 'Thon en boîte', 'Saumon'], v: ['Concombre', 'Avocats', 'Carottes'] }, avec: [],
+      nom: function(c) { return 'Temakis ' + au(c.p) + ' et ' + P(c.v)[1]; }, plus: RIZ.concat(['4 feuilles de nori', '2 c. à s. de mayonnaise', '4 feuilles de salade', '2 c. à s. de sauce soja', '1 c. à s. d\'huile']), mot: 'Des cornets que chacun roule à table.', temps: function() { return 35; },
+      etapes: function(c) { return [RIZ_CUIT, prep(c.p), 'Coupe les feuilles de nori en deux. Mets sur la table le riz, la salade, la mayonnaise, ' + P(c.p)[2] + ' et ' + BATON[c.v] + '.', 'Pose un peu de riz et de garniture sur un coin de nori, puis roule en cornet. Mange aussitôt, tant que c\'est croustillant.']; } },
+    { id: 'poke', emoji: '🥗', si: SUSHI, cases: { p: ['Crevettes', 'Saumon', 'Poulet', 'Saumon fumé', 'Surimi', 'Thon en boîte'], v: ['Avocats', 'Concombre'] }, avec: [],
+      nom: function(c) { return 'Poke bowl ' + au(c.p) + ', mangue et ' + P(c.v)[1]; }, plus: ['150 g de riz à sushi', '1 c. à s. de vinaigre de riz', '1 mangue', '1 carotte', '2 c. à s. de sauce soja', '1/2 citron vert', '1 c. à s. de graines de sésame', '1 c. à s. d\'huile'], mot: 'Frais, sucré-salé, très coloré.', temps: function() { return 30; },
+      etapes: function(c) { return ['Rince le riz, fais-le cuire comme indiqué sur le paquet, puis mélange-le avec le vinaigre.', prep(c.p), 'Coupe la mangue en dés et râpe la carotte.', 'Répartis le riz dans deux bols, puis ajoute ' + P(c.p)[2] + ', ' + P(c.v)[2] + ', la mangue et la carotte.', 'Arrose de sauce soja et de citron vert, puis parsème de sésame.']; } },
+    { id: 'burrito', emoji: '🌯', si: SUSHI, cases: { p: ['Poulet', 'Crevettes', 'Surimi', 'Thon en boîte', 'Saumon fumé', 'Saumon'], v: ['Avocats', 'Concombre', 'Carottes'] }, avec: [],
+      nom: function(c) { return 'Sushi burrito ' + au(c.p) + ' et ' + P(c.v)[1]; }, plus: RIZ.concat(['4 feuilles de nori', '4 feuilles de salade', '2 c. à s. de mayonnaise', '1 c. à s. d\'huile']), mot: 'Un énorme maki qu\'on mange comme un wrap.', temps: function() { return 40; },
+      etapes: function(c) { return [RIZ_CUIT, prep(c.p) && prep(c.p) + (P(c.p)[3] ? ' Laisse tiédir.' : ''), 'Colle deux feuilles de nori ensemble en mouillant le bord et étale le riz dessus.', 'Ajoute la mayonnaise, la salade, ' + P(c.p)[2] + ' et ' + BATON[c.v] + '.', 'Roule bien serré, laisse reposer 2 minutes et coupe en deux. Fais pareil pour le deuxième.']; }, conseil: JOUR },
+    { id: 'nigiri', emoji: '🍣', si: SUSHI, cases: { p: ['Saumon fumé', 'Crevettes'] }, avec: [],
+      nom: function(c) { return 'Nigiris ' + au(c.p) + ' et à l\'omelette'; }, plus: RIZ.concat(['3 œufs', '1/2 concombre', '2 c. à s. de sauce soja', '1 c. à s. d\'huile']), mot: 'Des petites bouchées, sans feuille d\'algue et sans rien rouler.', temps: function() { return 35; },
+      etapes: function(c) { return [RIZ_CUIT, 'Bats les œufs et fais-en une omelette épaisse, bien prise. Coupe-la en rectangles.', prep(c.p), 'Mouille tes mains et forme des petits boudins de riz, bien tassés.', 'Pose dessus ' + P(c.p)[2] + ' ou l\'omelette et appuie doucement. Sers avec le concombre et la sauce soja.']; }, conseil: JOUR },
+    { id: 'sushibowl', emoji: '🍣', si: SUSHI, cases: { p: ['Saumon', 'Crevettes', 'Thon en boîte', 'Poulet', 'Gambas', 'Surimi', 'Saumon fumé'], v: ['Avocats', 'Concombre'] }, avec: ['Riz', 'Sauce soja', 'Vinaigre de riz'],
       nom: function(c) { return 'Sushi bowl ' + au(c.p) + ' et ' + P(c.v)[1]; }, plus: ['150 g de riz à sushi', '2 c. à s. de vinaigre de riz', '1 c. à c. de sucre', '1 carotte', '2 c. à s. de sauce soja', '1 c. à s. de graines de sésame', '1 c. à s. d\'huile'], mot: 'Le goût des sushis, sans avoir à rouler quoi que ce soit.', temps: function() { return 30; },
-      etapes: function(c) { return ['Rince le riz jusqu\'à ce que l\'eau soit claire, puis fais-le cuire comme indiqué sur le paquet.', 'Mélange le riz chaud avec le vinaigre et le sucre. Laisse tiédir.', P(c.p)[3] || 'Égoutte bien le thon.', 'Râpe la carotte. Mets le riz dans deux bols, puis ajoute ' + P(c.p)[2] + ', ' + P(c.v)[2] + ' et la carotte.', 'Termine avec la sauce soja et le sésame.']; } },
-    { id: 'onigiri', emoji: '🍙', si: /riz.*(sushi|rond|japonais)|sushi/, cases: { p: ['Thon en boîte', 'Saumon', 'Poulet', 'Crevettes'] }, avec: ['Riz', 'Mayonnaise', 'Algue nori'],
+      etapes: function(c) { return ['Rince le riz jusqu\'à ce que l\'eau soit claire, puis fais-le cuire comme indiqué sur le paquet.', 'Mélange le riz chaud avec le vinaigre et le sucre. Laisse tiédir.', prep(c.p), 'Râpe la carotte. Mets le riz dans deux bols, puis ajoute ' + P(c.p)[2] + ', ' + P(c.v)[2] + ' et la carotte.', 'Termine avec la sauce soja et le sésame.']; } },
+    { id: 'onigiri', emoji: '🍙', si: SUSHI, cases: { p: ['Thon en boîte', 'Saumon', 'Poulet', 'Crevettes'] }, avec: ['Riz', 'Mayonnaise', 'Algue nori'],
       nom: function(c) { return 'Onigiris ' + au(c.p) + ' et mayonnaise'; }, plus: ['200 g de riz à sushi', '2 c. à s. de mayonnaise', '2 feuilles de nori', '1/2 concombre', '1 c. à s. de sauce soja', '1 c. à s. d\'huile'], mot: 'Des boules de riz fourrées, à manger avec les mains.', temps: function() { return 40; },
       etapes: function(c) { return ['Rince le riz et fais-le cuire comme indiqué sur le paquet. Laisse-le tiédir avec une pincée de sel.', (P(c.p)[3] ? P(c.p)[3] + ' Écrase-' + (/^les/.test(P(c.p)[2]) ? 'les' : 'le') + ' ou coupe en tout petits morceaux, puis mélange' : 'Égoutte bien le thon et mélange-le') + ' avec la mayonnaise.', 'Mouille tes mains. Prends une poignée de riz, creuse le milieu, mets un peu de garniture, puis referme en triangle.', 'Entoure d\'une bande de nori et sers avec le concombre et la sauce soja.']; }, conseil: 'Mange-les le jour même, et garde-les au frigo en attendant.' },
-    { id: 'maki', emoji: '🍣', si: /riz.*(sushi|rond|japonais)|sushi/, cases: { p: ['Thon en boîte', 'Crevettes', 'Saumon', 'Poulet'], v: ['Concombre', 'Avocats'] }, avec: ['Riz', 'Algue nori', 'Vinaigre de riz'],
-      nom: function(c) { return 'Makis maison ' + au(c.p) + ' et ' + P(c.v)[1]; }, plus: ['200 g de riz à sushi', '3 c. à s. de vinaigre de riz', '1 c. à s. de sucre', '4 feuilles de nori', '2 c. à s. de sauce soja', '1 c. à s. d\'huile'], mot: 'Une activité à faire à deux. Tout est cuit, donc rien à craindre.', temps: function() { return 45; },
-      etapes: function(c) { return ['Rince le riz, fais-le cuire comme indiqué sur le paquet, puis mélange-le au vinaigre et au sucre. Laisse tiédir.', P(c.p)[3] || 'Égoutte bien le thon.', 'Coupe la garniture en bâtonnets. Étale une fine couche de riz sur chaque feuille de nori, en laissant 2 cm libres en haut.', 'Pose ' + P(c.p)[2] + ' et ' + (c.v === 'Avocats' ? 'l\'avocat' : 'le concombre') + ', roule bien serré et mouille le bord pour coller.', 'Coupe en 6 à 8 morceaux avec un couteau humide. Sers avec la sauce soja.']; }, conseil: 'Pas de natte en bambou ? Un torchon propre recouvert de film alimentaire fait l\'affaire.' },
+    { id: 'maki', emoji: '🍣', si: SUSHI, cases: { p: ['Saumon fumé', 'Thon en boîte', 'Surimi', 'Crevettes', 'Saumon', 'Poulet'], v: ['Concombre', 'Avocats'] }, avec: ['Riz', 'Algue nori', 'Vinaigre de riz'],
+      nom: function(c) { return 'Makis maison ' + au(c.p) + ' et ' + P(c.v)[1]; }, plus: ['200 g de riz à sushi', '3 c. à s. de vinaigre de riz', '1 c. à s. de sucre', '4 feuilles de nori', '2 c. à s. de sauce soja', '1 c. à s. d\'huile'], mot: 'Une activité à faire à deux. Aucun poisson cru à préparer.', temps: function() { return 45; },
+      etapes: function(c) { return ['Rince le riz, fais-le cuire comme indiqué sur le paquet, puis mélange-le au vinaigre et au sucre. Laisse tiédir.', prep(c.p), 'Coupe la garniture en bâtonnets. Étale une fine couche de riz sur chaque feuille de nori, en laissant 2 cm libres en haut.', 'Pose ' + P(c.p)[2] + ' et ' + (c.v === 'Avocats' ? 'l\'avocat' : 'le concombre') + ', roule bien serré et mouille le bord pour coller.', 'Coupe en 6 à 8 morceaux avec un couteau humide. Sers avec la sauce soja.']; }, conseil: 'Pas de natte en bambou ? Un torchon propre recouvert de film alimentaire fait l\'affaire.' },
     { id: 'rizaulait', emoji: '🍮', cat: 'snack', si: /riz.*(sushi|rond|japonais|dessert)|sushi/, cases: {}, avec: ['Riz', 'Lait'],
       nom: function() { return 'Riz au lait à la vanille'; }, plus: ['100 g de riz à sushi', '60 cl de lait', '50 g de sucre', '1 sachet de sucre vanillé'], mot: 'Le riz à sushi est parfait pour ça : il devient tout crémeux.', temps: function() { return 40; },
       etapes: function() { return ['Rince le riz. Fais chauffer le lait avec le sucre vanillé.', 'Verse le riz et laisse cuire 30 à 35 minutes à feu très doux, en remuant souvent.', 'Ajoute le sucre à la fin et mélange. Mange-le tiède ou froid.']; }, conseil: 'Garde-le au frigo et mange-le sous 2 jours.' }
@@ -145,7 +173,8 @@
     var p = coursesProduit(nom);
     if (!p) return null;
     var prep = Object.keys(floraPlacardCustom).some(function(c) { return /plats|desserts|boissons préparées/i.test(c) && floraPlacardCustom[c].indexOf(nom) >= 0; });
-    return prep && !p.pret ? null : net(p.nom);
+    if (prep && !p.pret) return null;
+    return p.nom === 'St Môret' ? 'Fromage frais' : net(p.nom);
   }
   function chezMoi() {
     var o = {};
@@ -156,9 +185,9 @@
   // Sans gluten, sans lactose, végétarien : étiquette posée seulement si aucun ingrédient ne pose question
   function etiquettes(L) {
     var t = coursesSansAccent(L.join(' | ')), T = [];
-    if (!/pates|semoule|udon|gnocchi|tortilla|pain|pate |sauce soja|saucisse|farine|mayonnaise/.test(t)) T.push('sg');
-    if (!/creme|emmental|mozza|feta|cheddar|lait(?! de coco)|beurre|saucisse|jambon|pate |pain|gnocchi|tortilla/.test(t)) T.push('sl');
-    if (!/poulet|dinde|boeuf|porc|saucisse|crevette|gambas|saumon|cabillaud|lardon|jambon|thon/.test(t)) T.push('vg');
+    if (!/pates|semoule|udon|gnocchi|tortilla|pain|pate |sauce soja|saucisse|farine|mayonnaise|surimi/.test(t)) T.push('sg');
+    if (!/creme|fromage|surimi|emmental|mozza|feta|cheddar|lait(?! de coco)|beurre|saucisse|jambon|pate |pain|gnocchi|tortilla/.test(t)) T.push('sl');
+    if (!/poulet|dinde|boeuf|porc|saucisse|crevette|gambas|surimi|saumon|cabillaud|lardon|jambon|thon/.test(t)) T.push('vg');
     return T;
   }
 
@@ -169,7 +198,7 @@
     n = Math.ceil(n / 5) * 5;
     var manque = L.filter(function(l) { return !aLaMaison(l, moi); });
     return { id: 0, cat: plat.cat || 'dejeuner', premium: false, emoji: plat.emoji, nom: nom, temps: n >= 60 ? '1 h' + (n > 60 ? ' ' + (n - 60) : '') : n + ' min', portion: plat.portion || '2 personnes', calories: 0, diff: 'Facile',
-      tags: etiquettes(L), benefices: plat.mot, ingredients: L, etapes: plat.etapes(c), conseil: plat.conseil || '', isMyRecipe: true, plat: plat.id, manque: manque, bases: L.filter(function(l) { return aLaMaison(l, moi) === 1; }) };
+      tags: etiquettes(L), benefices: plat.mot, ingredients: L, etapes: plat.etapes(c).filter(Boolean), conseil: plat.conseil || '', isMyRecipe: true, plat: plat.id, manque: manque, bases: L.filter(function(l) { return aLaMaison(l, moi) === 1; }) };
   }
   // 2 : au placard ; 1 : une base (sel, huile, sauce soja…) à vérifier ; 0 : à acheter
   function aLaMaison(ligne, moi) {
@@ -182,13 +211,15 @@
   // Toutes les idées possibles avec ce produit, les plus faisables d'abord
   function idees(produit) {
     var cle = reconnu(produit), moi = chezMoi(), s = coursesSansAccent(produit), R = [], vus = {};
+    // De quoi faire des sushis à la maison : le saumon, l'avocat ou les crevettes en donnent aussi
+    var sushis = Object.keys(placardItems).some(function(k) { return placardItems[k] && /riz.*(sushi|rond|japonais)|\bnori\b/.test(coursesSansAccent(k)); });
     if (!cle) return [];
     moi[cle] = true;
     PLATS.forEach(function(plat, rang) {
       var special = plat.si && plat.si.test(s), slot = '';
-      if (plat.si && !special) return;
+      Object.keys(plat.cases).forEach(function(k) { if (plat.cases[k].indexOf(cle) >= 0) slot = k; });
+      if (plat.si && !special && !(sushis && plat.cat !== 'snack' && (slot || plat.plus.some(function(l) { return coursesLire(l).some(function(p) { return net(p.nom) === cle && p.rayon !== 'base' && !COURSES_FONDS.test(cle) && cle !== 'Œufs' && cle !== 'Riz'; }); })))) return;
       if (!plat.si) {
-        Object.keys(plat.cases).forEach(function(k) { if (plat.cases[k].indexOf(cle) >= 0) slot = k; });
         if (!slot && plat.avec.indexOf(cle) < 0) return;
       }
       for (var v = 0; v < 4; v++) {
@@ -222,7 +253,7 @@
       return !vus[r.nom] && (r.ingredients || []).some(function(l) { return coursesLire(l).some(function(p) { return net(p.nom) === cle; }); });
     });
     if (!COURSES_FONDS.test(cle) && cle !== 'Sel' && cle !== 'Poivre') S = S.concat(deja);
-    return S.slice(0, 24);
+    return S.slice(0, 36);
   }
 
   // ---------- idées affichées ----------
@@ -277,7 +308,7 @@
   function garder(id) { // renvoie le vrai numéro dans « Mes recettes »
     var r = gardees[id];
     if (!r) return id;
-    var x = floraMyRecettes.filter(function(y) { return y.nom === r.nom; })[0];
+    var x = RECETTES.filter(function(y) { return y.nom === r.nom; })[0];
     if (x) return x.id;
     var n = { id: generateMyRecipeId(), isMyRecipe: true, createdAt: Date.now() };
     ['cat', 'premium', 'emoji', 'nom', 'temps', 'portion', 'calories', 'diff', 'tags', 'benefices', 'ingredients', 'etapes', 'conseil'].forEach(function(k) { n[k] = r[k]; });
@@ -305,7 +336,8 @@
       li.insertAdjacentHTML('beforeend', '<small class="id-etat' + (non || base ? '' : ' id-tout') + '">' + (non ? 'à acheter' : base ? 'à vérifier' : 'chez toi') + '</small>');
     });
     var a = z.querySelector('.recipe-actions');
-    if (a) a.insertAdjacentHTML('beforebegin', '<button type="button" class="btn-secondary full-width id-garder" data-idee="garder" data-id="' + id + '">Garder dans Mes recettes</button>');
+    // Déjà dans la bibliothèque de Flōra : rien à garder
+    if (a && !RECETTES.some(function(x) { return x.nom === r.nom; })) a.insertAdjacentHTML('beforebegin', '<button type="button" class="btn-secondary full-width id-garder" data-idee="garder" data-id="' + id + '">Garder dans Mes recettes</button>');
   };
 
   document.addEventListener('click', function(ev) {
