@@ -400,7 +400,31 @@
     261: R('bol', '#fbf6ea', 'riz crevette*4 mangue*4 avocat*2 edamame*7'),
     262: R('rangee', 0, 'maki*2', { z: 2.3, d: 'poulet*3 avocat*2 salade*2' }),
     263: R('rangee', 0, 'nigiri*5', { z: 1.5, d: 'concombre*3' }),
-    264: R('rangee', 0, 'maki*3', { z: 1.9, d: 'demioeuf*2 salade*2' })
+    264: R('rangee', 0, 'maki*3', { z: 1.9, d: 'demioeuf*2 salade*2' }),
+    265: R('soupe', '#7d3b2c', 'agneau*5 carotte*4 champignon*3 persil*6', { s: 0 }),
+    266: R('soupe', '#c9783a', 'agneau*4 carotte*8 persil*7', { s: 0 }),
+    267: R('soupe', '#b8402a', 'agneau*5 poivron*5 persil*6', { s: 0 }),
+    268: R('soupe', '#e9c988', 'agneau*3 carotte*4 poireau*3 pdt*3', { s: 0 }),
+    269: R('assiette', '#e8cfa0', 'nouilles agneau*4 champignon*5 persil*7', { z: 1.35 }),
+    270: R('soupe', '#c98232', 'agneau*5 carotte*4 basilic*2', { s: 0 }),
+    271: R('plat', '#a8652e', 'agneau*6 datte*4 amande*5'),
+    272: R('soupe', '#c2713a', 'agneau*4 carotte*4 pdt*3 petitpois*8', { s: 0 }),
+    273: R('soupe', '#c8642f', 'agneau*5 feuille*4 persil*5', { s: 0 }),
+    274: R('assiette', 0, 'pouletroti pdt*5 carotte*4 brin*2', { z: 1.45 }),
+    275: R('plat', '#f3cf72', 'viandehachee*4 petitpois*8 carotte*2'),
+    276: R('soupe', '#e07a35', 'poulet*6 basilic*2 persil*5', { s: 0 }),
+    277: R('soupe', '#b9702f', 'poulet*4 carotte*4 patatedouce*3 cacahuete*4', { s: 0 }),
+    278: R('plat', '#e0ae3e', 'poulet*5 citron*2 olive*6 persil*6'),
+    279: R('soupe', '#a9602f', 'poulet*5 champignon*5 persil*6', { s: 0 }),
+    280: R('soupe', '#dc6a3c', 'poulet*4 poivron*4 asperge*2 basilic*3', { s: 0 }),
+    281: R('soupe', '#c4472b', 'agneau*5 tomate*3 haricotrouge*6 persil*5', { s: 0 }),
+    282: R('soupe', '#f6e6b8', 'agneau*3 carotte*5 champignon*4 poireau*2', { s: 0 }),
+    283: R('tarte', '#dfa14f', 'poulet*3 poireau*4 persil*5'),
+    284: R('tarte', '#c98a45', 'viandehachee*6 champignon*4 carotte*2'),
+    285: R('tarte', '#f0c25a', 'rondtomate*8 basilic*2'),
+    286: R('tarte', '#f2d488', 'saumonfume*4 poireau*5 brin'),
+    287: R('tarte', '#fbf1d6', 'viandehachee*8 chipspomme*2 persil*4'),
+    288: R('tarte', '#f4dc93', 'courgette*7 feta*5 brin')
   };
 
   /* Recettes ajoutées plus tard (ou recettes perso) : composition devinée */

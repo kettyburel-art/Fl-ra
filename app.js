@@ -4700,7 +4700,8 @@ function renderRecettes() {
   // Une ancienne recette mise en favori reste visible dans les favoris
   const source = currentFavorisFilter ? RECETTES.concat(anciennesRecettes()) : RECETTES;
   let recettes = source.filter(r => {
-    if (currentCatFilter === 'sushi' ? !RECETTE_SUSHI.test(r.nom) : currentCatFilter && r.cat !== currentCatFilter) return false;
+    const famille = RECETTES_FAMILLES[currentCatFilter]; // sushis, plats mijotés, tartes : reconnus à leur nom
+    if (famille ? !famille.test(r.nom) : currentCatFilter && r.cat !== currentCatFilter) return false;
     if (currentFavorisFilter && !isFavori(r.id)) return false;
     if (search && !r.nom.toLowerCase().includes(search)) return false;
     // Filtre nutritionnel
@@ -5947,6 +5948,11 @@ function generateBrunchMenu() {
 
 // Détection du type d'ingrédient principal d'une recette
 var RECETTE_SUSHI = /sushi|maki|california|chirashi|nigiri|onigir|poke bowl/i;
+var RECETTES_FAMILLES = {
+  sushi: RECETTE_SUSHI,
+  mijote: /curry|colombo|tikka|butter chicken|dal |bourguignon|bœuf aux carottes|goulasch|pot-au-feu|stroganoff|tajine|navarin|souris d.agneau|mafé|chasseur|rougail|blanquette|basquaise|yassa|chili|couscous|mijot|saucisses-lentilles|porc au caramel/i,
+  tarte: /tarte(?!le|r|i)(?!ines)|tourte|quiche|pizza/i
+};
 function detectMainType(recette) {
   var allText = ((recette.ingredients || []).join(' ') + ' ' + (recette.nom || '')).toLowerCase();
   // Pas deux jours de sushis ni de pâtes d'affilée

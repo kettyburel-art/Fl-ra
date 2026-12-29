@@ -1543,5 +1543,640 @@ const RECETTES = [
       'Replie les quatre coins comme une enveloppe, emballe dans du film et laisse reposer 5 minutes. Coupe en deux.'
     ],
     conseil: 'Mange-les le jour même et garde-les au frigo en attendant.'
+  },
+  {
+    id: 265, cat: 'dejeuner', premium: false,
+    emoji: '🍷', nom: 'Bœuf bourguignon',
+    temps: '3 h', portion: '4 portions', diff: 'Facile, un peu long',
+    tags: ['sl'],
+    nutri: { fer: '++', proteines: '++' },
+    benefices: 'Le grand classique. Dix minutes de préparation par étape, puis la cocotte travaille seule.',
+    ingredients: [
+      '800 g de bœuf à braiser',
+      '150 g de lardons',
+      '4 carottes',
+      '2 oignons',
+      '250 g de champignons',
+      '2 gousses d\'ail',
+      '2 c. à s. de farine',
+      '50 cl de vin rouge',
+      '1 bouquet garni',
+      '2 c. à s. d\'huile d\'olive',
+      '800 g de pommes de terre'
+    ],
+    etapes: [
+      'Coupe la viande en gros cubes et fais-la dorer dans l\'huile, en plusieurs fois. Mets-la de côté.',
+      'Fais revenir les lardons, les oignons et les carottes en rondelles 8 minutes.',
+      'Remets la viande, saupoudre de farine et remue 2 minutes. Ajoute l\'ail, le vin, le bouquet garni et assez d\'eau pour couvrir.',
+      'Couvre et laisse mijoter 2 h à feu très doux. Ajoute les champignons et laisse cuire encore 30 minutes, jusqu\'à ce que la viande soit fondante.',
+      'Fais cuire les pommes de terre à l\'eau salée et sers avec la sauce.'
+    ],
+    conseil: 'Sans vin : remplace-le par de l\'eau, avec 2 c. à s. de concentré de tomate et un filet de vinaigre. Encore meilleur le lendemain. Mets les restes au frigo dans les 2 heures et mange-les sous 3 jours, ou congèle-les.'
+  },
+  {
+    id: 266, cat: 'diner', premium: false,
+    emoji: '🥕', nom: 'Bœuf aux carottes',
+    temps: '2 h 30', portion: '4 portions', diff: 'Facile, un peu long',
+    tags: ['sg', 'sl'],
+    nutri: { fer: '++', proteines: '++' },
+    benefices: 'Fondant, doux, et presque rien à surveiller.',
+    ingredients: [
+      '800 g de bœuf à braiser',
+      '1 kg de carottes',
+      '2 oignons',
+      '2 gousses d\'ail',
+      '2 c. à s. de concentré de tomate',
+      '1 bouquet garni',
+      '2 c. à s. d\'huile d\'olive'
+    ],
+    etapes: [
+      'Coupe la viande en gros cubes et fais-la dorer dans l\'huile, en plusieurs fois.',
+      'Ajoute les oignons émincés, 5 minutes, puis l\'ail et le concentré de tomate.',
+      'Couvre d\'eau, ajoute le bouquet garni et du sel. Laisse mijoter 1 h 15 à couvert, à feu très doux.',
+      'Ajoute les carottes en rondelles et laisse cuire encore 45 minutes, jusqu\'à ce que la viande soit fondante.'
+    ],
+    conseil: 'Encore meilleur le lendemain. Mets les restes au frigo dans les 2 heures et mange-les sous 3 jours, ou congèle-les.'
+  },
+  {
+    id: 267, cat: 'diner', premium: false,
+    emoji: '🌶️', nom: 'Goulasch de bœuf au paprika',
+    temps: '2 h 30', portion: '4 portions', diff: 'Facile, un peu long',
+    tags: [],
+    nutri: { fer: '++', proteines: '++' },
+    benefices: 'Une sauce rouge et douce, à saucer jusqu\'au bout.',
+    ingredients: [
+      '800 g de bœuf à braiser',
+      '3 oignons',
+      '2 poivrons rouges',
+      '2 c. à s. de paprika',
+      '400 g de tomates concassées',
+      '2 gousses d\'ail',
+      '2 c. à s. d\'huile d\'olive',
+      '4 c. à s. de crème fraîche',
+      '300 g de tagliatelles'
+    ],
+    etapes: [
+      'Coupe la viande en cubes et fais-la dorer dans l\'huile, en plusieurs fois. Mets-la de côté.',
+      'Fais fondre les oignons 10 minutes. Hors du feu, ajoute le paprika et l\'ail.',
+      'Remets la viande, ajoute les tomates et un grand verre d\'eau. Couvre et laisse mijoter 1 h 30.',
+      'Ajoute les poivrons en lamelles et laisse cuire encore 30 minutes, jusqu\'à ce que la viande soit fondante.',
+      'Sers avec les pâtes et une cuillère de crème.'
+    ],
+    conseil: 'Encore meilleur le lendemain. Mets les restes au frigo dans les 2 heures et mange-les sous 3 jours, ou congèle-les.'
+  },
+  {
+    id: 268, cat: 'dejeuner', premium: false,
+    emoji: '🍲', nom: 'Pot-au-feu',
+    temps: '3 h', portion: '4 portions', diff: 'Facile, un peu long',
+    tags: ['sg', 'sl'],
+    nutri: { fer: '++', proteines: '++' },
+    benefices: 'Un seul plat, une viande tendre, plein de légumes et un bouillon pour le soir.',
+    ingredients: [
+      '1 kg de bœuf à pot-au-feu',
+      '4 carottes',
+      '3 poireaux',
+      '3 navets',
+      '6 pommes de terre',
+      '1 oignon',
+      '1 bouquet garni',
+      '1 c. à s. de moutarde'
+    ],
+    etapes: [
+      'Mets la viande dans une grande casserole d\'eau froide salée. Porte doucement à ébullition et retire la mousse.',
+      'Ajoute l\'oignon et le bouquet garni, puis laisse frémir 2 h.',
+      'Ajoute les carottes, les navets et les poireaux en gros morceaux, 20 minutes, puis les pommes de terre, encore 25 minutes.',
+      'Sers la viande et les légumes avec un peu de bouillon et la moutarde.'
+    ],
+    conseil: 'Garde le bouillon pour une soupe aux vermicelles. Encore meilleur le lendemain. Mets les restes au frigo dans les 2 heures et mange-les sous 3 jours, ou congèle-les.'
+  },
+  {
+    id: 269, cat: 'dejeuner', premium: false,
+    emoji: '🍄', nom: 'Bœuf Stroganoff',
+    temps: '30 min', portion: '2 personnes', diff: 'Facile',
+    tags: [],
+    nutri: { fer: '++', proteines: '++' },
+    benefices: 'Le mijoté des jours pressés : crémeux et prêt en une demi-heure.',
+    ingredients: [
+      '300 g de rumsteck de bœuf',
+      '250 g de champignons',
+      '1 oignon',
+      '1 c. à c. de paprika',
+      '1 c. à s. de moutarde',
+      '15 cl de crème fraîche',
+      '20 g de beurre',
+      '1 c. à s. d\'huile',
+      '200 g de tagliatelles'
+    ],
+    etapes: [
+      'Fais cuire les pâtes.',
+      'Coupe le bœuf en fines lamelles et saisis-le 3 minutes à feu vif dans l\'huile. Mets-le de côté.',
+      'Fais fondre l\'oignon dans le beurre, ajoute les champignons et fais cuire 8 minutes.',
+      'Ajoute le paprika, la moutarde et la crème. Remets la viande 2 minutes, sans faire bouillir, et sers avec les pâtes.'
+    ]
+  },
+  {
+    id: 270, cat: 'diner', premium: false,
+    emoji: '🍛', nom: 'Curry de bœuf coco',
+    temps: '2 h', portion: '4 portions', diff: 'Facile, un peu long',
+    tags: ['sg', 'sl'],
+    nutri: { fer: '++', proteines: '++' },
+    benefices: 'Une viande qui fond dans une sauce coco bien parfumée.',
+    ingredients: [
+      '800 g de bœuf à braiser',
+      '400 ml de lait de coco',
+      '2 c. à s. de curry en poudre',
+      '2 oignons',
+      '2 gousses d\'ail',
+      '1 cm de gingembre frais',
+      '2 c. à s. de concentré de tomate',
+      '3 carottes',
+      '2 c. à s. d\'huile d\'olive',
+      '300 g de riz'
+    ],
+    etapes: [
+      'Coupe la viande en cubes et fais-la dorer dans l\'huile, en plusieurs fois. Mets-la de côté.',
+      'Fais revenir les oignons 8 minutes. Ajoute l\'ail, le gingembre râpé et le curry, puis remue 1 minute.',
+      'Remets la viande. Ajoute le lait de coco, le concentré de tomate et un verre d\'eau, puis sale.',
+      'Couvre et laisse mijoter 1 h à feu doux. Ajoute les carottes en rondelles et laisse cuire encore 40 minutes, jusqu\'à ce que la viande soit fondante.',
+      'Sers avec le riz.'
+    ],
+    conseil: 'Encore meilleur le lendemain. Mets les restes au frigo dans les 2 heures et mange-les sous 3 jours, ou congèle-les.'
+  },
+  {
+    id: 271, cat: 'diner', premium: false,
+    emoji: '🥘', nom: 'Tajine d\'agneau aux pruneaux',
+    temps: '2 h', portion: '4 portions', diff: 'Facile, un peu long',
+    tags: ['sl'],
+    nutri: { fer: '++', proteines: '++' },
+    benefices: 'Sucré-salé, avec une viande qui se détache toute seule.',
+    ingredients: [
+      '800 g d\'épaule d\'agneau',
+      '2 oignons',
+      '200 g de pruneaux',
+      '2 c. à s. de miel',
+      '1 c. à c. de cannelle',
+      '1 c. à c. de gingembre en poudre',
+      '1 c. à c. de curcuma',
+      '50 g d\'amandes',
+      '2 c. à s. d\'huile d\'olive',
+      '300 g de semoule'
+    ],
+    etapes: [
+      'Coupe l\'agneau en gros morceaux et fais-le dorer dans l\'huile avec les oignons.',
+      'Ajoute les épices et du sel, remue 1 minute, puis verse de l\'eau à mi-hauteur.',
+      'Couvre et laisse mijoter 1 h 15 à feu doux.',
+      'Ajoute les pruneaux et le miel. Laisse cuire encore 25 minutes, jusqu\'à ce que la viande soit fondante.',
+      'Fais dorer les amandes à sec, parsème et sers avec la semoule.'
+    ],
+    conseil: 'Encore meilleur le lendemain. Mets les restes au frigo dans les 2 heures et mange-les sous 3 jours, ou congèle-les.'
+  },
+  {
+    id: 272, cat: 'dejeuner', premium: false,
+    emoji: '🍲', nom: 'Navarin d\'agneau',
+    temps: '2 h', portion: '4 portions', diff: 'Facile, un peu long',
+    tags: ['sl'],
+    nutri: { fer: '++', proteines: '++' },
+    benefices: 'Un ragoût de légumes et d\'agneau, complet dans une seule cocotte.',
+    ingredients: [
+      '800 g d\'épaule d\'agneau',
+      '4 carottes',
+      '3 navets',
+      '6 pommes de terre',
+      '150 g de petits pois surgelés',
+      '2 oignons',
+      '2 gousses d\'ail',
+      '2 c. à s. de concentré de tomate',
+      '2 c. à s. de farine',
+      '1 bouquet garni',
+      '2 c. à s. d\'huile d\'olive'
+    ],
+    etapes: [
+      'Coupe l\'agneau en morceaux et fais-le dorer dans l\'huile avec les oignons.',
+      'Saupoudre de farine et remue 2 minutes. Ajoute l\'ail, le concentré de tomate, le bouquet garni, du sel et de l\'eau pour couvrir.',
+      'Couvre et laisse mijoter 45 minutes.',
+      'Ajoute les carottes, les navets et les pommes de terre en morceaux, encore 40 minutes.',
+      'Ajoute les petits pois et laisse cuire 10 minutes.'
+    ],
+    conseil: 'Encore meilleur le lendemain. Mets les restes au frigo dans les 2 heures et mange-les sous 3 jours, ou congèle-les.'
+  },
+  {
+    id: 273, cat: 'diner', premium: false,
+    emoji: '🍛', nom: 'Curry d\'agneau doux',
+    temps: '1 h 45', portion: '4 portions', diff: 'Facile, un peu long',
+    tags: ['sg'],
+    nutri: { fer: '++', proteines: '++' },
+    benefices: 'Doux et crémeux, sans piquant. Libre à chacun d\'ajouter du piment.',
+    ingredients: [
+      '800 g d\'épaule d\'agneau',
+      '2 oignons',
+      '2 gousses d\'ail',
+      '1 cm de gingembre frais',
+      '2 c. à s. de garam masala',
+      '400 g de tomates concassées',
+      '1 yaourt nature',
+      '3 poignées d\'épinards',
+      '2 c. à s. d\'huile d\'olive',
+      '300 g de riz'
+    ],
+    etapes: [
+      'Coupe l\'agneau en morceaux et fais-le dorer dans l\'huile. Mets-le de côté.',
+      'Fais fondre les oignons 10 minutes, puis ajoute l\'ail, le gingembre râpé et les épices, 1 minute.',
+      'Remets la viande, ajoute les tomates, du sel et un verre d\'eau. Couvre et laisse mijoter 1 h 15, jusqu\'à ce qu\'elle soit fondante.',
+      'Ajoute les épinards 3 minutes. Hors du feu, mélange le yaourt à la sauce et sers avec le riz.'
+    ],
+    conseil: 'Encore meilleur le lendemain. Mets les restes au frigo dans les 2 heures et mange-les sous 3 jours, ou congèle-les.'
+  },
+  {
+    id: 274, cat: 'diner', premium: false,
+    emoji: '🍖', nom: 'Souris d\'agneau au miel et au thym',
+    temps: '3 h', portion: '2 personnes', diff: 'Facile, un peu long',
+    tags: ['sg', 'sl'],
+    nutri: { fer: '++', proteines: '++' },
+    benefices: 'Le plat du dimanche : 10 minutes de travail, puis le four fait tout.',
+    ingredients: [
+      '2 souris d\'agneau',
+      '2 c. à s. de miel',
+      '1 c. à s. de thym',
+      '4 gousses d\'ail',
+      '1 oignon',
+      '3 carottes',
+      '500 g de pommes de terre',
+      '2 c. à s. d\'huile d\'olive'
+    ],
+    etapes: [
+      'Préchauffe le four à 160 °C. Fais dorer les souris dans l\'huile, sur toutes les faces.',
+      'Mets-les dans un plat avec l\'oignon, l\'ail, le thym, le miel, du sel et deux verres d\'eau. Couvre bien.',
+      'Enfourne 1 h 30.',
+      'Ajoute les carottes et les pommes de terre en morceaux, couvre et remets 1 h. La viande doit se détacher de l\'os.',
+      'Découvre les 10 dernières minutes et arrose de jus.'
+    ]
+  },
+  {
+    id: 275, cat: 'diner', premium: false,
+    emoji: '🥧', nom: 'Parmentier d\'agneau',
+    temps: '1 h', portion: '4 portions', diff: 'Facile, un peu long',
+    tags: ['sg'],
+    nutri: { fer: '++', proteines: '++' },
+    benefices: 'Le cousin anglais du hachis, avec des petits pois.',
+    ingredients: [
+      '500 g d\'agneau haché',
+      '1 kg de pommes de terre',
+      '1 oignon',
+      '2 carottes',
+      '150 g de petits pois surgelés',
+      '2 c. à s. de concentré de tomate',
+      '1 c. à c. de thym',
+      '15 cl de lait',
+      '30 g de beurre',
+      '60 g de cheddar râpé',
+      '1 c. à s. d\'huile'
+    ],
+    etapes: [
+      'Fais cuire les pommes de terre 20 minutes à l\'eau salée, puis écrase-les avec le lait et le beurre.',
+      'Fais revenir l\'oignon et les carottes en petits dés dans l\'huile, puis la viande jusqu\'à ce qu\'elle soit bien cuite.',
+      'Ajoute les petits pois, le concentré, le thym et un petit verre d\'eau. Laisse mijoter 10 minutes.',
+      'Mets la viande dans un plat, la purée par-dessus, puis le cheddar. Enfourne 15 minutes à 200 °C.'
+    ]
+  },
+  {
+    id: 276, cat: 'diner', premium: false,
+    emoji: '🍛', nom: 'Butter chicken',
+    temps: '45 min', portion: '4 portions', diff: 'Facile',
+    tags: ['sg'],
+    nutri: { proteines: '++' },
+    benefices: 'Le curry indien crémeux que tout le monde aime.',
+    ingredients: [
+      '800 g de hauts de cuisse de poulet désossés',
+      '1 yaourt nature',
+      '2 c. à s. de garam masala',
+      '1 c. à c. de paprika',
+      '1 oignon',
+      '2 gousses d\'ail',
+      '1 cm de gingembre frais',
+      '400 g de coulis de tomate',
+      '15 cl de crème liquide',
+      '40 g de beurre',
+      '300 g de riz'
+    ],
+    etapes: [
+      'Coupe le poulet en morceaux et mélange-le au yaourt, au paprika et à la moitié du garam masala.',
+      'Fais fondre l\'oignon dans le beurre. Ajoute l\'ail, le gingembre râpé et le reste des épices, 1 minute.',
+      'Ajoute le poulet et fais-le dorer 8 minutes.',
+      'Verse le coulis, sale et laisse mijoter 20 minutes, jusqu\'à ce que le poulet ne soit plus rose au centre.',
+      'Ajoute la crème, réchauffe 2 minutes et sers avec le riz.'
+    ],
+    conseil: 'Encore meilleur le lendemain. Mets les restes au frigo dans les 2 heures et mange-les sous 3 jours, ou congèle-les.'
+  },
+  {
+    id: 277, cat: 'diner', premium: false,
+    emoji: '🥜', nom: 'Mafé de poulet',
+    temps: '1 h', portion: '4 portions', diff: 'Facile, un peu long',
+    tags: ['sg', 'sl'],
+    nutri: { proteines: '++' },
+    benefices: 'Une sauce cacahuète onctueuse et des légumes qui mijotent dedans.',
+    ingredients: [
+      '8 hauts de cuisse de poulet',
+      '5 c. à s. de beurre de cacahuète',
+      '3 c. à s. de concentré de tomate',
+      '2 oignons',
+      '2 gousses d\'ail',
+      '3 carottes',
+      '1 patate douce',
+      '2 c. à s. d\'huile d\'olive',
+      '300 g de riz'
+    ],
+    etapes: [
+      'Fais dorer le poulet dans l\'huile, 5 minutes de chaque côté. Mets-le de côté.',
+      'Fais revenir les oignons, l\'ail et le concentré de tomate 5 minutes.',
+      'Mélange le beurre de cacahuète avec 60 cl d\'eau chaude et verse. Remets le poulet, ajoute les carottes et la patate douce en morceaux, puis sale.',
+      'Laisse mijoter 40 minutes à feu doux, en remuant de temps en temps.',
+      'Vérifie que le poulet est cuit jusqu\'à l\'os et sers avec le riz.'
+    ],
+    conseil: 'Attention si un invité est allergique aux cacahuètes. Encore meilleur le lendemain. Mets les restes au frigo dans les 2 heures et mange-les sous 3 jours, ou congèle-les.'
+  },
+  {
+    id: 278, cat: 'diner', premium: false,
+    emoji: '🍋', nom: 'Tajine de poulet citron-olives',
+    temps: '1 h 10', portion: '4 portions', diff: 'Facile, un peu long',
+    tags: ['sl'],
+    nutri: { proteines: '++' },
+    benefices: 'Du citron, des olives et des oignons fondants.',
+    ingredients: [
+      '8 hauts de cuisse de poulet',
+      '2 citrons confits',
+      '20 olives vertes',
+      '3 oignons',
+      '2 gousses d\'ail',
+      '1 c. à c. de curcuma',
+      '1 c. à c. de gingembre en poudre',
+      '1/2 bouquet de coriandre',
+      '2 c. à s. d\'huile d\'olive',
+      '300 g de semoule'
+    ],
+    etapes: [
+      'Fais dorer le poulet dans l\'huile, 5 minutes de chaque côté. Mets-le de côté.',
+      'Fais fondre les oignons 10 minutes, puis ajoute l\'ail et les épices.',
+      'Remets le poulet, ajoute deux verres d\'eau et laisse mijoter 30 minutes à couvert.',
+      'Ajoute les olives et l\'écorce des citrons confits en lanières, encore 15 minutes. Goûte avant de saler.',
+      'Vérifie que le poulet est cuit jusqu\'à l\'os. Ajoute la coriandre et sers avec la semoule.'
+    ],
+    conseil: 'Encore meilleur le lendemain. Mets les restes au frigo dans les 2 heures et mange-les sous 3 jours, ou congèle-les.'
+  },
+  {
+    id: 279, cat: 'dejeuner', premium: false,
+    emoji: '🍗', nom: 'Poulet chasseur',
+    temps: '1 h', portion: '4 portions', diff: 'Facile, un peu long',
+    tags: ['sl'],
+    nutri: { proteines: '++' },
+    benefices: 'Poulet, champignons et tomate, comme chez grand-mère.',
+    ingredients: [
+      '8 hauts de cuisse de poulet',
+      '300 g de champignons',
+      '2 échalotes',
+      '2 c. à s. de concentré de tomate',
+      '1 c. à s. de farine',
+      '15 cl de vin blanc',
+      '1 c. à c. de thym',
+      '2 c. à s. d\'huile d\'olive',
+      '800 g de pommes de terre'
+    ],
+    etapes: [
+      'Fais dorer le poulet dans l\'huile, 5 minutes de chaque côté. Mets-le de côté.',
+      'Fais revenir les échalotes et les champignons 8 minutes. Ajoute la farine et remue 1 minute.',
+      'Ajoute le vin, le concentré de tomate, le thym, du sel et deux verres d\'eau.',
+      'Remets le poulet et laisse mijoter 35 minutes. Vérifie qu\'il est cuit jusqu\'à l\'os.',
+      'Sers avec les pommes de terre cuites à l\'eau.'
+    ],
+    conseil: 'Sans vin : mets de l\'eau et un peu de citron. Encore meilleur le lendemain. Mets les restes au frigo dans les 2 heures et mange-les sous 3 jours, ou congèle-les.'
+  },
+  {
+    id: 280, cat: 'dejeuner', premium: false,
+    emoji: '🍛', nom: 'Curry rouge thaï au poulet',
+    temps: '30 min', portion: '2 personnes', diff: 'Facile',
+    tags: ['sg', 'sl'],
+    nutri: { proteines: '++' },
+    benefices: 'Parfumé, un peu relevé, prêt en une demi-heure.',
+    ingredients: [
+      '2 blancs de poulet',
+      '200 ml de lait de coco',
+      '1 c. à s. de pâte de curry rouge',
+      '1 poivron rouge',
+      '150 g de haricots verts surgelés',
+      '1 c. à s. de sauce nuoc-mâm',
+      '1/2 citron vert',
+      '1 c. à s. d\'huile',
+      '150 g de riz'
+    ],
+    etapes: [
+      'Lance le riz. Coupe le poulet en morceaux et fais-le dorer 6 minutes dans l\'huile.',
+      'Ajoute la pâte de curry et remue 1 minute, puis verse le lait de coco et un demi-verre d\'eau.',
+      'Ajoute le poivron en lamelles et les haricots verts. Laisse mijoter 12 minutes.',
+      'Vérifie que le poulet n\'est plus rose au centre. Ajoute le nuoc-mâm et le citron vert, puis sers avec le riz.'
+    ],
+    conseil: 'La pâte de curry peut être forte : commence par une petite cuillère.'
+  },
+  {
+    id: 281, cat: 'diner', premium: false,
+    emoji: '🌭', nom: 'Rougail saucisses',
+    temps: '50 min', portion: '4 portions', diff: 'Facile',
+    tags: ['sl'],
+    nutri: { proteines: '++' },
+    benefices: 'Le plat réunionnais simple et généreux.',
+    ingredients: [
+      '6 saucisses de Toulouse',
+      '400 g de tomates concassées',
+      '3 oignons',
+      '2 gousses d\'ail',
+      '1 cm de gingembre frais',
+      '1 c. à c. de curcuma',
+      '1 c. à c. de thym',
+      '1 pincée de piment',
+      '1 c. à s. d\'huile',
+      '1 boîte de haricots rouges',
+      '300 g de riz'
+    ],
+    etapes: [
+      'Pique les saucisses et fais-les cuire 10 minutes dans l\'eau bouillante. Égoutte et coupe-les en morceaux.',
+      'Fais-les dorer dans l\'huile avec les oignons, 8 minutes.',
+      'Ajoute l\'ail, le gingembre râpé, le curcuma, le thym et le piment, puis les tomates.',
+      'Laisse mijoter 20 minutes, jusqu\'à ce que les saucisses soient cuites à cœur.',
+      'Sers avec le riz et les haricots rouges réchauffés.'
+    ],
+    conseil: 'Encore meilleur le lendemain. Mets les restes au frigo dans les 2 heures et mange-les sous 3 jours, ou congèle-les.'
+  },
+  {
+    id: 282, cat: 'dejeuner', premium: false,
+    emoji: '🍲', nom: 'Blanquette de veau',
+    temps: '2 h', portion: '4 portions', diff: 'Facile, un peu long',
+    tags: [],
+    nutri: { proteines: '++' },
+    benefices: 'La vraie, toute douce, avec sa sauce crème-citron.',
+    ingredients: [
+      '800 g de veau à blanquette',
+      '4 carottes',
+      '2 poireaux',
+      '250 g de champignons',
+      '1 oignon',
+      '1 bouquet garni',
+      '40 g de beurre',
+      '40 g de farine',
+      '15 cl de crème fraîche',
+      '1/2 citron',
+      '300 g de riz'
+    ],
+    etapes: [
+      'Mets la viande dans une casserole d\'eau froide salée. Porte à ébullition et retire la mousse.',
+      'Ajoute l\'oignon, les carottes et les poireaux en morceaux et le bouquet garni. Laisse frémir 1 h 15.',
+      'Ajoute les champignons et laisse cuire 15 minutes. Garde 60 cl de bouillon.',
+      'Fais fondre le beurre, ajoute la farine, puis le bouillon petit à petit en fouettant. Laisse épaissir 5 minutes.',
+      'Ajoute la crème et le citron, remets la viande et les légumes, réchauffe doucement et sers avec le riz.'
+    ],
+    conseil: 'Encore meilleur le lendemain. Mets les restes au frigo dans les 2 heures et mange-les sous 3 jours, ou congèle-les.'
+  },
+  {
+    id: 283, cat: 'diner', premium: false,
+    emoji: '🥧', nom: 'Tourte au poulet et poireaux',
+    temps: '1 h 05', portion: '4 portions', diff: 'Facile, un peu long',
+    tags: [],
+    nutri: { proteines: '++' },
+    benefices: 'Une croûte dorée, un cœur crémeux.',
+    ingredients: [
+      '2 pâtes feuilletées',
+      '500 g de blancs de poulet',
+      '3 poireaux',
+      '20 cl de crème fraîche',
+      '1 c. à s. de moutarde',
+      '30 g de beurre',
+      '1 œuf',
+      '1/2 salade verte'
+    ],
+    etapes: [
+      'Fais fondre les poireaux émincés 12 minutes dans le beurre.',
+      'Ajoute le poulet en petits dés et fais cuire 8 minutes, jusqu\'à ce qu\'il ne soit plus rose au centre.',
+      'Ajoute la crème, la moutarde, du sel et du poivre. Laisse réduire 3 minutes, puis tiédir.',
+      'Mets une pâte dans un moule, ajoute la garniture et couvre avec l\'autre pâte. Soude les bords, dore à l\'œuf et fais un petit trou au milieu.',
+      'Enfourne 35 minutes à 190 °C et sers avec la salade.'
+    ],
+    conseil: 'Avec un reste de poulet rôti, c\'est encore plus rapide.'
+  },
+  {
+    id: 284, cat: 'diner', premium: false,
+    emoji: '🥧', nom: 'Tourte au bœuf et aux champignons',
+    temps: '1 h 10', portion: '4 portions', diff: 'Facile, un peu long',
+    tags: [],
+    nutri: { fer: '++', proteines: '++' },
+    benefices: 'Consistante et réconfortante, parfaite quand il fait froid.',
+    ingredients: [
+      '2 pâtes brisées',
+      '500 g de bœuf haché',
+      '250 g de champignons',
+      '1 oignon',
+      '2 carottes',
+      '2 c. à s. de concentré de tomate',
+      '1 c. à s. de farine',
+      '1 c. à c. de thym',
+      '1 c. à s. d\'huile',
+      '1 œuf',
+      '1/2 salade verte'
+    ],
+    etapes: [
+      'Fais revenir l\'oignon et les carottes en petits dés 6 minutes dans l\'huile. Ajoute les champignons, 5 minutes.',
+      'Ajoute la viande et fais-la bien cuire. Ajoute la farine, le concentré, le thym et un petit verre d\'eau, puis laisse épaissir.',
+      'Laisse tiédir. Mets une pâte dans un moule, ajoute la garniture et couvre avec l\'autre pâte.',
+      'Soude les bords, dore à l\'œuf et fais un petit trou au milieu.',
+      'Enfourne 40 minutes à 190 °C et sers avec la salade.'
+    ],
+    conseil: 'Elle se congèle déjà cuite, en parts.'
+  },
+  {
+    id: 285, cat: 'dejeuner', premium: false,
+    emoji: '🍅', nom: 'Tarte à la tomate et à la moutarde',
+    temps: '45 min', portion: '4 portions', diff: 'Facile',
+    tags: ['vg'],
+    benefices: 'Quatre ingrédients ou presque, et toujours du succès.',
+    ingredients: [
+      '1 pâte brisée',
+      '5 tomates',
+      '2 c. à s. de moutarde',
+      '100 g d\'emmental râpé',
+      '1 c. à c. d\'origan',
+      '1 c. à s. d\'huile d\'olive',
+      '1/2 salade verte'
+    ],
+    etapes: [
+      'Préchauffe le four à 200 °C. Coupe les tomates en rondelles, sale-les et laisse-les égoutter 10 minutes.',
+      'Mets la pâte dans un moule, étale la moutarde et ajoute le fromage.',
+      'Dispose les tomates, l\'origan et l\'huile.',
+      'Enfourne 30 minutes et sers avec la salade.'
+    ]
+  },
+  {
+    id: 286, cat: 'dejeuner', premium: false,
+    emoji: '🐟', nom: 'Tarte saumon-poireaux',
+    temps: '55 min', portion: '4 portions', diff: 'Facile',
+    tags: [],
+    nutri: { omega3: '++', proteines: '++' },
+    benefices: 'Douce et crémeuse, bonne chaude ou froide.',
+    ingredients: [
+      '1 pâte brisée',
+      '300 g de saumon',
+      '3 poireaux',
+      '3 œufs',
+      '20 cl de crème liquide',
+      '20 g de beurre',
+      '1/2 salade verte'
+    ],
+    etapes: [
+      'Préchauffe le four à 180 °C. Mets la pâte dans un moule et pique le fond.',
+      'Fais fondre les poireaux émincés 12 minutes dans le beurre.',
+      'Répartis les poireaux et le saumon en dés sur la pâte.',
+      'Bats les œufs et la crème, sale, poivre et verse dessus.',
+      'Enfourne 35 minutes, jusqu\'à ce que la tarte soit bien prise. Sers avec la salade.'
+    ]
+  },
+  {
+    id: 287, cat: 'diner', premium: false,
+    emoji: '🥓', nom: 'Tarte flambée',
+    temps: '25 min', portion: '2 personnes', diff: 'Facile',
+    tags: [],
+    benefices: 'Fine, croustillante, comme en Alsace.',
+    ingredients: [
+      '1 pâte à pizza',
+      '15 cl de crème fraîche',
+      '100 g de fromage blanc',
+      '150 g de lardons',
+      '2 oignons',
+      '1/2 salade verte'
+    ],
+    etapes: [
+      'Préchauffe le four à 240 °C. Étale la pâte le plus finement possible sur une plaque.',
+      'Mélange la crème et le fromage blanc, poivre et étale sur la pâte.',
+      'Ajoute les oignons en très fines lamelles et les lardons.',
+      'Enfourne 12 à 15 minutes, jusqu\'à ce que les bords soient bien dorés et les lardons cuits. Sers avec la salade.'
+    ]
+  },
+  {
+    id: 288, cat: 'dejeuner', premium: false,
+    emoji: '🐐', nom: 'Tarte chèvre, courgettes et miel',
+    temps: '50 min', portion: '4 portions', diff: 'Facile',
+    tags: ['vg'],
+    benefices: 'Un peu sucrée, un peu salée.',
+    ingredients: [
+      '1 pâte feuilletée',
+      '3 courgettes',
+      '150 g de fromage de chèvre',
+      '3 œufs',
+      '20 cl de crème liquide',
+      '1 c. à s. de miel',
+      '1 c. à s. d\'huile d\'olive',
+      '1/2 salade verte'
+    ],
+    etapes: [
+      'Préchauffe le four à 180 °C. Mets la pâte dans un moule et pique le fond.',
+      'Fais revenir les courgettes en rondelles 10 minutes dans l\'huile, puis égoutte-les.',
+      'Bats les œufs et la crème, sale et poivre.',
+      'Répartis les courgettes et le chèvre en rondelles sur la pâte, verse la crème et ajoute le miel.',
+      'Enfourne 35 minutes et sers avec la salade.'
+    ]
   }
 ];
