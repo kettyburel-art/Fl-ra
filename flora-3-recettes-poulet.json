@@ -1,0 +1,116 @@
+{
+  "_meta": {
+    "app": "Flora",
+    "version": "1.2",
+    "schema": 1,
+    "mode": "completer",
+    "exportedAt": "2026-12-29T04:35:38.686Z"
+  },
+  "data": {
+    "flora_my_recettes": [
+      {
+        "id": 100621,
+        "cat": "dejeuner",
+        "premium": false,
+        "emoji": "🍗",
+        "nom": "Hauts de cuisse teriyaki, riz et brocoli",
+        "temps": "20 min",
+        "portion": "3 à 4 portions",
+        "calories": 0,
+        "diff": "Facile",
+        "tags": [
+          "sl"
+        ],
+        "benefices": "Laqué, sucré-salé, prêt en 20 minutes.",
+        "ingredients": [
+          "600 g de hauts de cuisse de poulet désossés",
+          "6 c. à s. de sauce soja",
+          "3 c. à s. de miel",
+          "2 gousses d'ail",
+          "1 c. à s. d'huile",
+          "250 g de riz",
+          "1 brocoli"
+        ],
+        "etapes": [
+          "Lance le riz et fais cuire le brocoli 6 minutes à la vapeur ou à l'eau.",
+          "Coupe le poulet en morceaux et fais-le dorer 10 à 12 minutes dans l'huile.",
+          "Ajoute la sauce soja, le miel et l'ail. Laisse réduire 3 minutes, jusqu'à ce que ça brille.",
+          "Vérifie que le poulet n'est plus rose au centre et sers avec le riz et le brocoli."
+        ],
+        "conseil": "Mets les restes au frigo dans les 2 heures et mange-les sous 3 jours.",
+        "isMyRecipe": true,
+        "createdAt": 1798518938681
+      },
+      {
+        "id": 100622,
+        "cat": "dejeuner",
+        "premium": false,
+        "emoji": "🥙",
+        "nom": "Kebab maison aux hauts de cuisse",
+        "temps": "35 min",
+        "portion": "3 à 4 portions",
+        "calories": 0,
+        "diff": "Facile",
+        "tags": [],
+        "benefices": "Le four fait le travail, la sauce blanche se prépare pendant ce temps.",
+        "ingredients": [
+          "700 g de hauts de cuisse de poulet désossés",
+          "2 c. à s. d'huile d'olive",
+          "2 c. à c. de cumin",
+          "2 c. à c. de paprika",
+          "1 citron",
+          "2 yaourts nature",
+          "1 gousse d'ail",
+          "4 pains pita",
+          "2 tomates",
+          "1/2 salade verte",
+          "1 oignon rouge"
+        ],
+        "etapes": [
+          "Préchauffe le four à 210 °C. Mélange le poulet entier avec l'huile, les épices, du sel et la moitié du citron.",
+          "Enfourne 25 à 30 minutes. Vérifie qu'il n'est plus rose au centre, puis coupe-le en lamelles.",
+          "Pour la sauce blanche, mélange les yaourts, l'ail écrasé, le reste du citron et du sel.",
+          "Réchauffe les pitas et garnis-les avec le poulet, les crudités et la sauce."
+        ],
+        "conseil": "Pour le lendemain, réchauffe bien le poulet et garnis les pains au dernier moment. Mets les restes au frigo dans les 2 heures et mange-les sous 3 jours.",
+        "isMyRecipe": true,
+        "createdAt": 1798518938682
+      },
+      {
+        "id": 100623,
+        "cat": "dejeuner",
+        "premium": false,
+        "emoji": "🍲",
+        "nom": "Basquaise de hauts de cuisse",
+        "temps": "45 min",
+        "portion": "3 à 4 portions",
+        "calories": 0,
+        "diff": "Facile",
+        "tags": [
+          "sg",
+          "sl"
+        ],
+        "benefices": "Mijoté dans les poivrons et la tomate. Se congèle très bien.",
+        "ingredients": [
+          "700 g de hauts de cuisse de poulet désossés",
+          "3 poivrons",
+          "2 oignons",
+          "800 g de tomates concassées",
+          "3 gousses d'ail",
+          "1 c. à c. de thym",
+          "1 c. à s. d'huile d'olive",
+          "250 g de riz"
+        ],
+        "etapes": [
+          "Fais dorer le poulet 8 minutes dans l'huile, puis mets-le de côté.",
+          "Fais revenir les oignons et les poivrons en lamelles 8 minutes.",
+          "Ajoute les tomates, l'ail, le thym, du sel et le poulet. Laisse mijoter 25 minutes à couvert.",
+          "Vérifie que le poulet n'est plus rose au centre et sers avec le riz."
+        ],
+        "conseil": "Pour la congeler, laisse-la refroidir et mets-la au congélateur sans le riz. Mets les restes au frigo dans les 2 heures et mange-les sous 3 jours.",
+        "isMyRecipe": true,
+        "createdAt": 1798518938683
+      }
+    ]
+  }
+}
