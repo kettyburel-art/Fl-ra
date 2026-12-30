@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="flora-placard.css" />
 <link rel="stylesheet" href="flora-repas.css" />
 <link rel="stylesheet" href="flora-boutons.css" />
+<link rel="stylesheet" href="flora-quotidien.css" />
 </head>
 <body>
 
@@ -164,6 +165,9 @@
         <div id="fl-plat" class="fl-plat hidden"></div>
       </div>
 
+      <!-- Mon quotidien : une seule mission (flora-quotidien.js) -->
+      <section id="fl-quotidien" class="fl-rubrique"></section>
+
       <!-- Repas du jour (renderTodayMeals) -->
       <section id="today-meals-block" class="today-meals-block">
         <h2 id="fl-repas-titre">Les repas du jour</h2>
@@ -200,6 +204,21 @@
         <p id="conseil-text"></p>
         <div class="fl-liens"><button type="button" onclick="nextConseil()">Lire un autre conseil</button></div>
       </section>
+    </section>
+
+    <!-- ============== MON QUOTIDIEN (flora-quotidien.js) ============== -->
+    <section id="page-quotidien" class="page hidden">
+      <div class="page-header-inner">
+        <button class="back-btn" onclick="showPage('accueil')" aria-label="Retour">←</button>
+        <h2>Mon quotidien</h2>
+      </div>
+      <div class="journal-tabs">
+        <button type="button" class="jtab active" data-q-onglet="maintenant">Maintenant</button>
+        <button type="button" class="jtab" data-q-onglet="journee">Ma journée</button>
+        <button type="button" class="jtab" data-q-onglet="idees">Mes idées</button>
+      </div>
+      <div id="quotidien-etat" class="q-etat q-vide" role="status"></div>
+      <div id="quotidien-corps"></div>
     </section>
 
     <!-- ============== JOURNAL ============== -->
@@ -1014,6 +1033,7 @@
 <script src="flora-journal.js"></script>
 <script src="flora-placard.js"></script>
 <script src="flora-ghibli-anim.js"></script>
+<script src="flora-quotidien.js"></script>
 <script src="flora-accueil.js"></script>
 <script src="flora-repas.js"></script>
 <script src="flora-boutons.js"></script>

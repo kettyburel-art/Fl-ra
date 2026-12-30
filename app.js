@@ -2913,6 +2913,7 @@ function showPage(page) {
   // Wrapper try/catch pour éviter qu'une erreur d'init plante toute la nav
   try {
     if (page === 'accueil')    { updateDashboard(); }
+    if (page === 'quotidien' && typeof renderQuotidien === 'function') renderQuotidien();
     if (page === 'journal')    { setJournalDate(); loadJournalEntry(); renderJournalToday(); }
     if (page === 'recettes' && _recettesCle !== recettesCle()) renderRecettes();
     if (page === 'agenda')     renderAgenda();
@@ -7559,6 +7560,7 @@ const FLORA_DATA_KEYS = [
   'flora_sans_emploi',
   'flora_sante',
   'flora_pas',
+  'flora_quotidien',
   'flora_douleurs_admin',
   'flora_favoris',
   'flora_badges',
@@ -7685,6 +7687,8 @@ function preparerImport(parsed) {
     else if (key === 'flora_sante') r = santeFusion(actuel(key, {}), value);
     // Pas : ajouter les jours manquants
     else if (key === 'flora_pas') r = window.floraPas ? floraPas.fusion(actuel(key, {}), value) : Object.assign({}, value, actuel(key, {}));
+    // Mon quotidien : ajouter les jours, idées et gestes manquants
+    else if (key === 'flora_quotidien') r = window.floraQuotidien ? floraQuotidien.fusion(actuel(key, {}), value) : Object.assign({}, value, actuel(key, {}));
     // Douleurs et périodes sans emploi : ajouter ce qui manque
     else if (key === 'flora_douleurs_admin') r = union(actuel(key, []), value, function(x) { return x && x.id ? 'id' + x.id : JSON.stringify(x); });
     else if (key === 'flora_sans_emploi') r = union(actuel(key, []), value, function(x) { return x && x.du ? x.du : JSON.stringify(x); });

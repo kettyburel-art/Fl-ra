@@ -155,6 +155,7 @@
     peindrePlat(J);
     peindreRepas(J);
     peindreNotes();
+    if (window.floraQuotidien) floraQuotidien.accueil();
   };
 
   // Herbes devant le plat : il est posé dans la prairie

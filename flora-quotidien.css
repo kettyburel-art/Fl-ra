@@ -1,0 +1,105 @@
+/* ================================================================
+   FLŌRA — MON QUOTIDIEN (voir flora-quotidien.js)
+   Une page calme : une mission sur une feuille, le reste en retrait.
+   À charger APRÈS flora-boutons.css.
+   ================================================================ */
+#page-quotidien { color: var(--text-dark); }
+#page-quotidien > * { max-width: 600px; margin-left: auto; margin-right: auto; }
+#page-quotidien h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.28rem; line-height: 1.3; margin: 0 0 10px; color: var(--text-dark); overflow-wrap: anywhere; }
+#page-quotidien h3:focus { outline: none; }
+#page-quotidien h4 { font: 700 .95rem/1.4 var(--font-body); margin: 18px 0 2px; color: var(--text-mid); }
+#page-quotidien button:focus-visible, #page-quotidien .q-jours input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+#page-quotidien .journal-tabs { gap: 4px; padding: 4px; margin-bottom: 18px; border-radius: 999px; border: 1.5px solid var(--bt-bord); background: var(--white); }
+#page-quotidien .jtab { min-width: 0; min-height: 44px; padding: 6px 4px; border: 0; border-radius: 999px; background: transparent; color: var(--text-dark); box-shadow: none; font-size: .92rem; }
+#page-quotidien .jtab.active { background: var(--bt-choisi); color: var(--bt-choisi-texte); font-weight: 700; }
+
+/* la feuille de la mission */
+.q-mission { padding: 22px 18px 16px; margin-bottom: 18px; background: var(--white); border: 1.5px solid var(--cream-dark); border-radius: 22px 18px 24px 20px; box-shadow: 0 6px 18px var(--shadow); }
+#page-quotidien .q-mission h3 { font-size: 1.6rem; line-height: 1.25; }
+.q-sur { margin: 0 0 4px; font-size: .92rem; font-weight: 700; color: var(--accent); }
+.q-consigne { margin: 0 0 14px; font-size: 1.06rem; line-height: 1.6; color: var(--text-dark); }
+.q-duree { margin: 0 0 16px; font-size: .94rem; color: var(--text-mid); }
+.q-aide { margin: 0 0 12px; font-size: .95rem; line-height: 1.55; color: var(--text-mid); }
+#page-quotidien .full-width { width: 100%; margin: 0 0 10px; }
+.q-duo { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.q-duo > button { flex: 1 1 0; min-width: 118px; margin: 0; }
+.q-lien { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: 700 .94rem var(--font-body); text-align: left; cursor: pointer; }
+.q-mission > .q-lien { display: block; margin: 8px auto 0; text-align: center; }
+.q-discret { color: var(--text-mid); font-weight: 500; }
+
+/* le minuteur : une fleur qui pousse */
+.q-minuteur { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; }
+.q-minuteur svg { flex: 0 0 118px; width: 118px; height: 118px; }
+.q-minuteur p { margin: 2px 0 0; font-size: .95rem; line-height: 1.45; color: var(--text-mid); }
+.q-temps { font: 700 2.9rem/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.q-tige { fill: none; stroke: #4f7a3f; stroke-width: 2; stroke-linecap: round; }
+.q-tige-grande { stroke-width: 3.4; }
+[data-theme="dark"] .q-tige { stroke: #86b36a; }
+.q-prairie { margin: 0 0 18px; border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #b7dcec, #e9f4f1); }
+.q-prairie svg { display: block; width: 100%; height: 96px; }
+.q-prairie .q-tige { stroke: #4f7a3f; }
+.q-prairie figcaption { padding: 9px 14px 11px; font-size: .94rem; background: var(--cream-dark); color: var(--text-dark); }
+[data-theme="dark"] .q-prairie { background: linear-gradient(180deg, #222d52, #40507c); }
+
+/* énergie, zones, priorités */
+.q-bloc { margin: 0 0 26px; }
+.q-papier { padding: 18px 16px; background: var(--white); border: 1.5px solid var(--cream-dark); border-radius: 20px; }
+.q-energies { display: grid; gap: 10px; margin-top: 4px; }
+.q-energie { display: block; width: 100%; min-height: 64px; padding: 11px 18px; border: 1.5px solid var(--bt-bord); border-radius: 20px; background: var(--white); color: var(--text-dark); font: 400 1rem/1.35 var(--font-body); text-align: left; cursor: pointer; }
+.q-energie strong, .q-energie small { display: block; }
+.q-energie strong { font-size: 1.08rem; }
+.q-energie small { font-size: .92rem; color: var(--text-mid); }
+.q-energie.q-choisi { background: var(--bt-choisi); border-color: var(--bt-choisi); color: var(--bt-choisi-texte); }
+.q-energie.q-choisi small { color: inherit; }
+.q-deplier { width: 100%; min-height: 50px; padding: 0; border: 0; border-top: 1.5px solid var(--cream-dark); background: none; color: var(--text-dark); font: 500 1rem var(--font-body); text-align: left; cursor: pointer; }
+.q-bloc:has(> .q-deplier) { margin-bottom: 0; }
+.q-deplier::after { content: ""; float: right; width: 9px; height: 9px; margin: 4px 6px 0; border: solid var(--accent); border-width: 0 2.2px 2.2px 0; transform: rotate(45deg); }
+.q-deplier[aria-expanded="true"]::after { margin-top: 9px; transform: rotate(-135deg); }
+.q-puces { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+.q-puces .chip { cursor: pointer; font-family: var(--font-body); }
+.q-ligne { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; padding: 6px 0; border: 0; border-bottom: 1.5px solid var(--cream-dark); background: none; color: var(--text-dark); font: 500 1rem/1.35 var(--font-body); text-align: left; cursor: pointer; }
+.q-ligne small { flex: none; font-size: .9rem; color: var(--text-mid); }
+.q-liste, .q-bilan { list-style: none; margin: 0 0 14px; padding: 0; }
+.q-bilan { margin-bottom: 18px; padding-left: 20px; list-style: disc; line-height: 1.6; }
+.q-tache { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 6px 0; border-bottom: 1.5px solid var(--cream-dark); }
+.q-tache > div { flex: 1; min-width: 0; }
+.q-tache strong, .q-report strong { display: block; font-weight: 500; font-size: 1.02rem; line-height: 1.35; overflow-wrap: anywhere; }
+.q-tache small { font-size: .9rem; color: var(--text-mid); }
+.q-faite strong { color: var(--text-mid); text-decoration: line-through; }
+.q-coche { flex: none; position: relative; width: 44px; height: 44px; margin-left: -8px; border: 0; background: none; cursor: pointer; }
+.q-coche::before { content: ""; position: absolute; inset: 8px; border: 2px solid var(--accent); border-radius: 50%; background: var(--white); }
+.q-coche[aria-checked="true"]::before { background: var(--bt-choisi); border-color: var(--bt-choisi); }
+.q-coche[aria-checked="true"]::after { content: ""; position: absolute; left: 18px; top: 13px; width: 6px; height: 12px; border: solid #fffdf3; border-width: 0 2.6px 2.6px 0; transform: rotate(42deg); }
+.q-croix { flex: none; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; background: none; color: var(--text-mid); cursor: pointer; }
+.q-croix svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.q-report { padding: 12px 0; border-bottom: 1.5px solid var(--cream-dark); }
+.q-report .q-duo { margin-top: 10px; }
+.q-note { margin: 0 0 14px; padding: 14px 16px; border-radius: 18px; background: var(--green-pale); }
+.q-note p { margin: 0 0 10px; line-height: 1.5; }
+.q-note .btn-secondary { padding: 8px 18px; }
+
+/* formulaires */
+.q-forme { margin: 0 0 22px; }
+.q-forme label:not(.q-jours label) { display: block; margin: 0 0 6px; font-weight: 700; font-size: .95rem; line-height: 1.45; }
+.q-forme .field { margin: 0 0 14px; min-height: 48px; font-size: 1rem; color: var(--text-dark); border-color: var(--bt-bord); }
+[data-theme="dark"] .q-forme input[type="time"] { color-scheme: dark; }
+.q-jours { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; border: 0; }
+.q-jours legend { margin-bottom: 8px; font-weight: 700; font-size: .95rem; }
+.q-jours label { position: relative; flex: 1 1 0; min-width: 38px; }
+.q-jours input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.q-jours span { display: flex; align-items: center; justify-content: center; height: 44px; border: 1.5px solid var(--bt-bord); border-radius: 22px; background: var(--white); font-weight: 700; }
+.q-jours input:checked + span { background: var(--bt-choisi); border-color: var(--bt-choisi); color: var(--bt-choisi-texte); }
+.q-idee { border-bottom: 1.5px solid var(--cream-dark); padding-bottom: 2px; }
+.q-idee > .q-duo { margin-bottom: 14px; }
+.q-idee-texte { width: 100%; min-height: 52px; padding: 8px 0; border: 0; background: none; color: var(--text-dark); font: 500 1.02rem/1.4 var(--font-body); text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.q-etat { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 14px; min-height: 48px; margin-bottom: 16px; padding: 4px 16px; border-radius: 16px; background: var(--green-pale); font-size: .96rem; line-height: 1.4; }
+.q-etat.q-vide { min-height: 0; margin: 0; padding: 0; }
+.q-etat.q-erreur { background: #fbe0d6; color: #6d2917; }
+
+/* carte de l'accueil */
+.q-accueil { display: flex; align-items: center; gap: 14px; padding: 16px; background: var(--white); border: 1.5px solid var(--cream-dark); border-radius: 20px 18px 22px 18px; }
+.q-accueil > div { flex: 1; min-width: 0; }
+.q-accueil strong, .q-accueil small { display: block; overflow-wrap: anywhere; }
+.q-accueil strong { font-size: 1.06rem; line-height: 1.35; }
+.q-accueil small { margin-top: 2px; font-size: .92rem; line-height: 1.4; color: var(--text-mid); }
+.q-accueil .btn-primary { flex: none; max-width: 46%; padding: 8px 16px; font-size: .94rem; }
