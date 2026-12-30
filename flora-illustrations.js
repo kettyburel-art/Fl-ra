@@ -424,7 +424,9 @@
     285: R('tarte', '#f0c25a', 'rondtomate*8 basilic*2'),
     286: R('tarte', '#f2d488', 'saumonfume*4 poireau*5 brin'),
     287: R('tarte', '#fbf1d6', 'viandehachee*8 chipspomme*2 persil*4'),
-    288: R('tarte', '#f4dc93', 'courgette*7 feta*5 brin')
+    288: R('tarte', '#f4dc93', 'courgette*7 feta*5 brin'),
+    289: R('rangee', 0, 'petitpain*2', { b: 1, z: 1.6 }),
+    290: R('rangee', 0, 'petitpain*3', { b: 1, z: 1.4, d: 'viandehachee*4 salade*2 tomate*2' })
   };
 
   /* Recettes ajoutées plus tard (ou recettes perso) : composition devinée */

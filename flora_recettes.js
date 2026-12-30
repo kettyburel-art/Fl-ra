@@ -2178,5 +2178,56 @@ const RECETTES = [
       'Répartis les courgettes et le chèvre en rondelles sur la pâte, verse la crème et ajoute le miel.',
       'Enfourne 35 minutes et sers avec la salade.'
     ]
+  },
+  {
+    id: 289, cat: 'petit-dejeuner', premium: false,
+    emoji: '🫓', nom: 'Pâte à tout faire au skyr',
+    temps: '20 min', portion: '1 grand pain ou 2 petits', diff: 'Facile',
+    tags: ['vg'],
+    nutri: { proteines: '++' },
+    benefices: 'Quatre ingrédients, pas de temps de repos. Pour des pains, des wraps ou une petite pizza.',
+    ingredients: [
+      '120 g de skyr nature',
+      '120 g de farine',
+      '5 g de levure chimique',
+      '1 pincée de sel'
+    ],
+    etapes: [
+      'Mélange la farine, la levure et le sel. Ajoute le skyr et mélange à la cuillère, puis à la main, jusqu\'à former une boule.',
+      'Si la pâte colle, ajoute un peu de farine. Si elle est trop sèche, ajoute une petite cuillère de skyr.',
+      'Coupe-la en deux si tu veux deux petits pains. Étale-la sur un plan fariné, environ 5 mm d\'épaisseur.',
+      'Fais-la cuire dans une poêle chaude, à feu moyen, 3 à 4 minutes de chaque côté. Elle doit être dorée et ne plus être pâteuse au milieu.'
+    ],
+    conseil: 'En pizza : étale-la finement, garnis-la et enfourne 12 à 15 minutes à 220 °C.'
+  },
+  {
+    id: 290, cat: 'diner', premium: false,
+    emoji: '🥙', nom: 'Pains farcis bœuf-cheddar',
+    temps: '35 min', portion: '2 personnes', diff: 'Facile',
+    tags: [],
+    nutri: { fer: '++', proteines: '++' },
+    benefices: 'La pâte au skyr, avec une garniture fondante. À manger avec les mains.',
+    ingredients: [
+      '240 g de skyr nature',
+      '240 g de farine',
+      '10 g de levure chimique',
+      '1 pincée de sel',
+      '250 g de bœuf haché',
+      '1 oignon',
+      '80 g de cheddar râpé',
+      '2 c. à s. de coulis de tomate',
+      '1 c. à c. de paprika',
+      '1 c. à s. d\'huile',
+      '1/2 salade verte',
+      '2 tomates'
+    ],
+    etapes: [
+      'Mélange la farine, la levure, le sel et le skyr jusqu\'à former une boule. Coupe-la en 4.',
+      'Fais revenir l\'oignon haché dans l\'huile, puis la viande et le paprika, jusqu\'à ce qu\'elle soit bien cuite. Ajoute le coulis et le cheddar, mélange et laisse tiédir.',
+      'Étale chaque morceau de pâte en rond, mets de la garniture au milieu, referme et soude bien les bords. Aplatis doucement.',
+      'Fais cuire à la poêle, à feu moyen-doux, 4 à 5 minutes de chaque côté, jusqu\'à ce que la pâte soit dorée et cuite.',
+      'Sers avec la salade et les tomates.'
+    ],
+    conseil: 'Ils se congèlent cuits. Réchauffe-les au four ou à l\'air fryer.'
   }
 ];
