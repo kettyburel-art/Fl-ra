@@ -285,17 +285,6 @@
   autour('generateMenu', menuSemaine);
   autour('renderAgendaWeek', function(f) { f(); semaine(); });
   autour('renderAgendaDayDrawer', function(f, a) { f(a[0]); tiroir(a[0]); });
-  autour('importBatchToAgenda', function(f) { // un seul plat par jour
-    var avant = JSON.parse(JSON.stringify(agenda)), s = window.saveState;
-    window.saveState = function() {
-      Object.keys(agenda).forEach(function(k) {
-        var j = agenda[k], o = avant[k] || {};
-        ['petitdej', 'diner'].forEach(function(x) { if (j[x] !== o[x]) { if (o[x]) j[x] = o[x]; else delete j[x]; } });
-      });
-      return s();
-    };
-    try { f(); } finally { window.saveState = s; }
-  });
   autour('badgeSemainePlanifiee', function(f, a) {
     var x = {};
     Object.keys(a[0] || {}).forEach(function(k) { if (Object.keys(a[0][k] || {}).length) x[k] = { petitdej: 1, dejeuner: 1, diner: 1 }; });

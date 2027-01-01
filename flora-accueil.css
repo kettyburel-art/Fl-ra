@@ -147,3 +147,10 @@
 #page-journal .jtab .fl-ico { width: 24px; height: 24px; display: block; }
 #page-journal .jtab.active .fl-ico { stroke: #fffdf3; }
 @media (max-width: 374px) { #page-journal .journal-tabs { gap: 3px; } #page-journal .jtab { font-size: .72rem; padding: 7px 2px; } }
+
+/* Mode nuit : la carte du plat ne reste plus blanche */
+[data-theme="dark"] .fl-plat { background: #28325a; color: #f3ecd9; box-shadow: 0 8px 20px rgba(0, 0, 0, .35); }
+[data-theme="dark"] .fl-plat-voir { color: #f3ecd9 !important; }
+[data-theme="dark"] .fl-plat-quand { color: #b9dd9c; }
+[data-theme="dark"] .fl-plat-temps { color: #cfc8b8; }
+[data-theme="dark"] .fl-plat-choix button:last-child:not(:first-child) { color: #b9dd9c !important; }

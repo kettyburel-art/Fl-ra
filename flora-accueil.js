@@ -184,6 +184,8 @@
   document.addEventListener('visibilitychange', rafraichir);
 
   herbesDevant();
+  // Mode jour ou nuit changé dans le profil : le ciel suit tout de suite
+  if (window.MutationObserver) new MutationObserver(peindreCiel).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   peindreCiel();
   if (!$('app').classList.contains('hidden')) updateDashboard();
 })();

@@ -1650,8 +1650,6 @@ const INGREDIENT_PRICES = {
 
 let placardItems = {};
 let currentBudget = 80;
-let batchPlan = [];
-let batchCurrentStep = 0;
 
 // Liste des items personnalisés ajoutés par l'utilisatrice (catégorie → [items])
 var floraPlacardCustom = {};
@@ -2600,179 +2598,7 @@ function filterRecettesByPlacard() {
   }, 200);
 }
 
-// ============================
-// BATCH COOKING
-// ============================
-
-const BATCH_STEPS_LIBRARY = [
-  {
-    id: 'base-cereales',
-    title: 'Cuire les céréales de base',
-    emoji: '🌾',
-    time: '20 min',
-    body: 'Mettez en route simultanément : <ul><li>200g de quinoa dans 400ml d\'eau</li><li>200g de riz complet dans 400ml d\'eau</li></ul>Laissez cuire à feu doux, couverts.',
-    recettes: []
-  },
-  {
-    id: 'legumineuses',
-    title: 'Cuire les légumineuses',
-    emoji: '🫘',
-    time: '30 min',
-    body: 'Pendant que les céréales cuisent : <ul><li>400g de lentilles corail : 10 min à l\'eau bouillante</li><li>Ou réchauffez 2 boîtes de pois chiches avec cumin et curcuma</li></ul>Préparez pour 4 portions.',
-    recettes: []
-  },
-  {
-    id: 'legumes-four',
-    title: 'Légumes rôtis au four',
-    emoji: '🥦',
-    time: '25 min',
-    body: 'Préchauffez le four à 200°C. Coupez en cubes et disposez sur une plaque : <ul><li>2 courgettes</li><li>1 patate douce</li><li>2 poivrons</li><li>Huile d\'olive + sel Santé + curcuma</li></ul>Enfournez 20-25 min.',
-    recettes: []
-  },
-  {
-    id: 'proteines',
-    title: 'Préparer les protéines',
-    emoji: '🥚',
-    time: '15 min',
-    body: '<ul><li>Faites cuire 6 œufs durs (10 min)</li><li>Faites revenir 2 blancs de poulet avec ail et herbes</li><li>Émiettez 1 boîte de sardines avec citron et persil</li></ul>Conservez au frigo en boîtes séparées.',
-    recettes: []
-  },
-  {
-    id: 'sauces-bases',
-    title: 'Préparer les sauces de base',
-    emoji: '🥣',
-    time: '10 min',
-    body: '<ul><li><strong>Houmous rapide</strong> : mixez pois chiches + tahini + citron + ail</li><li><strong>Vinaigrette anti-inflam</strong> : huile de colza + citron + curcuma + moutarde</li><li><strong>Pesto express</strong> : basilic + amandes + huile d\'olive + ail</li></ul>',
-    recettes: []
-  },
-  {
-    id: 'snacks',
-    title: 'Préparer les snacks de la semaine',
-    emoji: '🍫',
-    time: '10 min',
-    body: '<ul><li>Formez 12 energy balls dattes-cacao-amandes</li><li>Portionnez les noix en 5 sachets (lundi→vendredi)</li><li>Lavez et préparez les fruits pour la semaine</li></ul>',
-    recettes: []
-  },
-  {
-    id: 'soupe-veloutee',
-    title: 'Préparer un velouté pour 3 jours',
-    emoji: '🍵',
-    time: '20 min',
-    body: 'Un grand velouté batch : <ul><li>1 chou-fleur ou 1 courge</li><li>1 oignon, 2 gousses d\'ail</li><li>400ml lait de coco ou d\'amande</li><li>Curcuma, Sel Santé</li></ul>Mixez et conservez au frigo 3 jours.',
-    recettes: []
-  },
-  {
-    id: 'rangement',
-    title: 'Ranger et étiqueter',
-    emoji: '🗄️',
-    time: '10 min',
-    body: '<ul><li>Portionnez chaque préparation en 3-4 boîtes</li><li>Étiquetez avec le contenu et la date</li><li>Rangez par catégorie au frigo</li><li>Mettez à congeler ce qui dépasse 3 jours</li></ul>Votre semaine est prête ! 🎉',
-    recettes: []
-  }
-];
-
-// Sélection d'un chip dans un groupe batch (jour ou durée)
-// group : préfixe identifiant le groupe (batch-day, batch-time)
-// value : valeur du chip cliqué (sert de marqueur, non utilisée pour le moment)
-function selectSleepChip(el, group, value) {
-  if (!el) return;
-  // Désactiver les chips du même groupe (mêmes attributs onclick)
-  var siblings = el.parentElement ? el.parentElement.querySelectorAll('.sleep-chip') : [];
-  siblings.forEach(function(s) {
-    if (s.getAttribute('onclick') && s.getAttribute('onclick').indexOf(group) >= 0) {
-      s.classList.remove('active');
-    }
-  });
-  el.classList.add('active');
-}
-
-function generateBatch() {
-  // Récupérer le chip temps actif dans la page batch
-  const timeChips = document.querySelectorAll('#page-batch .sleep-chip');
-  let availableTime = '2h';
-  timeChips.forEach(chip => {
-    if (chip.classList.contains('active') && ['1h','2h','3h'].includes(chip.textContent.trim())) {
-      availableTime = chip.textContent.trim();
-    }
-  });
-
-  const maxSteps = availableTime === '1h' ? 3 : availableTime === '2h' ? 5 : 8;
-
-  batchPlan = BATCH_STEPS_LIBRARY.slice(0, maxSteps);
-  batchCurrentStep = 0;
-
-  document.getElementById('batch-weekly-summary').classList.add('hidden');
-  renderBatchPlan();
-  const batchEl = document.getElementById('batch-plan');
-  if (batchEl) {
-    batchEl.classList.remove('hidden');
-    setTimeout(() => {
-      const el = document.getElementById('batch-plan');
-      if (el && typeof el.scrollIntoView === 'function') {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 100);
-  }
-}
-
-function renderBatchPlan() {
-  const container = document.getElementById('batch-steps-container');
-  const total = batchPlan.length;
-
-  // Barre de progression
-  const pct = total > 0 ? Math.round((batchCurrentStep / total) * 100) : 0;
-  document.getElementById('batch-progress-fill').style.width = pct + '%';
-  document.getElementById('batch-progress-label').textContent =
-    `Étape ${batchCurrentStep} / ${total}`;
-
-  container.innerHTML = batchPlan.map((step, i) => {
-    const state = i < batchCurrentStep ? 'done' : i === batchCurrentStep ? 'active' : '';
-    return `
-      <div class="batch-step ${state}" id="batch-step-${i}">
-        <div class="batch-step-header">
-          <div class="batch-step-num">${i < batchCurrentStep ? '✓' : i + 1}</div>
-          <div class="batch-step-title">${step.emoji} ${step.title}</div>
-          <div class="batch-step-time">⏱ ${step.time}</div>
-        </div>
-        ${i === batchCurrentStep ? `
-          <div class="batch-step-body">${step.body}</div>
-          <div class="batch-timer">⏱ ${step.time} estimées pour cette étape</div>
-          <div class="batch-step-actions">
-            <button class="batch-btn-done" onclick="completeBatchStep(${i})">
-              ✅ Étape terminée
-            </button>
-            <button class="batch-btn-skip" onclick="skipBatchStep(${i})">Passer</button>
-          </div>
-        ` : i < batchCurrentStep ? `
-          <div class="batch-step-body" style="font-size:0.8rem;color:var(--green-mid);">✓ Terminé</div>
-        ` : `
-          <div class="batch-step-body" style="color:var(--text-light);font-size:0.82rem;">En attente…</div>
-        `}
-      </div>
-    `;
-  }).join('');
-
-  // Afficher le résumé final si tout est fait
-  if (batchCurrentStep >= total && total > 0) {
-    document.getElementById('batch-weekly-summary').classList.remove('hidden');
-  }
-}
-
-function completeBatchStep(idx) {
-  if (idx === batchCurrentStep) {
-    batchCurrentStep++;
-    renderBatchPlan();
-    // Scroll à l'étape suivante
-    setTimeout(() => {
-      const next = document.getElementById('batch-step-' + batchCurrentStep);
-      if (next) next.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 200);
-  }
-}
-
-function skipBatchStep(idx) {
-  completeBatchStep(idx);
-}
+// Batch cooking : voir flora-batch.js
 
 // Repas déjà prévus : demander avant de les remplacer. Renvoie true s'il faut remplacer.
 function remplacerRepasPrevus(propositions) {
@@ -2805,34 +2631,6 @@ function minutesRecette(t) {
   while ((x = h.exec(t))) total += parseInt(x[1], 10) * 60 + (parseInt(x[2], 10) || 0);
   while ((x = m.exec(t))) total += parseInt(x[1], 10);
   return total || 99;
-}
-
-function importBatchToAgenda() {
-  // Génère un menu depuis les recettes batch et l'importe dans l'agenda
-  const today = new Date();
-  const petits = RECETTES.filter(r => r.cat === 'petit-dejeuner');
-  const dejs   = RECETTES.filter(r => r.cat === 'dejeuner');
-  const dins   = RECETTES.filter(r => r.cat === 'diner');
-  const pick   = arr => arr[Math.floor(Math.random() * arr.length)];
-
-  const propositions = [];
-  for (let i = 0; i < 5; i++) {
-    const d = new Date(today);
-    d.setDate(today.getDate() + i);
-    propositions.push({ dk: dateKey(d), repas: { petitdej: pick(petits)?.id, dejeuner: pick(dejs)?.id, diner: pick(dins)?.id } });
-  }
-  rangerRepas(propositions);
-
-  const enregistre = saveState();
-  if (typeof checkBadges === 'function') checkBadges();
-  showPage('agenda');
-  if (!enregistre) return;
-
-  const msg = document.createElement('div');
-  msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--accent-fond);color:var(--white);padding:10px 20px;border-radius:99px;font-size:0.85rem;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.2);';
-  msg.textContent = '✅ Semaine batch importée dans l\'agenda !';
-  document.body.appendChild(msg);
-  setTimeout(() => msg.remove(), 2500);
 }
 
 function initPlacard() {
@@ -2952,7 +2750,7 @@ function showPage(page) {
     if (page === 'badges' && typeof renderBadges === 'function')           renderBadges();
     if (page === 'mes-recettes' && typeof renderMyRecettes === 'function') renderMyRecettes();
     if (page === 'apropos')    { /* static */ }
-    if (page === 'batch')      { /* batch s'initialise via generateBatch() */ }
+    if (page === 'batch' && typeof renderBatch === 'function') renderBatch();
     if (page === 'generateur') {
       // Réinitialiser sur l'onglet semaine à chaque ouverture
       const firstTab = document.querySelector('#page-generateur .jtab');
@@ -7597,6 +7395,7 @@ const FLORA_DATA_KEYS = [
   'flora_my_recettes',
   'flora_placard_custom',
   'flora_codes',
+  'flora_batch_restes',
   'flora_theme'
 ];
 
@@ -7918,32 +7717,24 @@ function setTheme(theme) {
   // Validation
   if (!['light', 'dark', 'auto'].includes(theme)) theme = 'light';
   
-  // Application immédiate
-  if (theme === 'light') {
-    document.documentElement.removeAttribute('data-theme');
-  } else {
-    document.documentElement.setAttribute('data-theme', theme);
-  }
-  
+  // « auto » : suit le réglage clair ou sombre du téléphone
+  const isDark = theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if (isDark) document.documentElement.setAttribute('data-theme', 'dark');
+  else document.documentElement.removeAttribute('data-theme');
+
   // Sauvegarde
   try {
     localStorage.setItem('flora_theme', theme);
   } catch(e) {}
-  
-  // Mise à jour des boutons actifs
-  document.querySelectorAll('.theme-option').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.themeValue === theme);
+
+  // Boutons du profil
+  document.querySelectorAll('[data-theme-value]').forEach(function(btn) {
+    btn.setAttribute('aria-pressed', btn.getAttribute('data-theme-value') === theme ? 'true' : 'false');
   });
-  
-  // Mise à jour du theme-color du navigateur (barre du haut sur mobile)
+
+  // Barre du haut du navigateur
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-  if (themeColorMeta) {
-    let isDark = theme === 'dark';
-    if (theme === 'auto') {
-      isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-    themeColorMeta.setAttribute('content', isDark ? '#141a33' : '#2d4a3e');
-  }
+  if (themeColorMeta) themeColorMeta.setAttribute('content', isDark ? '#141a33' : '#8fc6e3');
 }
 
 function loadTheme() {
@@ -7956,6 +7747,12 @@ function loadTheme() {
 
 // Appliquer le thème au plus tôt (avant initApp)
 loadTheme();
+// Le téléphone passe en sombre ou en clair pendant que l'app est ouverte
+try {
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
+    if (localStorage.getItem('flora_theme') === 'auto') setTheme('auto');
+  });
+} catch(e) {}
 
 // ============================================================
 // REPAS LIBRES — Composer un repas avec les ingrédients du placard

@@ -196,6 +196,8 @@ function coursesCalculer(jours) {
       var r = trouverRepas(jour[slug]);
       if (!r) return;
       repas.push({ jour: d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' }), r: r });
+      // Deuxième repas d'un plat cuisiné d'avance : ingrédients déjà comptés
+      if (window.floraBatchReste && floraBatchReste(dateKey(d), slug, r.id)) return;
       (r.ingredients || []).forEach(function(l) {
         coursesLire(l).forEach(function(p) {
           var x = produits[p.nom] || (produits[p.nom] = { nom: p.nom, rayon: p.rayon, par: {}, pour: [] });

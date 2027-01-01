@@ -187,6 +187,7 @@
           '<span><strong>' + (r[0] === 'repas' && unRepas() ? 'Ce que j\'ai mangé' : r[2]) + '</strong><small id="jr-resume-' + r[0] + '"></small></span>' + trait('M6 9.500 12 15.500l6-6') + '</button>' +
           '<div class="jr-corps" id="jr-corps-' + r[0] + '"' + (on ? '' : ' hidden') + '>' + r[4]() + '</div></section>';
       }).join('') +
+      '<div class="jr-etirer"><button type="button" class="jr-ligne" onclick="showPage(\'etirements\')">' + floraIcone('marche') + '<span><strong>Étirements pour les jambes</strong><small>6 exercices, environ 3 minutes</small></span>' + trait('M6 9.500 12 15.500l6-6') + '</button></div>' +
       '<div class="jr-garder"><div class="save-confirm hidden" id="save-confirm" role="status">✅ Entrée sauvegardée !</div>' +
       '<button type="button" class="jr-enregistrer" onclick="saveJournal()">Enregistrer ma journée</button></div>';
 

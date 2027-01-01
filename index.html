@@ -7,6 +7,8 @@
 <meta name="description" content="Flōra — Bien-être anti-inflammatoire, journal et nutrition personnalisés pour SJSR et TDAH" />
 <meta name="robots" content="noindex, nofollow" />
 <title>Flōra</title>
+<script>/* Mode nuit appliqué avant l'affichage, pour éviter un éclair blanc */
+try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}</script>
 <link rel="manifest" href="manifest.json" />
 <link rel="apple-touch-icon" href="icon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,6 +23,7 @@
 <link rel="stylesheet" href="flora-repas.css" />
 <link rel="stylesheet" href="flora-boutons.css" />
 <link rel="stylesheet" href="flora-quotidien.css" />
+<link rel="stylesheet" href="flora-batch.css" />
 </head>
 <body>
 
@@ -195,6 +198,7 @@
         <h2>En cuisine</h2>
         <button type="button" class="fl-ligne" onclick="ouvrirCourses()"><span class="fl-ligne-ico" data-ico="courses"></span><span>Liste de courses</span></button>
         <button type="button" class="fl-ligne" onclick="showPage('generateur')"><span class="fl-ligne-ico" data-ico="menu"></span><span>Créer les menus de la semaine</span></button>
+        <button type="button" class="fl-ligne" onclick="showPage('batch')"><span class="fl-ligne-ico" data-ico="marmite"></span><span>Cuisiner d'avance<small>Une session, plusieurs jours de repas</small></span></button>
         <button type="button" class="fl-ligne" onclick="showPage('placard')"><span class="fl-ligne-ico" data-ico="placard"></span><span>Mon placard</span></button>
         <button type="button" class="fl-ligne" id="card-recette-jour" onclick="openRecetteDuJour()"><span class="fl-ligne-ico" id="rdj-emoji"></span><span>Recette du jour<small id="recette-du-jour"></small></span></button>
       </section>
@@ -453,6 +457,15 @@
       </div>
 
       <div class="settings-group">
+        <div class="settings-title">Affichage</div>
+        <div class="ap-choix" role="group" aria-label="Affichage">
+          <button type="button" data-theme-value="light" onclick="setTheme('light')"><span data-ico="soleil"></span>Jour</button>
+          <button type="button" data-theme-value="dark" onclick="setTheme('dark')"><span data-ico="lune"></span>Nuit</button>
+          <button type="button" data-theme-value="auto" onclick="setTheme('auto')"><span data-ico="telephone"></span>Comme le téléphone</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
         <div class="settings-title">Régime alimentaire</div>
         <label class="toggle-row">
           <span>Sans gluten</span>
@@ -522,7 +535,7 @@
         </p>
       </div>
       <div style="text-align:center;padding:16px 0;color:var(--text-light);font-size:0.78rem;">
-        Flōra v3.19 · Application familiale, sans compte ni abonnement
+        Flōra v3.20 · Application familiale, sans compte ni abonnement
       </div>
     </section>
 
@@ -608,56 +621,10 @@
     <section id="page-batch" class="page hidden">
       <div class="page-header-inner">
         <button class="back-btn" onclick="showPage('accueil')" aria-label="Retour">←</button>
-        <h2>Batch Cooking 🍳</h2>
+        <h2>Cuisiner d'avance</h2>
       </div>
 
-      <div class="batch-intro">
-        <div class="batch-intro-icon">🧠</div>
-        <div class="batch-intro-text">
-          <strong>Mode TDAH</strong><br>
-          Une session de cuisine = toute la semaine préparée.
-        </div>
-      </div>
-
-      <div class="journal-block">
-        <div class="jblock-title">📅 Jour de batch</div>
-        <div class="sleep-chips-row">
-          <span class="sleep-chip" onclick="selectSleepChip(this,'batch-day','samedi')">Samedi</span>
-          <span class="sleep-chip active" onclick="selectSleepChip(this,'batch-day','dimanche')">Dimanche</span>
-        </div>
-      </div>
-
-      <div class="journal-block">
-        <div class="jblock-title">⏱ Temps disponible</div>
-        <div class="sleep-chips-row">
-          <span class="sleep-chip" onclick="selectSleepChip(this,'batch-time','1h')">1h</span>
-          <span class="sleep-chip active" onclick="selectSleepChip(this,'batch-time','2h')">2h</span>
-          <span class="sleep-chip" onclick="selectSleepChip(this,'batch-time','3h')">3h</span>
-        </div>
-      </div>
-
-      <button class="btn-primary full-width" onclick="generateBatch()">
-        ✨ Générer mon plan batch
-      </button>
-
-      <div id="batch-plan" class="hidden" style="margin-top:20px;">
-        <div class="batch-progress-wrap">
-          <div class="batch-progress-bar">
-            <div class="batch-progress-fill" id="batch-progress-fill" style="width:0%"></div>
-          </div>
-          <div class="batch-progress-label" id="batch-progress-label">Étape 0 / 0</div>
-        </div>
-        <div id="batch-steps-container"></div>
-        <div id="batch-weekly-summary" class="hidden">
-          <div class="journal-block" style="background:var(--accent-fond);color:var(--white);text-align:center;">
-            <div style="font-size:2rem;">🎉</div>
-            <div style="font-family:var(--font-display);font-size:1.1rem;margin:8px 0;">Batch terminé !</div>
-            <button class="btn-primary" style="background:var(--white);color:var(--green-deep);margin-top:8px;" onclick="importBatchToAgenda()">
-              📅 Importer dans l'agenda
-            </button>
-          </div>
-        </div>
-      </div>
+      <div id="batch-contenu"></div>
     </section>
 
     <!-- ============== INSIGHTS (optionnel — page utilisée par renderInsights si la fonction existe) ============== -->
@@ -672,7 +639,7 @@
     <!-- ============== ÉTIREMENTS SJSR ============== -->
     <section id="page-etirements" class="page hidden">
       <div class="page-header-inner">
-        <button class="back-btn" onclick="showPage('accueil')" aria-label="Retour">←</button>
+        <button class="back-btn" onclick="showPage('journal')" aria-label="Retour">←</button>
         <h2>Étirements SJSR</h2>
       </div>
       <div id="etirements-container"></div>
@@ -1036,6 +1003,7 @@
 <script src="flora-quotidien.js"></script>
 <script src="flora-accueil.js"></script>
 <script src="flora-repas.js"></script>
+<script src="flora-batch.js"></script>
 <script src="flora-boutons.js"></script>
 <script src="flora-idees.js"></script>
 </body>
