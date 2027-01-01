@@ -24,6 +24,7 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
 <link rel="stylesheet" href="flora-boutons.css" />
 <link rel="stylesheet" href="flora-quotidien.css" />
 <link rel="stylesheet" href="flora-batch.css" />
+<link rel="stylesheet" href="flora-design.css" />
 </head>
 <body>
 
@@ -49,7 +50,7 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
       <div class="onboard-art">🌿</div>
       <h2>Bienvenue dans Flōra</h2>
       <p>Une application pensée pour les personnes vivant avec le SJSR, la douleur chronique et les inflammations.</p>
-      <p style="font-size:0.82rem;color:var(--text-light);margin-top:8px;">Quatre questions pour adapter Flōra à toi. Moins d'une minute.</p>
+      <p style="font-size:.8125rem;color:var(--text-light);margin-top:8px;">Quatre questions pour adapter Flōra à toi. Moins d'une minute.</p>
       <button class="btn-primary" onclick="nextStep(2)">Commencer →</button>
     </div>
     <!-- Étape 2 — Prénom + objectif -->
@@ -73,7 +74,7 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
       <div class="onboard-progress"><div class="onboard-progress-fill" style="width:60%"></div></div>
       <div class="onboard-art">🦵</div>
       <h2>Ton SJSR</h2>
-      <p style="font-size:0.85rem;color:var(--text-mid);margin-bottom:16px;">Combien de nuits difficiles par semaine en moyenne ?</p>
+      <p style="font-size:.8125rem;color:var(--text-mid);margin-bottom:16px;">Combien de nuits difficiles par semaine en moyenne ?</p>
       <div class="onboard-choices">
         <button class="onboard-choice" onclick="selectChoice(this,'ob-sjsr-freq','0')">Aucune ou rarement</button>
         <button class="onboard-choice" onclick="selectChoice(this,'ob-sjsr-freq','1-2')">1 à 2 nuits</button>
@@ -81,7 +82,7 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
         <button class="onboard-choice" onclick="selectChoice(this,'ob-sjsr-freq','5+')">Presque toutes les nuits</button>
       </div>
       <input type="hidden" id="ob-sjsr-freq" value="" />
-      <p style="font-size:0.85rem;color:var(--text-mid);margin:16px 0 10px;">Prends-tu un traitement pour le SJSR ?</p>
+      <p style="font-size:.8125rem;color:var(--text-mid);margin:16px 0 10px;">Prends-tu un traitement pour le SJSR ?</p>
       <div class="onboard-choices onboard-choices-2col">
         <button class="onboard-choice" onclick="selectChoice(this,'ob-traitement','oui')">Oui</button>
         <button class="onboard-choice" onclick="selectChoice(this,'ob-traitement','non')">Non</button>
@@ -94,7 +95,7 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
       <div class="onboard-progress"><div class="onboard-progress-fill" style="width:80%"></div></div>
       <div class="onboard-art">🥗</div>
       <h2>Ton alimentation</h2>
-      <p style="font-size:0.85rem;color:var(--text-mid);margin-bottom:16px;">Coche ce qui te correspond :</p>
+      <p style="font-size:.8125rem;color:var(--text-mid);margin-bottom:16px;">Coche ce qui te correspond :</p>
       <div class="onboard-checks">
         <label class="onboard-check-item">
           <input type="checkbox" id="ob-sg" />
@@ -271,10 +272,10 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
       <!-- Onglet Historique -->
       <div id="jtab-historique" class="hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-          <div style="font-size:0.8rem;color:var(--text-light);">
+          <div style="font-size:.8125rem;color:var(--text-light);">
             Tout ton suivi, jour par jour
           </div>
-          <button class="btn-primary" style="padding:8px 16px;font-size:0.82rem;" onclick="exportJournalPDF()">
+          <button class="btn-primary" style="padding:8px 16px;font-size:.8125rem;" onclick="exportJournalPDF()">
             📄 Exporter PDF
           </button>
         </div>
@@ -320,7 +321,7 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
         </div>
 
         <!-- Badge filtre placard actif -->
-        <div id="placard-filter-badge" style="display:none;background:var(--green-pale);color:var(--green-deep);border-radius:var(--radius-md);padding:8px 14px;font-size:0.8rem;font-weight:600;margin-bottom:12px;cursor:pointer;align-items:center;gap:8px;" onclick="window._placardFilter=null;renderRecettes();">
+        <div id="placard-filter-badge" style="display:none;background:var(--green-pale);color:var(--green-deep);border-radius:var(--radius-md);padding:8px 14px;font-size:.8125rem;font-weight:600;margin-bottom:12px;cursor:pointer;align-items:center;gap:8px;" onclick="window._placardFilter=null;renderRecettes();">
           🗄️ <span class="placard-badge-text">Filtre placard actif</span> — Toucher pour effacer
         </div>
 
@@ -331,7 +332,7 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
       <div id="complements-tab-content" class="hidden">
         <div class="journal-block">
           <div class="jblock-title">💊 Compléments alimentaires SJSR / TDAH</div>
-          <p style="font-size:0.82rem;color:var(--text-mid);margin-bottom:16px;">
+          <p style="font-size:.8125rem;color:var(--text-mid);margin-bottom:16px;">
             Basé sur les dernières recherches cliniques. Consulte toujours ton médecin avant toute supplémentation.
           </p>
         </div>
@@ -410,7 +411,7 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
       <div id="gen-tab-brunch" class="hidden">
         <div class="journal-block">
           <div class="jblock-title">🥂 Idées Brunch du week-end</div>
-          <p style="font-size:0.82rem;color:var(--text-mid);margin-bottom:16px;">
+          <p style="font-size:.8125rem;color:var(--text-mid);margin-bottom:16px;">
             Des idées simples à partager le week-end.
           </p>
           <div id="brunch-content"></div>
@@ -503,7 +504,7 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
       <button class="btn-danger" onclick="resetApp()">Réinitialiser l'application</button>
 
       <!-- Statistiques bien-être -->
-      <div class="section-title" style="margin-top:24px;">📊 Mes statistiques</div>
+      <div class="section-title" style="margin-top:24px;">Mes statistiques</div>
       <div id="stats-container"></div>
     </section>
 
@@ -514,28 +515,28 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
         <h2>À propos</h2>
       </div>
       <div class="journal-block">
-        <div class="jblock-title">🌿 Flōra</div>
-        <p style="font-size:0.88rem;color:var(--text-mid);line-height:1.7;margin-bottom:12px;">
+        <div class="jblock-title"><span data-ico="recettes"></span>Flōra</div>
+        <p style="font-size:.9375rem;color:var(--text-mid);line-height:1.7;margin-bottom:12px;">
           Flōra est une application de bien-être nutritionnel conçue pour les personnes vivant avec le <strong>Syndrome des Jambes Sans Repos (SJSR)</strong>, la douleur chronique, les inflammations et les profils neuroatypiques (TDAH).
         </p>
-        <p style="font-size:0.88rem;color:var(--text-mid);line-height:1.7;">
+        <p style="font-size:.9375rem;color:var(--text-mid);line-height:1.7;">
           Les recettes sont des <strong>plats simples du quotidien</strong>. Certaines contiennent du gluten ou du lactose : la fiche indique « Sans gluten » ou « Sans lactose » quand c'est le cas.
         </p>
       </div>
       <div class="journal-block">
-        <div class="jblock-title">🔒 Tes données</div>
-        <p style="font-size:0.88rem;color:var(--text-mid);line-height:1.7;">
+        <div class="jblock-title"><span data-ico="cadenas"></span>Tes données</div>
+        <p style="font-size:.9375rem;color:var(--text-mid);line-height:1.7;">
           Ton journal, ton agenda et ton placard restent <strong>uniquement sur cet appareil</strong>. Quand tu scannes un produit, seul le numéro du code-barres est envoyé à Open Food Facts, la base libre qui donne son nom. Pense à les exporter de temps en temps : Journal → Historique → Sauvegarder.
         </p>
       </div>
       <div class="journal-block">
-        <div class="jblock-title">🩺 À savoir</div>
-        <p style="font-size:0.88rem;color:var(--text-mid);line-height:1.7;">
+        <div class="jblock-title"><span data-ico="ordonnance"></span>À savoir</div>
+        <p style="font-size:.9375rem;color:var(--text-mid);line-height:1.7;">
           Flōra donne des informations de bien-être et ne remplace pas un avis médical. En cas de maladie ou de traitement, parles-en à ton médecin ou à ton pharmacien.
         </p>
       </div>
-      <div style="text-align:center;padding:16px 0;color:var(--text-light);font-size:0.78rem;">
-        Flōra v3.20 · Application familiale, sans compte ni abonnement
+      <div style="text-align:center;padding:16px 0;color:var(--text-light);font-size:.8125rem;">
+        Flōra v3.21 · Application familiale, sans compte ni abonnement
       </div>
     </section>
 
@@ -549,7 +550,7 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
       <!-- Recherche placard -->
       <div class="search-bar" style="position:relative;">
         <input type="text" id="placard-search" aria-label="Rechercher un ingrédient" placeholder="🔍 Rechercher un ingrédient…" oninput="filterPlacardItems(this.value)" />
-        <button id="placard-clear-btn" onclick="clearPlacardSearch()" style="display:none;position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:1.1rem;color:var(--text-light);cursor:pointer;">✕</button>
+        <button id="placard-clear-btn" onclick="clearPlacardSearch()" style="display:none;position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:1.125rem;color:var(--text-light);cursor:pointer;">✕</button>
       </div>
 
       <!-- Liste de courses d'après l'agenda -->
@@ -606,7 +607,7 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
       <!-- Catégories d'ingrédients -->
       <div class="journal-block">
         <div class="jblock-title">📦 Ce que j'ai déjà</div>
-        <p style="font-size:0.8rem;color:var(--text-light);margin-bottom:12px;">
+        <p style="font-size:.8125rem;color:var(--text-light);margin-bottom:12px;">
           Coche les ingrédients déjà dans ta cuisine.
         </p>
         <div id="placard-categories"></div>
@@ -715,7 +716,7 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
             <span class="toggle-slider"></span>
           </label>
         </div>
-        <div id="myr-error" class="hidden" style="color:var(--red-soft);font-size:0.82rem;margin:8px 0;"></div>
+        <div id="myr-error" class="hidden" style="color:var(--red-soft);font-size:.8125rem;margin:8px 0;"></div>
         <button class="btn-primary full-width" onclick="if(typeof saveMyRecipe==='function')saveMyRecipe()">💾 Enregistrer</button>
       </div>
     </div>
@@ -727,10 +728,10 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
     <section id="page-douleurs" class="page hidden">
       <div class="page-header-inner">
         <button class="back-btn" onclick="showPage('accueil')" aria-label="Retour">←</button>
-        <h2>🩺 Suivi douleurs</h2>
+        <h2>Suivi douleurs</h2>
       </div>
 
-      <p style="text-align:center;font-size:0.82rem;color:var(--text-mid);margin:-8px 0 16px;font-style:italic;padding:0 12px;">
+      <p style="text-align:center;font-size:.8125rem;color:var(--text-mid);margin:-8px 0 16px;font-style:italic;padding:0 12px;">
         Module privé · données objectives pour consultation médicale
       </p>
 
@@ -744,12 +745,12 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
       <!-- TAB AJOUT -->
       <div id="dtab-ajout">
         <div class="journal-block">
-          <div class="jblock-title">📅 Date et heure</div>
+          <div class="jblock-title"><span data-ico="agenda"></span>Date et heure</div>
           <input type="datetime-local" class="field" id="dol-date" aria-label="Date et heure" />
         </div>
 
         <div class="journal-block">
-          <div class="jblock-title">🦵 Intensité douleur (EVA jambes 0-10)</div>
+          <div class="jblock-title"><span data-ico="douleur"></span>Intensité douleur (EVA jambes 0-10)</div>
           <div id="dol-eva-scale" class="dol-eva-scale"></div>
           <div class="dol-eva-labels">
             <span>Aucune</span>
@@ -759,17 +760,17 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
         </div>
 
         <div class="journal-block">
-          <div class="jblock-title">⚡ Stress du jour : <span id="dol-stress-val">5</span>/10</div>
+          <div class="jblock-title"><span data-ico="stats"></span><span>Stress du jour : <span id="dol-stress-val">5</span>/10</span></div>
           <input type="range" min="1" max="10" value="5" class="dol-stress-slider" id="dol-stress" aria-label="Stress du jour, de 1 à 10" />
         </div>
 
         <div class="journal-block">
-          <div class="jblock-title">💊 Médicaments pris</div>
+          <div class="jblock-title"><span data-ico="medicament"></span>Médicaments pris</div>
           <input type="text" class="field" id="dol-meds" aria-label="Médicaments pris" placeholder="Ex : paracétamol 1 g" />
         </div>
 
         <div class="journal-block">
-          <div class="jblock-title">🏥 Action médicale</div>
+          <div class="jblock-title"><span data-ico="ordonnance"></span>Action médicale</div>
           <select class="field" id="dol-action" aria-label="Action médicale">
             <option value="">Aucune</option>
             <option value="generaliste">Généraliste</option>
@@ -781,12 +782,12 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
         </div>
 
         <div class="journal-block">
-          <div class="jblock-title">📝 Arrêt de travail</div>
+          <div class="jblock-title"><span data-ico="travail"></span>Arrêt de travail</div>
           <button type="button" class="btn-secondary full-width" onclick="ouvrirPeriodeTravail('A')">🩺 Noter un arrêt</button>
         </div>
 
         <div class="journal-block">
-          <div class="jblock-title">💭 Notes (déclencheurs, contexte)</div>
+          <div class="jblock-title"><span data-ico="journal"></span>Notes (déclencheurs, contexte)</div>
           <textarea class="field" id="dol-notes" aria-label="Notes : déclencheurs, contexte" rows="3" placeholder="Ex : crise survenue après une journée stressante..."></textarea>
         </div>
 
@@ -806,7 +807,7 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
         <div class="journal-block">
           <div class="jblock-title">📊 Évolution douleur + stress (30 derniers jours)</div>
           <svg id="dol-chart" viewBox="0 0 600 200" preserveAspectRatio="none" style="width:100%;height:200px;"></svg>
-          <div style="display:flex;gap:16px;justify-content:center;margin-top:8px;font-size:0.78rem;color:var(--text-mid);">
+          <div style="display:flex;gap:16px;justify-content:center;margin-top:8px;font-size:.8125rem;color:var(--text-mid);">
             <span>━ Douleur EVA</span>
             <span style="color:#d4a574;">┄ Stress</span>
           </div>
@@ -867,20 +868,15 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
   font-family: inherit;
   cursor: pointer;
   transition: transform 0.15s, box-shadow 0.15s;
-  font-size: 0.78rem;
+  font-size: .8125rem;
   color: #2d2820;
   padding: 0;
 }
-.dol-eva-btn[data-val="0"], .dol-eva-btn[data-val="1"], .dol-eva-btn[data-val="2"] { background: #d4e4cf; }
-.dol-eva-btn[data-val="3"], .dol-eva-btn[data-val="4"] { background: #e8d9b8; }
-.dol-eva-btn[data-val="5"], .dol-eva-btn[data-val="6"] { background: #ecc89a; }
-.dol-eva-btn[data-val="7"], .dol-eva-btn[data-val="8"] { background: #d99b7a; color: #fff; }
-.dol-eva-btn[data-val="9"], .dol-eva-btn[data-val="10"] { background: #b85450; color: #fff; }
-.dol-eva-btn.selected { transform: scale(1.15); box-shadow: 0 0 0 2px var(--green-deep, #2d4a3e); }
+.dol-eva-btn.selected { transform: scale(1.15); box-shadow: 0 0 0 2px var(--green-deep, #4a6b3a); }
 .dol-eva-labels {
   display: flex;
   justify-content: space-between;
-  font-size: 0.7rem;
+  font-size: .8125rem;
   color: var(--text-mid);
   margin-top: 6px;
 }
@@ -898,7 +894,7 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
   width: 22px;
   height: 22px;
   background: #fff;
-  border: 2px solid var(--green-deep, #2d4a3e);
+  border: 2px solid var(--green-deep, #4a6b3a);
   border-radius: 50%;
   cursor: pointer;
 }
@@ -906,7 +902,7 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
   width: 22px;
   height: 22px;
   background: #fff;
-  border: 2px solid var(--green-deep, #2d4a3e);
+  border: 2px solid var(--green-deep, #4a6b3a);
   border-radius: 50%;
   cursor: pointer;
 }
@@ -926,22 +922,22 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
   align-items: center;
   margin-bottom: 8px;
 }
-.dol-entry-date { font-size: 0.85rem; color: var(--text-mid); }
-.dol-entry-eva { font-size: 1.4rem; font-weight: 600; color: var(--green-deep, #2d4a3e); }
-.dol-entry-eva .max { font-size: 0.85rem; color: var(--text-mid); font-weight: 400; }
+.dol-entry-date { font-size: .8125rem; color: var(--text-mid); }
+.dol-entry-eva { font-size: 1.3125rem; font-weight: 600; color: var(--green-deep, #4a6b3a); }
+.dol-entry-eva .max { font-size: .8125rem; color: var(--text-mid); font-weight: 400; }
 .dol-entry-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   margin: 8px 0;
-  font-size: 0.78rem;
+  font-size: .8125rem;
 }
-.dol-tag { padding: 3px 9px; border-radius: 12px; background: #f5f1ea; color: var(--text-mid); }
+.dol-tag { padding: 3px 9px; border-radius: 14px; background: #f5f1ea; color: var(--text-mid); }
 .dol-tag-action { background: rgba(184, 84, 80, 0.12); color: #b85450; }
 .dol-tag-stress { background: rgba(212, 165, 116, 0.18); color: #8a6f3a; }
 .dol-tag-med { background: rgba(122, 144, 112, 0.15); color: #5a7050; }
 .dol-entry-notes {
-  font-size: 0.85rem;
+  font-size: .8125rem;
   color: var(--text-mid);
   font-style: italic;
   margin-top: 6px;
@@ -953,7 +949,7 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
 }
 .dol-btn-small {
   padding: 6px 10px;
-  font-size: 0.78rem;
+  font-size: .8125rem;
   background: transparent;
   color: var(--text-mid);
   border: 1px solid #e8e0d3;
@@ -976,8 +972,8 @@ try { var t = localStorage.getItem('flora_theme'); if (t === 'dark' || (t === 'a
   text-align: center;
   border: 1px solid #e8e0d3;
 }
-.dol-stat-num { font-size: 1.8rem; font-weight: 600; color: var(--green-deep, #2d4a3e); }
-.dol-stat-label { font-size: 0.72rem; color: var(--text-mid); margin-top: 4px; }
+.dol-stat-num { font-size: 1.75rem; font-weight: 600; color: var(--green-deep, #4a6b3a); }
+.dol-stat-label { font-size: .8125rem; color: var(--text-mid); margin-top: 4px; }
 .dol-empty {
   text-align: center;
   padding: 40px 20px;

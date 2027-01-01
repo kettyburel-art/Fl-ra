@@ -11,7 +11,7 @@
 #bottom-nav .nav-icon { display: flex; align-items: center; justify-content: center; width: 44px; height: 30px; }
 #bottom-nav .nav-icon .fl-ico, .icon-btn .fl-ico { width: 27px; height: 27px; }
 #bottom-nav .nav-btn:not(.active) .fl-ico { opacity: .78; }
-#bottom-nav .nav-label { font-size: .7rem; font-family: var(--font-body); }
+#bottom-nav .nav-label { font-size: var(--t-note); font-family: var(--font-body); }
 .icon-btn { min-width: 44px; min-height: 44px; opacity: 1; display: flex; align-items: center; justify-content: center; }
 .header-right { gap: 2px; margin-right: -8px; }
 #app[data-page="accueil"] #header-greeting { display: none; }
@@ -57,9 +57,9 @@
   background: var(--hills) bottom / 100% 92px no-repeat, var(--astre), linear-gradient(180deg, var(--ciel-2), var(--ciel-3) 74%);
 }
 #page-accueil .hero-text { max-width: 74%; }
-#page-accueil .hero-text h1 { font-size: 1.72rem; line-height: 1.22; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+#page-accueil .hero-text h1 { font-size: var(--t-accueil); line-height: 1.22; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
 #page-accueil .page-hero .hero-text h1, #page-accueil .page-hero #dash-date { color: var(--ciel-texte) !important; text-shadow: none; }
-#page-accueil .page-hero #dash-date { font-size: .95rem; margin: 4px 0 0; }
+#page-accueil .page-hero #dash-date { font-size: var(--t-petit); margin: 4px 0 0; }
 #page-accueil #dash-date::first-letter { text-transform: uppercase; }
 #app[data-ciel="nuit"] .fs-ombre { display: block; background: linear-gradient(to top, rgba(12, 18, 40, .7), rgba(12, 18, 40, .35) 55%, transparent); }
 #app[data-ciel="nuit"] .fs-fly, #app[data-ciel="soir"] .fs-fly:nth-last-child(-n+4) { display: block; }
@@ -70,11 +70,11 @@
 .fl-tableau { flex: 0 0 43%; margin: -30px 0 0 -2px; border: 5px solid #fff; border-radius: 12px 10px 14px 10px; box-shadow: 0 5px 14px rgba(60, 45, 25, .3); transform: rotate(-2.500deg); overflow: hidden; background: #f4e4c4; aspect-ratio: 4 / 3; font-size: 2.600rem; display: flex; align-items: center; justify-content: center; }
 .fl-plat-texte { flex: 1; min-width: 0; }
 .fl-plat-texte > span { display: block; }
-.fl-plat-quand { font-size: .92rem; font-weight: 700; color: #4a6b3a; }
-.fl-plat-nom { font-family: var(--font-display); font-weight: 700; font-size: 1.18rem; line-height: 1.3; margin: 2px 0 4px; overflow-wrap: anywhere; }
-.fl-plat-temps { font-size: .86rem; color: #6b5d4b; }
+.fl-plat-quand { font-size: var(--t-petit); font-weight: 700; color: #4a6b3a; }
+.fl-plat-nom { font-family: var(--font-display); font-weight: 700; font-size: var(--t-fort); line-height: 1.3; margin: 2px 0 4px; overflow-wrap: anywhere; }
+.fl-plat-temps { font-size: var(--t-note); color: #6b5d4b; }
 .fl-plat-choix { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.fl-bouton { flex: 1 1 auto; min-height: 46px; padding: 8px 14px; border: 1.5px solid #4a6b3a; border-radius: 999px; background: #4a6b3a; color: #fffdf3 !important; font: 700 .9rem var(--font-body); cursor: pointer; }
+.fl-bouton { flex: 1 1 auto; min-height: 46px; padding: 8px 14px; border: 1.5px solid #4a6b3a; border-radius: 999px; background: #4a6b3a; color: #fffdf3 !important; font: 700 var(--t-petit) var(--font-body); cursor: pointer; }
 .fl-bouton-clair { background: transparent; color: #4a6b3a !important; border-color: transparent; }
 .fl-devant { position: absolute; z-index: 2; left: 0; right: 0; bottom: -1px; height: 36px; pointer-events: none; }
 .fl-devant svg { width: 100%; height: 100%; display: block; }
@@ -83,51 +83,51 @@
 
 /* ---------- 4. LES RUBRIQUES : une feuille de carnet, pas des cartes ---------- */
 .fl-rubrique, #page-accueil .today-meals-block { margin: 0 0 30px; padding: 0; background: none; border: 0; box-shadow: none; border-radius: 0; }
-.fl-rubrique > h2, .today-meals-block > h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.28rem; line-height: 1.3; margin: 0 0 8px; color: var(--text-dark); }
-.fl-aide { font-size: .94rem; line-height: 1.55; color: var(--text-mid); margin: 0; }
+.fl-rubrique > h2, .today-meals-block > h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--t-rubrique); line-height: 1.3; margin: 0 0 8px; color: var(--text-dark); }
+.fl-aide { font-size: var(--t-petit); line-height: 1.55; color: var(--text-mid); margin: 0; }
 
 .fl-repas { display: grid; grid-template-columns: 54px 64px 1fr; gap: 12px; align-items: center; width: 100%; min-height: 68px; padding: 8px 0; border: 0; border-bottom: 1.5px solid var(--cream-dark); background: none; color: var(--text-dark); font: inherit; text-align: left; cursor: pointer; }
-.fl-repas-quand { font-size: .92rem; color: var(--text-light); }
-.fl-repas-image { width: 64px; height: 48px; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 1.500rem; }
+.fl-repas-quand { font-size: var(--t-petit); color: var(--text-light); }
+.fl-repas-image { width: 64px; height: 48px; border-radius: var(--r-petit); overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: var(--t-page); }
 .fl-repas-image > .fl-ico { width: 24px; height: 24px; }
-.fl-repas-nom { font-size: 1rem; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+.fl-repas-nom { font-size: var(--t-texte); font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
 .fl-passe .fl-repas-nom { color: var(--text-light); font-weight: 400; }
 .fl-passe .fl-repas-image { opacity: .6; }
 .fl-liens { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 4px; }
-.fl-liens button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: 700 .92rem var(--font-body); cursor: pointer; }
+.fl-liens button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: 700 var(--t-petit) var(--font-body); cursor: pointer; }
 
 /* ---------- 5. À NOTER ---------- */
 #fl-noter { padding: 16px; margin-left: -4px; margin-right: -4px; background: var(--white); border: 1.5px solid var(--cream-dark); border-radius: 22px 18px 24px 20px; }
 #fl-noter .nuit-carte { padding: 0; margin: 0 0 16px; background: none; border: 0; border-radius: 0; box-shadow: none; text-align: left; }
-#fl-noter .nuit-titre { font-size: 1rem; }
+#fl-noter .nuit-titre { font-size: var(--t-texte); }
 #fl-noter .nuit-liens { justify-content: flex-start; gap: 22px; margin-top: 2px; }
 #fl-noter .nuit-lien { padding: 4px 0; }
 .nuit-btn .fl-ico { margin-right: 6px; }
 /* En journée, la sieste et l'ordonnance restent discrètes ; le vert plein est gardé pour la nuit */
 #fl-noter .nuit-btn-calme, #fl-noter .nuit-btn[data-prise="ordonnance"] { background: var(--green-pale); color: var(--text-dark); }
 .fl-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.fl-duo button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 96px; padding: 12px; border: 0; border-radius: 16px; background: var(--cream); color: var(--text-dark); font: 400 .86rem/1.35 var(--font-body); text-align: left; cursor: pointer; }
-.fl-duo strong { font-size: 1rem; }
-.fl-duo .fl-ico { font-size: 1.200rem; margin-bottom: 4px; }
-.fl-duo small { font-size: .86rem; color: var(--text-mid); }
+.fl-duo button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 96px; padding: 12px; border: 0; border-radius: var(--r-carte); background: var(--cream); color: var(--text-dark); font: 400 var(--t-note)/1.35 var(--font-body); text-align: left; cursor: pointer; }
+.fl-duo strong { font-size: var(--t-texte); }
+.fl-duo .fl-ico { font-size: var(--t-fort); margin-bottom: 4px; }
+.fl-duo small { font-size: var(--t-note); color: var(--text-mid); }
 .fl-duo .fl-duo-douleur { background: #fbe6d9; }
 [data-theme="dark"] .fl-duo .fl-duo-douleur { background: #4a3440; }
 
 /* ---------- 6. MA SEMAINE ---------- */
 .fl-nuits { display: flex; align-items: flex-end; gap: 6px; margin: 14px 0 12px; }
 .fl-nuits.hidden { display: none; }
-.fl-nuit { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; font-size: .8rem; color: var(--text-mid); }
-.fl-nuit-h { font-size: .76rem; white-space: nowrap; }
+.fl-nuit { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; font-size: var(--t-note); color: var(--text-mid); }
+.fl-nuit-h { font-size: var(--t-note); white-space: nowrap; }
 .fl-nuit-barre { width: 100%; max-width: 30px; background: #7ea5cf; border-radius: 9px 7px 3px 3px; }
 .fl-nuit-barre.fl-vide { background: var(--cream-dark); }
 .fl-auj .fl-nuit-j { font-weight: 700; color: var(--text-dark); }
 
 /* ---------- 7. CUISINE ET CONSEIL ---------- */
-.fl-ligne { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding: 8px 0; border: 0; border-bottom: 1.5px solid var(--cream-dark); background: none; color: var(--text-dark); font: 500 1rem/1.35 var(--font-body); text-align: left; cursor: pointer; }
+.fl-ligne { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding: 8px 0; border: 0; border-bottom: 1.5px solid var(--cream-dark); background: none; color: var(--text-dark); font: 500 var(--t-texte)/1.35 var(--font-body); text-align: left; cursor: pointer; }
 .fl-ligne:last-child { border-bottom: 0; }
-.fl-ligne-ico { flex: 0 0 48px; display: flex; justify-content: center; font-size: 1.300rem; }
-.fl-ligne small { display: block; font-size: .88rem; font-weight: 400; color: var(--text-light); }
-.fl-conseil #conseil-text { font-size: .96rem; line-height: 1.6; color: var(--text-mid); margin: 0; min-height: 4.800em; }
+.fl-ligne-ico { flex: 0 0 48px; display: flex; justify-content: center; font-size: var(--t-rubrique); }
+.fl-ligne small { display: block; font-size: var(--t-petit); font-weight: 400; color: var(--text-light); }
+.fl-conseil #conseil-text { font-size: var(--t-petit); line-height: 1.6; color: var(--text-mid); margin: 0; min-height: 4.800em; }
 #page-accueil button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 #page-accueil button:active { opacity: .8; }
 @media (prefers-reduced-motion: reduce) { #page-accueil, #page-accueil * { animation: none !important; transition: none !important; } }
@@ -143,10 +143,10 @@
 /* ---------- 9. ONGLETS DU JOURNAL : les cinq visibles ensemble ---------- */
 /* Texte agrandi dans le téléphone : ils passent sur deux lignes, jamais hors écran */
 #page-journal .journal-tabs { flex-wrap: wrap; gap: 5px; margin-left: -8px; margin-right: -8px; overflow: visible; }
-#page-journal .jtab { flex: 1 1 auto; min-width: 0; min-height: 62px; padding: 7px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 15px; font-size: .78rem; line-height: 1.2; letter-spacing: 0; white-space: nowrap; }
+#page-journal .jtab { flex: 1 1 auto; min-width: 0; min-height: 62px; padding: 7px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: var(--r-champ); font-size: var(--t-note); line-height: 1.2; letter-spacing: 0; white-space: nowrap; }
 #page-journal .jtab .fl-ico { width: 24px; height: 24px; display: block; }
 #page-journal .jtab.active .fl-ico { stroke: #fffdf3; }
-@media (max-width: 374px) { #page-journal .journal-tabs { gap: 3px; } #page-journal .jtab { font-size: .72rem; padding: 7px 2px; } }
+@media (max-width: 374px) { #page-journal .journal-tabs { gap: 3px; } #page-journal .jtab { font-size: var(--t-note); padding: 7px 2px; } }
 
 /* Mode nuit : la carte du plat ne reste plus blanche */
 [data-theme="dark"] .fl-plat { background: #28325a; color: #f3ecd9; box-shadow: 0 8px 20px rgba(0, 0, 0, .35); }

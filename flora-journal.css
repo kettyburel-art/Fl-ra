@@ -6,8 +6,8 @@
 
 /* ---------- 1. LE CIEL ---------- */
 #page-journal.jr .jr-ciel { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin: -20px -18px 4px; padding: 14px 18px 62px; color: var(--ciel-texte); background: var(--hills) bottom -1px left 0 / 100% 50px no-repeat, linear-gradient(180deg, var(--ciel-2), var(--ciel-3) 80%); }
-#page-journal.jr .jr-ciel h2 { margin: 0; font-family: var(--font-display); font-size: 1.66rem; line-height: 1.22; font-weight: 700; color: var(--ciel-texte) !important; text-shadow: none; overflow-wrap: anywhere; }
-#page-journal.jr .jr-ciel p { margin: 2px 0 0; font-size: .95rem; color: var(--ciel-texte) !important; }
+#page-journal.jr .jr-ciel h2 { margin: 0; font-family: var(--font-display); font-size: var(--t-accueil); line-height: 1.22; font-weight: 700; color: var(--ciel-texte) !important; text-shadow: none; overflow-wrap: anywhere; }
+#page-journal.jr .jr-ciel p { margin: 2px 0 0; font-size: var(--t-petit); color: var(--ciel-texte) !important; }
 #page-journal.jr .jr-titres { min-width: 0; }
 #page-journal.jr .jr-jours { flex: none; display: flex; margin-right: -8px; }
 #page-journal.jr .jr-jours[hidden], #page-journal.jr .journal-date-nav[hidden], #page-journal.jr .jr-corps[hidden] { display: none; }
@@ -17,7 +17,7 @@
 
 /* ---------- 2. LES ONGLETS ---------- */
 #page-journal.jr .journal-tabs { gap: 0; margin: 0 -10px 16px; padding: 0; background: none; border: 0; }
-#page-journal.jr .jtab, #page-journal.jr .jtab.active, [data-theme="dark"] #page-journal.jr .jtab, [data-theme="dark"] #page-journal.jr .jtab.active { position: relative; padding: 4px 2px 10px; border: 0 !important; border-radius: 12px; background: none !important; box-shadow: none; color: var(--text-dark) !important; font-weight: 500; }
+#page-journal.jr .jtab, #page-journal.jr .jtab.active, [data-theme="dark"] #page-journal.jr .jtab, [data-theme="dark"] #page-journal.jr .jtab.active { position: relative; padding: 4px 2px 10px; border: 0 !important; border-radius: var(--r-champ); background: none !important; box-shadow: none; color: var(--text-dark) !important; font-weight: 500; }
 #page-journal.jr .jtab.active { font-weight: 700; }
 #page-journal.jr .jtab.active::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 26px; height: 4px; margin-left: -13px; border-radius: 4px; background: var(--accent); }
 #page-journal.jr .jtab.active .fl-ico { stroke: #5a4431; }
@@ -26,44 +26,44 @@
 /* ---------- 3. SOMMEIL EN DIRECT ET MÉDICAMENTS ---------- */
 #page-journal.jr #jtab-today > .nuit-carte { margin: 0 0 14px; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; text-align: left; }
 #page-journal.jr .nuit-liens { justify-content: flex-start; gap: 22px; margin-top: 2px; }
-#page-journal.jr .nuit-lien { padding: 4px 0; color: var(--accent); font-weight: 700; font-size: .92rem; }
+#page-journal.jr .nuit-lien { padding: 4px 0; color: var(--accent); font-weight: 700; font-size: var(--t-petit); }
 #page-journal.jr .nuit-btn-calme, #page-journal.jr #prises-journal .nuit-btn[data-prise="ordonnance"] { background: var(--green-pale); color: var(--text-dark); }
 #page-journal.jr .nuit-btn-calme .fl-ico, #page-journal.jr #prises-journal .nuit-btn[data-prise="ordonnance"] .fl-ico { stroke: #5a4431; }
 [data-theme="dark"] #page-journal.jr .nuit-btn .fl-ico { stroke: #f3ecd9 !important; }
 
 /* ---------- 4. LES RUBRIQUES ---------- */
 #page-journal.jr .jr-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 22px 0 8px; }
-#page-journal.jr .jr-tete h3 { margin: 0; font-family: var(--font-display); font-size: 1.28rem; line-height: 1.3; font-weight: 700; color: var(--text-dark); }
-#page-journal.jr .jr-rapide { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--green-pale); color: var(--text-dark); font: 700 .92rem var(--font-body); cursor: pointer; }
+#page-journal.jr .jr-tete h3 { margin: 0; font-family: var(--font-display); font-size: var(--t-rubrique); line-height: 1.3; font-weight: 700; color: var(--text-dark); }
+#page-journal.jr .jr-rapide { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--green-pale); color: var(--text-dark); font: 700 var(--t-petit) var(--font-body); cursor: pointer; }
 #page-journal.jr .jr-rub { border-top: 1.5px solid var(--cream-dark); }
 [data-theme="dark"] #page-journal.jr .jr-rub { border-top-color: #3a4568; }
-#page-journal.jr .jr-ligne { display: grid; grid-template-columns: 30px minmax(0, 1fr) 22px; gap: 14px; align-items: center; width: 100%; min-height: 62px; padding: 7px 0; border: 0; background: none; color: var(--text-dark); font: 400 1rem/1.35 var(--font-body); text-align: left; cursor: pointer; }
+#page-journal.jr .jr-ligne { display: grid; grid-template-columns: 30px minmax(0, 1fr) 22px; gap: 14px; align-items: center; width: 100%; min-height: 62px; padding: 7px 0; border: 0; background: none; color: var(--text-dark); font: 400 var(--t-texte)/1.35 var(--font-body); text-align: left; cursor: pointer; }
 #page-journal.jr .jr-ligne .fl-ico { width: 28px; height: 28px; }
 #page-journal.jr .jr-ligne strong, #page-journal.jr .jr-ligne small { display: block; overflow-wrap: anywhere; }
-#page-journal.jr .jr-ligne small { font-size: .88rem; color: var(--text-mid); }
+#page-journal.jr .jr-ligne small { font-size: var(--t-petit); color: var(--text-mid); }
 #page-journal.jr .jr-ligne > svg:last-child { color: var(--text-light); transition: transform .18s; }
 #page-journal.jr .jr-ligne[aria-expanded="true"] > svg:last-child { transform: rotate(180deg); }
 #page-journal.jr .jr-corps { padding: 4px 0 20px; color: var(--text-dark); }
 #page-journal.jr .jr-corps .journal-block, #page-journal.jr .jr-corps #travail-jour { margin: 0; padding: 0; background: none !important; border: 0; border-radius: 0; box-shadow: none; text-align: left; }
 #page-journal.jr .jr-corps .jblock-title, #page-journal.jr .jr-corps #travail-jour .nuit-titre { display: none; }
-#page-journal.jr .jr-sous { display: block; margin: 16px 0 8px; font-weight: 700; font-size: .95rem; color: var(--text-dark); }
-#page-journal.jr .jr-lien { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: 700 .92rem var(--font-body); cursor: pointer; }
-#page-journal.jr .jr-corps select, #page-journal.jr .jr-corps textarea, #page-journal.jr .jr-corps input { box-sizing: border-box; border: 1.5px solid var(--earth-light); border-radius: 14px; background-color: var(--white); color: var(--text-dark); font-family: var(--font-body); font-size: 1rem !important; }
+#page-journal.jr .jr-sous { display: block; margin: 16px 0 8px; font-weight: 700; font-size: var(--t-petit); color: var(--text-dark); }
+#page-journal.jr .jr-lien { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: 700 var(--t-petit) var(--font-body); cursor: pointer; }
+#page-journal.jr .jr-corps select, #page-journal.jr .jr-corps textarea, #page-journal.jr .jr-corps input { box-sizing: border-box; border: 1.5px solid var(--earth-light); border-radius: var(--r-champ); background-color: var(--white); color: var(--text-dark); font-family: var(--font-body); font-size: var(--t-texte) !important; }
 #page-journal.jr .jr-corps select { min-height: 48px; padding: 0 12px !important; font-weight: 700; }
 
 /* Ma nuit */
-#page-journal.jr .jr-info { margin-bottom: 12px; padding: 12px 14px; border-radius: 16px; background: var(--cream-dark); font-size: .92rem; line-height: 1.45; }
-#page-journal.jr .jr-info button { display: block; min-height: 44px; margin-top: 8px; padding: 6px 16px; border: 0; border-radius: 22px; background: var(--accent-fond); color: #fffdf3; font: 700 .92rem var(--font-body); cursor: pointer; }
+#page-journal.jr .jr-info { margin-bottom: 12px; padding: 12px 14px; border-radius: var(--r-carte); background: var(--cream-dark); font-size: var(--t-petit); line-height: 1.45; }
+#page-journal.jr .jr-info button { display: block; min-height: 44px; margin-top: 8px; padding: 6px 16px; border: 0; border-radius: var(--r-feuille); background: var(--accent-fond); color: #fffdf3; font: 700 var(--t-petit) var(--font-body); cursor: pointer; }
 #page-journal.jr .jr-heures { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; }
-#page-journal.jr .jr-heures label { font-size: .9rem; color: var(--text-mid); }
-#page-journal.jr .jr-heures select { display: block; width: 100%; margin-top: 4px; font-size: 1.1rem !important; }
+#page-journal.jr .jr-heures label { font-size: var(--t-petit); color: var(--text-mid); }
+#page-journal.jr .jr-heures select { display: block; width: 100%; margin-top: 4px; font-size: var(--t-fort) !important; }
 #page-journal.jr .jr-cycle { display: flex; align-items: center; gap: 10px; min-height: 44px; }
-#page-journal.jr .jr-cycle span { flex: 1; color: var(--text-mid); font-size: .92rem; }
+#page-journal.jr .jr-cycle span { flex: 1; color: var(--text-mid); font-size: var(--t-petit); }
 #page-journal.jr .jr-cycle button { width: 44px; height: 44px; padding: 0; margin-right: -10px; border: 0; background: none; color: var(--text-mid); cursor: pointer; }
 #page-journal.jr .jr-rang { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; }
 #page-journal.jr .jr-rang > div { display: flex; align-items: center; gap: 6px; }
-#page-journal.jr .jr-rang strong { width: 32px; text-align: center; font-size: 1.2rem; }
-#page-journal.jr .jr-rond { width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: var(--cream-dark); color: var(--text-dark); font: 700 1.35rem/1 var(--font-body); cursor: pointer; }
+#page-journal.jr .jr-rang strong { width: 32px; text-align: center; font-size: var(--t-fort); }
+#page-journal.jr .jr-rond { width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: var(--cream-dark); color: var(--text-dark); font: 700 var(--t-rubrique)/1 var(--font-body); cursor: pointer; }
 #page-journal.jr .jr-rang > .jr-etoiles { gap: 0; margin-right: -7px; }
 #page-journal.jr .jr-etoiles button { width: 44px; height: 46px; padding: 0; border: 0; background: none; cursor: pointer; }
 #page-journal.jr .jr-etoiles svg { width: 30px; height: 30px; fill: var(--white); stroke: var(--earth); stroke-width: 1.700; stroke-linejoin: round; vertical-align: middle; }
@@ -72,24 +72,24 @@
 
 /* Au réveil */
 #page-journal.jr .jr-humeurs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-#page-journal.jr .jr-humeurs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 84px; padding: 8px 2px; border: 2px solid transparent; border-radius: 16px; background: var(--white); color: var(--text-dark); font: 500 .88rem var(--font-body); cursor: pointer; }
+#page-journal.jr .jr-humeurs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 84px; padding: 8px 2px; border: 2px solid transparent; border-radius: var(--r-carte); background: var(--white); color: var(--text-dark); font: 500 var(--t-petit) var(--font-body); cursor: pointer; }
 #page-journal.jr .jr-humeurs button.active { border-color: var(--accent); background: var(--selection); font-weight: 700; }
 #page-journal.jr .jr-humeurs svg { width: 34px; height: 34px; fill: none; stroke: #5a4431; stroke-width: 1.700; stroke-linecap: round; }
 
 /* Douleurs */
-#page-journal.jr .jr-moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 12px; padding: 4px; border-radius: 26px; background: var(--cream-dark); }
-#page-journal.jr .jr-moments button { min-height: 44px; padding: 0 2px; border: 0; border-radius: 22px; background: none; color: var(--text-dark); font: 500 .94rem var(--font-body); cursor: pointer; }
+#page-journal.jr .jr-moments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 12px; padding: 4px; border-radius: var(--r-feuille); background: var(--cream-dark); }
+#page-journal.jr .jr-moments button { min-height: 44px; padding: 0 2px; border: 0; border-radius: var(--r-feuille); background: none; color: var(--text-dark); font: 500 var(--t-petit) var(--font-body); cursor: pointer; }
 #page-journal.jr .jr-moments button.active { background: var(--white); font-weight: 700; }
 [data-theme="dark"] #page-journal.jr .jr-moments button.active { background: #4a5a86; }
 #page-journal.jr .jr-echelle { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
-#page-journal.jr .jr-echelle button { height: 50px; padding: 0; border: 3px solid transparent; border-radius: 14px; font: 700 1.1rem var(--font-body); cursor: pointer; }
+#page-journal.jr .jr-echelle button { height: 50px; padding: 0; border: 3px solid transparent; border-radius: var(--r-champ); font: 700 var(--t-fort) var(--font-body); cursor: pointer; }
 #page-journal.jr .jr-echelle button.active { border-color: var(--text-dark); }
 [data-theme="dark"] #page-journal.jr .jr-echelle button.active { box-shadow: inset 0 0 0 2px #1b2236; }
-#page-journal.jr .jr-phrase { margin: 12px 0 0; font-size: .95rem; }
+#page-journal.jr .jr-phrase { margin: 12px 0 0; font-size: var(--t-petit); }
 
 /* Repas, habitudes, symptômes : mêmes contenus, plus faciles à toucher */
 #page-journal.jr .jr-puces { display: flex; flex-wrap: wrap; gap: 8px; }
-#page-journal.jr .jr-puce, #page-journal.jr .symptome-chip, #page-journal.jr .repas-mode-btn { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--earth-light); border-radius: 999px; background: var(--white); color: var(--text-dark); font: 500 .92rem var(--font-body); cursor: pointer; }
+#page-journal.jr .jr-puce, #page-journal.jr .symptome-chip, #page-journal.jr .repas-mode-btn { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--earth-light); border-radius: 999px; background: var(--white); color: var(--text-dark); font: 500 var(--t-petit) var(--font-body); cursor: pointer; }
 #page-journal.jr .jr-puce.active, #page-journal.jr .symptome-chip.active { border-color: var(--accent) !important; background: var(--selection) !important; color: var(--text-dark) !important; font-weight: 700; }
 #page-journal.jr .symptomes-grid { display: flex; flex-wrap: wrap; gap: 8px; }
 #page-journal.jr .jr-corps button[aria-label^="Verre "] { flex: 1 1 0; min-width: 0; max-width: 44px; height: 48px !important; }
@@ -101,23 +101,23 @@
 
 /* ---------- 5. ENREGISTRER, toujours à portée ---------- */
 #page-journal.jr .jr-garder { position: sticky; bottom: calc(-12px - var(--nav-height)); z-index: 3; margin: 14px -18px calc(-12px - var(--nav-height)); padding: 10px 18px 12px; background: linear-gradient(to top, var(--cream) 78%, transparent); }
-#page-journal.jr .jr-enregistrer { width: 100%; min-height: 54px; border: 0; border-radius: 999px; background: var(--accent-fond); color: #fffdf3; font: 700 1.05rem var(--font-body); cursor: pointer; }
+#page-journal.jr .jr-enregistrer { width: 100%; min-height: 54px; border: 0; border-radius: 999px; background: var(--accent-fond); color: #fffdf3; font: 700 var(--t-texte) var(--font-body); cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { #page-journal.jr .jr-ligne > svg:last-child { transition: none; } }
 @media (min-width: 640px) { #page-journal.jr .jr-echelle { grid-template-columns: repeat(11, minmax(0, 1fr)); } }
 
 /* ---------- Mes pas (flora-pas.js) ---------- */
-#page-journal .pas-aide { margin: 0 0 4px; font-size: .9rem; line-height: 1.45; color: var(--text-mid); }
+#page-journal .pas-aide { margin: 0 0 4px; font-size: var(--t-petit); line-height: 1.45; color: var(--text-mid); }
 #page-journal.jr .jr-corps .pas-champ { width: 112px; min-height: 46px; padding: 0 14px; text-align: right; font-weight: 700; }
 #page-journal .pas-champ[aria-invalid="true"] { border-color: #b5482f !important; }
-#page-journal .pas-etat { min-height: 1.4em; margin: 6px 0 0; font-size: .9rem; color: var(--accent); }
+#page-journal .pas-etat { min-height: 1.4em; margin: 6px 0 0; font-size: var(--t-petit); color: var(--accent); }
 #page-journal .pas-etat.pas-erreur { color: #a8432f; font-weight: 700; }
 [data-theme="dark"] #page-journal .pas-etat.pas-erreur { color: #f0a48e; }
-.pas-carte { margin-bottom: 12px; padding: 16px; border-radius: 22px; background: var(--white); color: var(--text-dark); }
-.pas-carte h3 { margin: 0 0 6px; font: 700 1rem var(--font-body); color: var(--accent); }
-.pas-grand { margin: 0; font-size: .95rem; }
-.pas-grand strong { font: 600 1.7rem var(--font-display); }
-.pas-petit { margin: 2px 0 0; font-size: .85rem; line-height: 1.45; color: var(--text-mid); }
+.pas-carte { margin-bottom: 12px; padding: 16px; border-radius: var(--r-feuille); background: var(--white); color: var(--text-dark); }
+.pas-carte h3 { margin: 0 0 6px; font: 700 var(--t-texte) var(--font-body); color: var(--accent); }
+.pas-grand { margin: 0; font-size: var(--t-petit); }
+.pas-grand strong { font: 600 var(--t-accueil) var(--font-display); }
+.pas-petit { margin: 2px 0 0; font-size: var(--t-note); line-height: 1.45; color: var(--text-mid); }
 .pas-barres { display: flex; align-items: flex-end; gap: 4px; height: 84px; margin-top: 14px; border-bottom: 1.5px solid var(--earth-light); }
 .pas-barres span { flex: 1; height: 100%; display: flex; align-items: flex-end; }
 .pas-barres i { display: block; width: 100%; border-radius: 6px 6px 0 0; background: #7eab5c; }
-.pas-dates { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: .78rem; color: var(--text-mid); }
+.pas-dates { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: var(--t-note); color: var(--text-mid); }

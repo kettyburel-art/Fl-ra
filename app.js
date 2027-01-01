@@ -96,32 +96,32 @@ window.floraSafeRemove = function(key) {
 
     /* === JOURNAL === */
     .journal-date-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px}
-    .date-nav-btn{background:var(--white);border:1.5px solid var(--cream-dark);border-radius:50%;width:38px;height:38px;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--text-mid)}
+    .date-nav-btn{background:var(--white);border:1.5px solid var(--cream-dark);border-radius:50%;width:38px;height:38px;font-size:1.125rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--text-mid)}
     .date-nav-btn:disabled{opacity:.3;cursor:not-allowed}
     .journal-date{text-align:center;font-family:var(--font-display);font-size:1rem;color:var(--text-mid);font-style:italic;flex:1}
-    .field{width:100%;padding:10px 12px;border:1.5px solid var(--cream-dark);border-radius:14px;font-size:0.95rem;font-family:var(--font-body);background:var(--white);outline:none;box-sizing:border-box}
+    .field{width:100%;padding:10px 12px;border:1.5px solid var(--cream-dark);border-radius:14px;font-size:.9375rem;font-family:var(--font-body);background:var(--white);outline:none;box-sizing:border-box}
 
     /* === AGENDA TOGGLE === */
-    .agenda-view-toggle{display:flex;gap:8px;margin-bottom:16px;background:var(--cream);padding:5px;border-radius:99px}
-    .agenda-toggle-btn{flex:1;padding:9px 10px;border:none;background:transparent;font-size:0.85rem;color:var(--text-mid);cursor:pointer;border-radius:99px;font-family:var(--font-body);font-weight:500;transition:all 0.18s}
-    .agenda-toggle-btn.active{background:var(--accent-fond);color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(45,74,62,0.2)}
+    .agenda-view-toggle{display:flex;gap:8px;margin-bottom:16px;background:var(--cream);padding:5px;border-radius:999px}
+    .agenda-toggle-btn{flex:1;padding:9px 10px;border:none;background:transparent;font-size:.8125rem;color:var(--text-mid);cursor:pointer;border-radius:999px;font-family:var(--font-body);font-weight:500;transition:all 0.18s}
+    .agenda-toggle-btn.active{background:var(--accent-fond);color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(90,70,40,0.2)}
 
     /* === AGENDA NAV === */
-    .agenda-month-nav{display:flex;align-items:center;justify-content:space-between;background:var(--white);border-radius:14px;padding:10px 14px;margin-bottom:16px;box-shadow:0 2px 8px rgba(45,74,62,0.08);gap:8px}
-    .agenda-nav-btn{background:var(--cream);border:none;border-radius:50%;width:36px;height:36px;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-dark);flex-shrink:0}
-    .agenda-period-label{flex:1;text-align:center;font-family:var(--font-display);font-size:1.05rem;color:var(--text-dark);font-style:italic;text-transform:capitalize}
+    .agenda-month-nav{display:flex;align-items:center;justify-content:space-between;background:var(--white);border-radius:14px;padding:10px 14px;margin-bottom:16px;box-shadow:0 2px 8px rgba(90,70,40,0.08);gap:8px}
+    .agenda-nav-btn{background:var(--cream);border:none;border-radius:50%;width:36px;height:36px;font-size:1.125rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-dark);flex-shrink:0}
+    .agenda-period-label{flex:1;text-align:center;font-family:var(--font-display);font-size:1rem;color:var(--text-dark);font-style:italic;text-transform:capitalize}
 
     /* === CALENDRIER MENSUEL === */
     .cal-headers{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:8px;padding:0 4px}
-    .cal-header-cell{text-align:center;font-size:0.7rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;padding:4px 0}
+    .cal-header-cell{text-align:center;font-size:.8125rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;padding:4px 0}
     .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:0 4px}
-    .cal-cell{aspect-ratio:1/1;background:var(--white);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;box-shadow:0 1px 3px rgba(45,74,62,0.06);transition:all 0.18s;min-width:0;padding:4px;box-sizing:border-box}
-    .cal-cell:hover{transform:scale(1.05);box-shadow:0 2px 8px rgba(45,74,62,0.15)}
+    .cal-cell{aspect-ratio:1/1;background:var(--white);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;box-shadow:0 1px 3px rgba(90,70,40,0.06);transition:all 0.18s;min-width:0;padding:4px;box-sizing:border-box}
+    .cal-cell:hover{transform:scale(1.05);box-shadow:0 2px 8px rgba(90,70,40,0.15)}
     .cal-cell-empty{background:transparent;box-shadow:none;cursor:default;pointer-events:none}
-    .cal-day-num{font-family:var(--font-display);font-size:0.95rem;font-weight:600;color:var(--text-dark);line-height:1}
+    .cal-day-num{font-family:var(--font-display);font-size:.9375rem;font-weight:600;color:var(--text-dark);line-height:1}
     .cal-cell.cal-today{background:var(--accent-fond)}
     .cal-cell.cal-today .cal-day-num{color:#fff}
-    .cal-cell.cal-selected{background:#a0735c;transform:scale(1.05)}
+    .cal-cell.cal-selected{background:#8a5a3c;transform:scale(1.05)}
     .cal-cell.cal-selected .cal-day-num{color:#fff}
     .cal-cell.cal-has-meals:not(.cal-today):not(.cal-selected){background:var(--cream)}
     .cal-dots{display:flex;gap:3px;margin-top:3px}
@@ -133,84 +133,84 @@ window.floraSafeRemove = function(key) {
     /* === DRAWER JOUR === */
     #agenda-day-drawer{margin-top:20px}
     #agenda-day-drawer.hidden{display:none}
-    .drawer-card{background:var(--white);border-radius:22px;padding:18px;box-shadow:0 4px 16px rgba(45,74,62,0.12);border:2px solid #c8e6d4}
+    .drawer-card{background:var(--white);border-radius:24px;padding:18px;box-shadow:0 4px 16px rgba(90,70,40,0.12);border:2px solid #dcecc8}
     .drawer-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--cream-dark)}
-    .drawer-day{font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:var(--text-dark);text-transform:capitalize}
-    .drawer-sub{font-size:0.78rem;color:var(--text-light);margin-top:2px}
-    .drawer-close{background:var(--cream);border:none;border-radius:50%;width:32px;height:32px;font-size:0.9rem;cursor:pointer;color:var(--text-mid);flex-shrink:0}
+    .drawer-day{font-family:var(--font-display);font-size:1.125rem;font-weight:600;color:var(--text-dark);text-transform:capitalize}
+    .drawer-sub{font-size:.8125rem;color:var(--text-light);margin-top:2px}
+    .drawer-close{background:var(--cream);border:none;border-radius:50%;width:32px;height:32px;font-size:.9375rem;cursor:pointer;color:var(--text-mid);flex-shrink:0}
     .drawer-meals{display:flex;flex-direction:column;gap:10px}
     .drawer-meal{background:var(--cream);border-radius:14px;padding:12px 14px;cursor:pointer;position:relative;transition:all 0.18s}
-    .drawer-meal:hover{background:#c8e6d4}
+    .drawer-meal:hover{background:#dcecc8}
     .drawer-meal-empty{border:2px dashed var(--cream-dark);background:var(--white)}
-    .drawer-meal-empty:hover{border-color:#3d6b58;background:var(--cream)}
-    .drawer-meal-label{font-size:0.7rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px}
+    .drawer-meal-empty:hover{border-color:#55783f;background:var(--cream)}
+    .drawer-meal-label{font-size:.8125rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px}
     .drawer-meal-content{display:flex;align-items:center;gap:10px}
-    .drawer-meal-emoji{font-size:1.3rem}
-    .drawer-meal-name{font-size:0.92rem;color:var(--text-dark);font-weight:500}
-    .drawer-meal-empty-text{font-size:0.88rem;color:var(--text-light);font-style:italic}
-    .drawer-meal-clear{position:absolute;top:8px;right:8px;background:none;border:none;color:var(--text-light);font-size:0.85rem;cursor:pointer;padding:4px 8px}
+    .drawer-meal-emoji{font-size:1.3125rem}
+    .drawer-meal-name{font-size:.9375rem;color:var(--text-dark);font-weight:500}
+    .drawer-meal-empty-text{font-size:.9375rem;color:var(--text-light);font-style:italic}
+    .drawer-meal-clear{position:absolute;top:8px;right:8px;background:none;border:none;color:var(--text-light);font-size:.8125rem;cursor:pointer;padding:4px 8px}
 
         /* === DRAWER STYLE SÉRÉNITÉ === */
-    .serenite-drawer{background:#fdf6f0;border-radius:24px;padding:0;box-shadow:0 -4px 20px rgba(45,74,62,0.15);overflow:hidden;margin-top:16px}
+    .serenite-drawer{background:#fdf6f0;border-radius:24px;padding:0;box-shadow:0 -4px 20px rgba(90,70,40,0.15);overflow:hidden;margin-top:16px}
     .serenite-drawer-header{position:relative;padding:16px 18px 12px;background:#fdf6f0;border-bottom:1px solid rgba(160,115,92,0.1)}
-    .serenite-drawer-handle{width:40px;height:4px;background:rgba(160,115,92,0.3);border-radius:99px;margin:0 auto 14px}
+    .serenite-drawer-handle{width:40px;height:4px;background:rgba(160,115,92,0.3);border-radius:999px;margin:0 auto 14px}
     .serenite-drawer-titles{padding-right:40px}
-    .serenite-day-label{font-size:0.7rem;font-weight:600;color:#a0735c;letter-spacing:0.08em;margin-bottom:4px}
+    .serenite-day-label{font-size:.8125rem;font-weight:600;color:#8a5a3c;letter-spacing:0.08em;margin-bottom:4px}
     .serenite-drawer-title{font-family:var(--font-display);font-size:1.5rem;color:var(--text-dark);font-weight:600;line-height:1.2}
-    .serenite-drawer-close{position:absolute;top:16px;right:16px;background:rgba(160,115,92,0.1);border:none;border-radius:50%;width:34px;height:34px;font-size:0.9rem;cursor:pointer;color:var(--text-mid);display:flex;align-items:center;justify-content:center}
+    .serenite-drawer-close{position:absolute;top:16px;right:16px;background:rgba(160,115,92,0.1);border:none;border-radius:50%;width:34px;height:34px;font-size:.9375rem;cursor:pointer;color:var(--text-mid);display:flex;align-items:center;justify-content:center}
 
     .rappel-tdah{margin:14px 18px 0;padding:12px 14px;background:#f0e8f5;border-radius:14px;display:flex;gap:12px;align-items:center}
-    .rappel-icon{font-size:1.4rem;flex-shrink:0}
+    .rappel-icon{font-size:1.3125rem;flex-shrink:0}
     .rappel-content{flex:1;min-width:0}
-    .rappel-label{font-size:0.78rem;color:#7a4e8a;font-weight:600;margin-bottom:2px}
-    .rappel-text{font-size:0.88rem;color:#5a3070;font-weight:500;line-height:1.3}
+    .rappel-label{font-size:.8125rem;color:#55783f;font-weight:600;margin-bottom:2px}
+    .rappel-text{font-size:.9375rem;color:#5a3070;font-weight:500;line-height:1.3}
 
     .meals-list{padding:14px 18px 20px;display:flex;flex-direction:column;gap:14px}
 
-    .meal-card{background:var(--white);border-radius:18px;padding:16px;box-shadow:0 2px 8px rgba(45,74,62,0.06)}
+    .meal-card{background:var(--white);border-radius:18px;padding:16px;box-shadow:0 2px 8px rgba(90,70,40,0.06)}
     .meal-card-empty{cursor:pointer;border:2px dashed rgba(160,115,92,0.2);background:#fdfcfa;box-shadow:none}
-    .meal-card-empty:hover{border-color:#3d6b58;background:#fdf6f0}
+    .meal-card-empty:hover{border-color:#55783f;background:#fdf6f0}
 
     .meal-card-header{display:flex;align-items:center;gap:12px;margin-bottom:12px;position:relative}
     .meal-icon-circle{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
-    .meal-card-title{font-size:0.78rem;font-weight:700;color:#8a7e74;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px}
-    .meal-card-time{font-size:0.85rem;color:#a0735c;font-weight:500}
-    .meal-clear-btn{background:rgba(160,115,92,0.08);border:none;border-radius:50%;width:28px;height:28px;font-size:0.78rem;cursor:pointer;color:#8a7e74;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+    .meal-card-title{font-size:.8125rem;font-weight:700;color:#6b5d4b;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px}
+    .meal-card-time{font-size:.8125rem;color:#8a5a3c;font-weight:500}
+    .meal-clear-btn{background:rgba(160,115,92,0.08);border:none;border-radius:50%;width:28px;height:28px;font-size:.8125rem;cursor:pointer;color:#6b5d4b;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 
-    .meal-empty-cta{padding:14px;text-align:center;color:#a0735c;font-style:italic;font-size:0.92rem}
+    .meal-empty-cta{padding:14px;text-align:center;color:#8a5a3c;font-style:italic;font-size:.9375rem}
 
-    .meal-recipe-name{font-family:var(--font-display);font-size:1.25rem;color:var(--text-dark);font-weight:600;line-height:1.3;margin-bottom:14px;cursor:pointer}
-    .meal-recipe-name:hover{color:#a0735c}
+    .meal-recipe-name{font-family:var(--font-display);font-size:1.3125rem;color:var(--text-dark);font-weight:600;line-height:1.3;margin-bottom:14px;cursor:pointer}
+    .meal-recipe-name:hover{color:#8a5a3c}
 
     .meal-ingredients{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-    .ingredient-chip{background:#f5efe8;color:#5a4a40;padding:7px 12px;border-radius:10px;font-size:0.82rem;font-weight:500;line-height:1.2;display:inline-block}
+    .ingredient-chip{background:#f5efe8;color:#5a4a40;padding:7px 12px;border-radius:10px;font-size:.8125rem;font-weight:500;line-height:1.2;display:inline-block}
 
     .meal-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-    .meal-tag{padding:4px 10px;border-radius:6px;font-size:0.7rem;font-weight:700;letter-spacing:0.06em}
+    .meal-tag{padding:4px 10px;border-radius:6px;font-size:.8125rem;font-weight:700;letter-spacing:0.06em}
 
-    .meal-benefice{background:#f8f5f0;border-left:3px solid #c8a98a;padding:10px 12px;border-radius:8px;font-size:0.85rem;color:#5a4e44;line-height:1.5;font-style:italic}
+    .meal-benefice{background:#f8f5f0;border-left:3px solid #c8a98a;padding:10px 12px;border-radius:8px;font-size:.8125rem;color:#5a4e44;line-height:1.5;font-style:italic}
 
         /* === COMPLÉMENTS === */
-    .comp-card{background:var(--white);border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 6px rgba(45,74,62,0.06);cursor:pointer;transition:all 0.2s}
-    .comp-card:hover{box-shadow:0 3px 10px rgba(45,74,62,0.12)}
+    .comp-card{background:var(--white);border-radius:18px;padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 6px rgba(90,70,40,0.06);cursor:pointer;transition:all 0.2s}
+    .comp-card:hover{box-shadow:0 3px 10px rgba(90,70,40,0.12)}
     .comp-header{display:flex;align-items:center;gap:12px}
-    .comp-icon-circle{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
-    .comp-name{font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:var(--text-dark);line-height:1.2;margin-bottom:3px}
-    .comp-benefit{font-size:0.82rem;color:var(--text-mid);line-height:1.35}
-    .comp-arrow{color:#a0735c;font-size:1.2rem;transition:transform 0.2s;flex-shrink:0}
+    .comp-icon-circle{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3125rem;flex-shrink:0}
+    .comp-name{font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--text-dark);line-height:1.2;margin-bottom:3px}
+    .comp-benefit{font-size:.8125rem;color:var(--text-mid);line-height:1.35}
+    .comp-arrow{color:#8a5a3c;font-size:1.125rem;transition:transform 0.2s;flex-shrink:0}
     .comp-card.expanded .comp-arrow{transform:rotate(90deg)}
     .comp-details{max-height:0;overflow:hidden;transition:max-height 0.3s ease;margin-top:0}
     .comp-card.expanded .comp-details{max-height:500px;margin-top:14px;padding-top:14px;border-top:1px solid var(--cream-dark)}
     .comp-detail-row{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-bottom:1px solid #f5efe8}
     .comp-detail-row:last-child{border-bottom:none}
-    .comp-detail-label{font-size:0.7rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em}
-    .comp-detail-val{font-size:0.85rem;color:var(--text-dark);line-height:1.4}
-    .comp-science{margin-top:10px;background:var(--cream);border-radius:10px;padding:10px 12px;font-size:0.78rem;color:#5a4e44;font-style:italic;line-height:1.4}
+    .comp-detail-label{font-size:.8125rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em}
+    .comp-detail-val{font-size:.8125rem;color:var(--text-dark);line-height:1.4}
+    .comp-science{margin-top:10px;background:var(--cream);border-radius:10px;padding:10px 12px;font-size:.8125rem;color:#5a4e44;font-style:italic;line-height:1.4}
 
     /* === ANCIENS STYLES JOURNAL (sliders, mood, etc.) === */
-    .slider-douleur-j{width:100%;height:8px;border-radius:99px;background:linear-gradient(to right,#4caf50 0%,#ff9800 50%,#f44336 100%);outline:none;cursor:pointer;-webkit-appearance:none;appearance:none}
-    .slider-douleur-j::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--white);border:2.5px solid #2d4a3e;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}
-    .slider-douleur-j::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--white);border:2.5px solid #2d4a3e;cursor:pointer}
+    .slider-douleur-j{width:100%;height:8px;border-radius:999px;background:linear-gradient(to right,#4caf50 0%,#ff9800 50%,#f44336 100%);outline:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+    .slider-douleur-j::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--white);border:2.5px solid #4a6b3a;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+    .slider-douleur-j::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--white);border:2.5px solid #4a6b3a;cursor:pointer}
 
     /* === DARK MODE OVERRIDES — surcharge des styles injectés === */
     [data-theme="dark"] .comp-name { color: #f5efe8 !important; }
@@ -255,9 +255,9 @@ window.floraSafeRemove = function(key) {
       padding: 8px 12px;
       background:var(--white);
       border: 1.5px solid var(--cream-dark);
-      border-radius: 99px;
+      border-radius: 999px;
       font-family:var(--font-body);
-      font-size: 0.82rem;
+      font-size: .8125rem;
       font-weight: 500;
       color:var(--text-mid);
       cursor: pointer;
@@ -271,7 +271,7 @@ window.floraSafeRemove = function(key) {
     }
     .symptome-chip.active {
       background: #2d4a3e22;
-      border-color: #2d4a3e;
+      border-color: #4a6b3a;
       color:var(--text-dark);
       font-weight: 600;
     }
@@ -291,9 +291,9 @@ window.floraSafeRemove = function(key) {
       padding: 8px 14px;
       background:var(--cream);
       border: 1.5px solid var(--cream-dark);
-      border-radius: 99px;
+      border-radius: 999px;
       font-family:var(--font-body);
-      font-size: 0.82rem;
+      font-size: .8125rem;
       font-weight: 500;
       color:var(--text-dark);
       cursor: pointer;
@@ -312,7 +312,7 @@ window.floraSafeRemove = function(key) {
     .repas-libre-section { margin-bottom: 18px; }
     .repas-libre-label {
       display: block;
-      font-size: 0.75rem;
+      font-size: .8125rem;
       font-weight: 600;
       color:var(--text-dark);
       text-transform: uppercase;
@@ -321,7 +321,7 @@ window.floraSafeRemove = function(key) {
     }
     .repas-libre-categories { display: flex; flex-direction: column; gap: 14px; }
     .repas-libre-cat-title {
-      font-size: 0.78rem;
+      font-size: .8125rem;
       font-weight: 600;
       color:var(--text-light);
       margin-bottom: 6px;
@@ -331,9 +331,9 @@ window.floraSafeRemove = function(key) {
       padding: 7px 11px;
       background:var(--white);
       border: 1.5px solid var(--cream-dark);
-      border-radius: 99px;
+      border-radius: 999px;
       font-family:var(--font-body);
-      font-size: 0.78rem;
+      font-size: .8125rem;
       color:var(--text-mid);
       cursor: pointer;
       transition: all 0.15s ease;
@@ -342,7 +342,7 @@ window.floraSafeRemove = function(key) {
     .repas-libre-ing-chip:active { transform: scale(0.96); }
     .repas-libre-ing-chip.selected {
       background:var(--accent-fond);
-      border-color: #2d4a3e;
+      border-color: #4a6b3a;
       color: #fff;
       font-weight: 600;
     }
@@ -352,7 +352,7 @@ window.floraSafeRemove = function(key) {
       gap: 6px;
       padding: 10px;
       background:var(--cream);
-      border-radius: 12px;
+      border-radius: 14px;
       min-height: 40px;
     }
     .repas-libre-selected-chip {
@@ -362,20 +362,20 @@ window.floraSafeRemove = function(key) {
       padding: 5px 10px;
       background:var(--accent-fond);
       color: #fff;
-      border-radius: 99px;
-      font-size: 0.76rem;
+      border-radius: 999px;
+      font-size: .8125rem;
       font-weight: 500;
     }
     .repas-libre-selected-chip button {
       background: none; border: none; color: #fff;
-      cursor: pointer; padding: 0; font-size: 0.85rem; line-height: 1;
+      cursor: pointer; padding: 0; font-size: .8125rem; line-height: 1;
     }
     .repas-libre-benefices {
       margin-top: 10px;
       padding: 10px 12px;
       background: #e8f0ec;
       border-radius: 10px;
-      font-size: 0.78rem;
+      font-size: .8125rem;
       color:var(--text-dark);
       line-height: 1.4;
     }
@@ -383,7 +383,7 @@ window.floraSafeRemove = function(key) {
       text-align: center;
       padding: 26px 16px;
       background:var(--cream);
-      border-radius: 12px;
+      border-radius: 14px;
     }
     .repas-libre-save-toggle {
       display: flex;
@@ -391,11 +391,11 @@ window.floraSafeRemove = function(key) {
       gap: 10px;
       padding: 12px;
       background:var(--cream);
-      border-radius: 12px;
+      border-radius: 14px;
       cursor: pointer;
     }
     .repas-libre-save-label { display: flex; flex-direction: column; gap: 2px; }
-    .repas-libre-save-sub { font-size: 0.72rem; color:var(--text-light); }
+    .repas-libre-save-sub { font-size: .8125rem; color:var(--text-light); }
 
     /* === FLORA MODAL OVERLAY (modales custom comme repas libre) === */
     .flora-modal-overlay {
@@ -423,7 +423,7 @@ window.floraSafeRemove = function(key) {
       gap: 12px;
     }
     .flora-modal-overline {
-      font-size: 0.72rem;
+      font-size: .8125rem;
       color:var(--text-light);
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -432,7 +432,7 @@ window.floraSafeRemove = function(key) {
     }
     .flora-modal-title {
       font-family:var(--font-display);
-      font-size: 1.2rem;
+      font-size: 1.125rem;
       color:var(--text-dark);
       margin: 0;
       font-weight: 600;
@@ -459,9 +459,9 @@ window.floraSafeRemove = function(key) {
     .flora-btn-primary, .flora-btn-secondary {
       flex: 1;
       padding: 12px 16px;
-      border-radius: 99px;
+      border-radius: 999px;
       font-family:var(--font-body);
-      font-size: 0.9rem;
+      font-size: .9375rem;
       font-weight: 600;
       cursor: pointer;
       border: none;
@@ -481,10 +481,10 @@ window.floraSafeRemove = function(key) {
     /* === QUICK JOURNAL — moods & étoiles === */
     .quick-moods { display: flex; gap: 6px; justify-content: space-between; flex-wrap: wrap; }
     .quick-mood-emoji {
-      font-size: 1.7rem;
+      font-size: 1.75rem;
       cursor: pointer;
       padding: 8px;
-      border-radius: 12px;
+      border-radius: 14px;
       transition: all 0.15s ease;
       flex: 1 1 0;
       text-align: center;
@@ -495,7 +495,7 @@ window.floraSafeRemove = function(key) {
       background: #2d4a3e22;
     }
     .quick-mood-label {
-      font-size: 0.7rem; color:var(--text-light);
+      font-size: .8125rem; color:var(--text-light);
       text-align: center; margin-top: 2px;
     }
 
@@ -506,9 +506,9 @@ window.floraSafeRemove = function(key) {
       margin-top: 10px;
       background: #d4f5dd;
       color: #1a5c2e;
-      border-radius: 12px;
+      border-radius: 14px;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: .9375rem;
       animation: floraFadeOut 2.5s ease forwards;
     }
     @keyframes floraFadeOut {
@@ -521,7 +521,7 @@ window.floraSafeRemove = function(key) {
       padding: 12px 16px;
       border-radius: 14px;
       margin: 12px 0;
-      font-size: 0.85rem;
+      font-size: .8125rem;
       display: none;
     }
     .journal-nudge:not(:empty) { display: block; }
@@ -532,7 +532,7 @@ window.floraSafeRemove = function(key) {
     .journal-nudge-urgent {
       background: #fff4d6;
       color: #8a5e1a;
-      border-left: 3px solid #d4a843;
+      border-left: 3px solid #e8b44f;
     }
     .journal-nudge-done {
       background: #d4f5dd;
@@ -542,10 +542,10 @@ window.floraSafeRemove = function(key) {
     /* === Today meals block (accueil) === */
     .today-meals-block {
       background:var(--white);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 14px 16px;
       margin: 12px 0;
-      box-shadow: 0 2px 8px rgba(45,74,62,0.06);
+      box-shadow: 0 2px 8px rgba(90,70,40,0.06);
     }
 
     /* === Profil avatar === */
@@ -558,17 +558,17 @@ window.floraSafeRemove = function(key) {
       height: 78px;
       margin: 0 auto 10px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #2d4a3e, #4a6e5e);
+      background: linear-gradient(135deg, #4a6b3a, #55783f);
       color: #fff;
       display: flex; align-items: center; justify-content: center;
       font-family:var(--font-display);
       font-size: 2rem;
       font-weight: 600;
-      box-shadow: 0 4px 16px rgba(45,74,62,0.2);
+      box-shadow: 0 4px 16px rgba(90,70,40,0.2);
     }
     .profil-name {
       font-family:var(--font-display);
-      font-size: 1.4rem;
+      font-size: 1.3125rem;
       color:var(--text-dark);
       margin-bottom: 4px;
     }
@@ -576,13 +576,13 @@ window.floraSafeRemove = function(key) {
       display: inline-block;
       padding: 4px 12px;
       background:var(--cream);
-      border-radius: 99px;
-      font-size: 0.75rem;
+      border-radius: 999px;
+      font-size: .8125rem;
       color:var(--text-light);
       font-weight: 500;
     }
     .profil-badge.premium {
-      background: linear-gradient(135deg, #d4a843, #f5cb5c);
+      background: linear-gradient(135deg, #e8b44f, #f5cb5c);
       color: #fff;
     }
 
@@ -594,7 +594,7 @@ window.floraSafeRemove = function(key) {
       margin-bottom: 14px;
     }
     .settings-title {
-      font-size: 0.82rem;
+      font-size: .8125rem;
       font-weight: 600;
       color:var(--text-dark);
       margin-bottom: 12px;
@@ -609,7 +609,7 @@ window.floraSafeRemove = function(key) {
       gap: 12px;
     }
     .settings-row label {
-      font-size: 0.88rem;
+      font-size: .9375rem;
       color:var(--text-mid);
     }
     .field.inline {
@@ -624,14 +624,14 @@ window.floraSafeRemove = function(key) {
       cursor: pointer;
     }
     .toggle-row span:first-child {
-      font-size: 0.88rem; color:var(--text-mid);
+      font-size: .9375rem; color:var(--text-mid);
     }
     .toggle-input { display: none; }
     .toggle-slider {
       position: relative;
       width: 44px; height: 24px;
       background: #c4ccc8;
-      border-radius: 99px;
+      border-radius: 999px;
       transition: background 0.2s ease;
       flex-shrink: 0;
     }
@@ -819,6 +819,10 @@ function isFavori(id) {
   return !!floraFavoris[id];
 }
 
+// Cœur des favoris, au trait comme les autres dessins
+function coeurFavori() {
+  return '<svg class="fl-coeur" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20C5 15 3.500 11.500 3.500 8.800 3.500 6.200 5.500 4.500 7.800 4.500c1.800 0 3.300 1 4.200 2.700.9-1.700 2.400-2.700 4.200-2.700 2.300 0 4.300 1.700 4.300 4.300 0 2.700-1.500 6.200-8.500 11.200z"/></svg>';
+}
 function toggleFavori(id, event) {
   // Empêche le clic de remonter (sinon ouvre la recette quand on clique le cœur sur la carte)
   if (event) {
@@ -835,7 +839,7 @@ function toggleFavori(id, event) {
   // Mise à jour visuelle ciblée du cœur cliqué
   var hearts = document.querySelectorAll('[data-fav-id="' + id + '"]');
   hearts.forEach(function(h) {
-    h.textContent = isFavori(id) ? '❤️' : '🤍';
+    h.innerHTML = coeurFavori();
     h.classList.toggle('fav-active', isFavori(id));
   });
 
@@ -1140,7 +1144,7 @@ function askNotificationPermission() {
     banner.style.cssText = 'position:fixed;bottom:80px;left:16px;right:16px;background:var(--accent-fond);color:var(--white);border-radius:var(--radius-lg);padding:16px 18px;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.25);';
     banner.innerHTML = `
       <div style="font-weight:600;margin-bottom:6px;">Rappel du soir</div>
-      <div style="font-size:0.82rem;opacity:.85;margin-bottom:12px;">Veux-tu un rappel pour ton journal du soir ? Il s'affiche seulement si l'app est ouverte.</div>
+      <div style="font-size:.8125rem;opacity:.85;margin-bottom:12px;">Veux-tu un rappel pour ton journal du soir ? Il s'affiche seulement si l'app est ouverte.</div>
       <div style="display:flex;gap:8px;">
         <button onclick="Notification.requestPermission().then(p=>{if(p==='granted')scheduleNotifications();});document.getElementById('rappels-bandeau').remove();"
           style="flex:1;padding:9px;border:none;border-radius:var(--radius-md);background:var(--white);color:var(--green-deep);font-weight:600;font-family:var(--font-body);cursor:pointer;">
@@ -1808,7 +1812,7 @@ function openPlacardAddModal() {
         '<select id="placard-add-cat" class="field">' + catOptions + '</select>' +
       '</div>' +
 
-      '<div id="placard-add-error" style="display:none;color:#c0614a;font-size:0.82rem;margin-bottom:10px;"></div>' +
+      '<div id="placard-add-error" style="display:none;color:#b4513a;font-size:.8125rem;margin-bottom:10px;"></div>' +
 
       '<div class="quick-modal-actions">' +
         '<button class="quick-btn-cancel" onclick="closePlacardAddModal()">Annuler</button>' +
@@ -2015,7 +2019,7 @@ function renderMyRecettes() {
         '<div class="recette-info" onclick="openRecette(' + r.id + ')">' +
           '<div class="recette-name">' + escapeHtml(r.nom) + '</div>' +
           '<div class="recette-meta">' +
-            '<span class="recette-time">⏱ ' + escapeHtml(r.temps || '—') + '</span>' +
+            '<span class="recette-time">' + escapeHtml(r.temps || '—') + '</span>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -2130,24 +2134,24 @@ function openMyRecipeModal(id) {
 
       // Ingrédients
       '<div class="quick-section">' +
-        '<div class="quick-section-title">Ingrédients * <span style="font-weight:400;color:var(--text-light);font-size:0.7rem;">(un par ligne)</span></div>' +
+        '<div class="quick-section-title">Ingrédients * <span style="font-weight:400;color:var(--text-light);font-size:.8125rem;">(un par ligne)</span></div>' +
         '<textarea id="myr-ingredients" class="field" rows="6" placeholder="200g lentilles corail&#10;1 oignon&#10;2 c.à.s curcuma&#10;400ml lait de coco">' + escapeHtml(ingredients) + '</textarea>' +
       '</div>' +
 
       // Étapes
       '<div class="quick-section">' +
-        '<div class="quick-section-title">Étapes * <span style="font-weight:400;color:var(--text-light);font-size:0.7rem;">(une par ligne)</span></div>' +
+        '<div class="quick-section-title">Étapes * <span style="font-weight:400;color:var(--text-light);font-size:.8125rem;">(une par ligne)</span></div>' +
         '<textarea id="myr-etapes" class="field" rows="6" placeholder="Émincer l\'oignon, le faire revenir.&#10;Ajouter les lentilles et l\'eau, cuire 15 min.&#10;Ajouter le lait de coco et les épices.">' + escapeHtml(etapes) + '</textarea>' +
       '</div>' +
 
       // Bénéfices
       '<div class="quick-section">' +
-        '<div class="quick-section-title">Bénéfices nutritionnels <span style="font-weight:400;color:var(--text-light);font-size:0.7rem;">(facultatif)</span></div>' +
+        '<div class="quick-section-title">Bénéfices nutritionnels <span style="font-weight:400;color:var(--text-light);font-size:.8125rem;">(facultatif)</span></div>' +
         '<textarea id="myr-benefices" class="field" rows="3" placeholder="Riche en fibres, anti-inflammatoire, source de fer.">' + escapeHtml(benefices) + '</textarea>' +
       '</div>' +
 
       // Erreur
-      '<div id="myr-error" style="display:none;color:#c0614a;font-size:0.82rem;margin-bottom:10px;padding:10px;background:#fde8e0;border-radius:8px;"></div>' +
+      '<div id="myr-error" style="display:none;color:#b4513a;font-size:.8125rem;margin-bottom:10px;padding:10px;background:#fde8e0;border-radius:8px;"></div>' +
 
       // Boutons
       '<div class="quick-modal-actions">' +
@@ -2540,12 +2544,12 @@ function generateMenusFromBasket(basketItems) {
   topRecettes.forEach(({r}) => { if (bycat[r.cat]) bycat[r.cat].push(r); });
 
   menusContent.innerHTML = `
-    <div style="font-size:0.8rem;color:var(--text-light);margin-bottom:12px;">
+    <div style="font-size:.8125rem;color:var(--text-light);margin-bottom:12px;">
       Basé sur votre panier de ${basketItems.length} ingrédients
     </div>
     ${Object.entries(bycat).map(([cat, recs]) => recs.length ? `
       <div style="margin-bottom:14px;">
-        <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-light);margin-bottom:8px;">
+        <div style="font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-light);margin-bottom:8px;">
           ${cat === 'petit-dejeuner' ? '🌅 Petits-déjeuners' : cat === 'dejeuner' ? '☀️ Déjeuners' : '🌙 Dîners'}
         </div>
         ${recs.map(r => `
@@ -2591,7 +2595,7 @@ function filterRecettesByPlacard() {
 
   setTimeout(() => {
     const msg = document.createElement('div');
-    msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--accent-fond);color:var(--white);padding:10px 18px;border-radius:99px;font-size:0.82rem;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.2);white-space:nowrap;';
+    msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--accent-fond);color:var(--white);padding:10px 18px;border-radius:999px;font-size:.8125rem;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.2);white-space:nowrap;';
     msg.textContent = `🗄️ ${matching.length} recette${matching.length > 1 ? 's' : ''} avec votre placard`;
     document.body.appendChild(msg);
     setTimeout(() => msg.remove(), 3000);
@@ -3127,17 +3131,17 @@ let _statsPeriod = 14;
 
 // Couleurs et thème
 const J_COLORS = {
-  green: '#3d6b58',
-  greenDeep: '#2d4a3e',
-  greenPale: '#c8e6d4',
-  cream: '#f7f3ee',
-  creamDark: '#ede8e0',
+  green: '#55783f',
+  greenDeep: '#4a6b3a',
+  greenPale: '#dcecc8',
+  cream: '#fbf5e6',
+  creamDark: '#f1e6cc',
   white: '#ffffff',
-  textDark: '#1e2d26',
-  textMid: '#4a5e54',
-  textLight: '#8a9e96',
+  textDark: '#3b3024',
+  textMid: '#5e5040',
+  textLight: '#6b5d4b',
   gold: '#f0b429',
-  red: '#c0614a',
+  red: '#b4513a',
   orange: '#d97706'
 };
 
@@ -3310,21 +3314,21 @@ function renderJournalToday() {
     const dur = fmtMin(cycleDuration(c.couche, c.leve));
     return (
       '<div style="background:var(--cream);border:1.5px solid var(--cream-dark);border-radius:14px;padding:14px 16px;margin-bottom:10px;">' +
-        '<div style="font-size:0.82rem;font-weight:600;color:var(--text-dark);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;">' +
+        '<div style="font-size:.8125rem;font-weight:600;color:var(--text-dark);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;">' +
           '<span>🌙 Cycle ' + (i+1) + '</span>' +
           (_journalCycles.length > 1 ? '<button onclick="removeJCycle(' + i + ')" aria-label="Supprimer ce cycle" style="background:none;border:none;color:var(--text-light);font-size:1rem;cursor:pointer;padding:0 4px;line-height:1;">✕</button>' : '') +
         '</div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">' +
           '<div>' +
-            '<label style="font-size:0.7rem;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:5px;">Couché</label>' +
+            '<label style="font-size:.8125rem;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:5px;">Couché</label>' +
             '<select onchange="updateJCycle(' + i + ',\'couche\',this.value)" aria-label="Heure du coucher" style="width:100%;padding:10px 12px;border:1.5px solid var(--cream-dark);border-radius:14px;font-size:1rem;font-weight:600;color:var(--text-dark);background:var(--white);cursor:pointer;outline:none;font-family:var(--font-body);">' + timeOpts(c.couche) + '</select>' +
           '</div>' +
           '<div>' +
-            '<label style="font-size:0.7rem;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:5px;">Levé</label>' +
+            '<label style="font-size:.8125rem;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:5px;">Levé</label>' +
             '<select onchange="updateJCycle(' + i + ',\'leve\',this.value)" aria-label="Heure du lever" style="width:100%;padding:10px 12px;border:1.5px solid var(--cream-dark);border-radius:14px;font-size:1rem;font-weight:600;color:var(--text-dark);background:var(--white);cursor:pointer;outline:none;font-family:var(--font-body);">' + timeOpts(c.leve) + '</select>' +
           '</div>' +
         '</div>' +
-        '<div style="text-align:center;font-size:0.95rem;color:var(--accent);font-weight:700;margin-top:10px;font-family:var(--font-display);">⏱ ' + dur + '</div>' +
+        '<div style="text-align:center;font-size:.9375rem;color:var(--accent);font-weight:700;margin-top:10px;font-family:var(--font-display);">⏱ ' + dur + '</div>' +
       '</div>'
     );
   }).join('');
@@ -3364,7 +3368,7 @@ function renderJournalToday() {
     const sel = _journalMood === m.v;
     return '<button onclick="setJMood(\'' + m.v + '\')" style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px;background:' + (sel ? 'var(--selection)' : 'var(--cream)') + ';border:2px solid ' + (sel ? 'var(--accent)' : 'var(--cream-dark)') + ';border-radius:14px;cursor:pointer;font-size:1.5rem;transition:all 0.18s;">' +
       m.e +
-      '<span style="font-size:0.7rem;color:' + (sel ? 'var(--text-dark)' : 'var(--text-mid)') + ';font-weight:' + (sel ? '600' : '500') + ';font-family:var(--font-body);">' + m.l + '</span>' +
+      '<span style="font-size:.8125rem;color:' + (sel ? 'var(--text-dark)' : 'var(--text-mid)') + ';font-weight:' + (sel ? '600' : '500') + ';font-family:var(--font-body);">' + m.l + '</span>' +
     '</button>';
   }).join('');
 
@@ -3391,7 +3395,7 @@ function renderJournalToday() {
     if (v <= 3) return { label: 'Légère', color: 'var(--accent)' };
     if (v <= 6) return { label: 'Modérée', color: '#d97706' };
     if (v <= 8) return { label: 'Intense', color: '#d97706' };
-    return { label: 'Insupportable', color: '#c0614a' };
+    return { label: 'Insupportable', color: '#b4513a' };
   }
 
   const douleursDef = [
@@ -3406,15 +3410,15 @@ function renderJournalToday() {
     const isLast = i === douleursDef.length - 1;
     return '<div style="padding:14px 0;' + (isLast ? '' : 'border-bottom:1px solid var(--cream-dark);') + '">' +
       '<div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;">' +
-        '<span style="font-size:1.2rem;margin-top:2px;flex-shrink:0;">' + d.icon + '</span>' +
+        '<span style="font-size:1.125rem;margin-top:2px;flex-shrink:0;">' + d.icon + '</span>' +
         '<div>' +
-          '<div style="font-weight:600;font-size:0.88rem;color:var(--text-dark);">' + d.label + '</div>' +
-          '<div style="font-size:0.68rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:2px;">' + d.sub + '</div>' +
+          '<div style="font-weight:600;font-size:.9375rem;color:var(--text-dark);">' + d.label + '</div>' +
+          '<div style="font-size:.8125rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:2px;">' + d.sub + '</div>' +
         '</div>' +
       '</div>' +
-      '<div class="douleur-label-' + d.key + '" data-douleur-label="' + d.key + '" style="text-align:center;font-family:var(--font-display);font-size:1.1rem;font-weight:600;margin:8px 0;color:' + dl.color + ';">' + v + ' — ' + dl.label + '</div>' +
-      '<input type="range" min="0" max="10" step="1" value="' + v + '" aria-label="Douleur ' + d.label + '" aria-valuetext="' + v + ' sur 10, ' + dl.label + '" oninput="updateJDouleur(\'' + d.key + '\',this.value)" style="width:100%;height:8px;border-radius:99px;background:linear-gradient(to right,#4caf50 0%,#ff9800 50%,#f44336 100%);outline:none;cursor:pointer;-webkit-appearance:none;appearance:none;" class="slider-douleur-j">' +
-      '<div style="display:flex;justify-content:space-between;font-size:0.68rem;color:var(--text-light);margin-top:5px;">' +
+      '<div class="douleur-label-' + d.key + '" data-douleur-label="' + d.key + '" style="text-align:center;font-family:var(--font-display);font-size:1.125rem;font-weight:600;margin:8px 0;color:' + dl.color + ';">' + v + ' — ' + dl.label + '</div>' +
+      '<input type="range" min="0" max="10" step="1" value="' + v + '" aria-label="Douleur ' + d.label + '" aria-valuetext="' + v + ' sur 10, ' + dl.label + '" oninput="updateJDouleur(\'' + d.key + '\',this.value)" style="width:100%;height:8px;border-radius:999px;background:linear-gradient(to right,#4caf50 0%,#ff9800 50%,#f44336 100%);outline:none;cursor:pointer;-webkit-appearance:none;appearance:none;" class="slider-douleur-j">' +
+      '<div style="display:flex;justify-content:space-between;font-size:.8125rem;color:var(--text-light);margin-top:5px;">' +
         '<span>0 · Aucune</span><span>5 · Modérée</span><span>10 · Insupportable</span>' +
       '</div>' +
     '</div>';
@@ -3426,13 +3430,13 @@ function renderJournalToday() {
   _journalMeds.forEach(function(m) { if (medsList.indexOf(m) < 0) medsList.unshift(m); });
   const medsHTML = medsList.map(m => {
     const active = _journalMeds.includes(m);
-    return '<span onclick="toggleJMed(\'' + m + '\')" style="padding:6px 14px;border-radius:99px;background:' + (active ? 'var(--accent-fond)' : 'var(--cream)') + ';border:1.5px solid ' + (active ? 'var(--accent-fond)' : 'var(--cream-dark)') + ';font-size:0.82rem;color:' + (active ? 'var(--texte-sur-fond)' : 'var(--text-mid)') + ';cursor:pointer;user-select:none;">' + m + '</span>';
+    return '<span onclick="toggleJMed(\'' + m + '\')" style="padding:6px 14px;border-radius:999px;background:' + (active ? 'var(--accent-fond)' : 'var(--cream)') + ';border:1.5px solid ' + (active ? 'var(--accent-fond)' : 'var(--cream-dark)') + ';font-size:.8125rem;color:' + (active ? 'var(--texte-sur-fond)' : 'var(--text-mid)') + ';cursor:pointer;user-select:none;">' + m + '</span>';
   }).join('');
 
   const rituelsList = ['Infusion','Lait d\'or','Étirements','Lecture','Méditation'];
   const rituelsHTML = rituelsList.map(r => {
     const active = _journalRituels.includes(r);
-    return '<span onclick="toggleJRituel(\'' + r + '\')" style="padding:6px 14px;border-radius:99px;background:' + (active ? 'var(--accent-fond)' : 'var(--cream)') + ';border:1.5px solid ' + (active ? 'var(--accent-fond)' : 'var(--cream-dark)') + ';font-size:0.82rem;color:' + (active ? 'var(--texte-sur-fond)' : 'var(--text-mid)') + ';cursor:pointer;user-select:none;">' + r + '</span>';
+    return '<span onclick="toggleJRituel(\'' + r + '\')" style="padding:6px 14px;border-radius:999px;background:' + (active ? 'var(--accent-fond)' : 'var(--cream)') + ';border:1.5px solid ' + (active ? 'var(--accent-fond)' : 'var(--cream-dark)') + ';font-size:.8125rem;color:' + (active ? 'var(--texte-sur-fond)' : 'var(--text-mid)') + ';cursor:pointer;user-select:none;">' + r + '</span>';
   }).join('');
 
   // Construire le HTML final
@@ -3446,38 +3450,38 @@ function renderJournalToday() {
     // CYCLES
     '<div class="journal-block">' +
       '<div class="jblock-title">🌙 Cycles de sommeil</div>' +
-      '<p style="font-size:0.78rem;color:var(--text-light);margin:-8px 0 12px;font-style:italic;">Ajoutez autant de cycles que nécessaire</p>' +
+      '<p style="font-size:.8125rem;color:var(--text-light);margin:-8px 0 12px;font-style:italic;">Ajoutez autant de cycles que nécessaire</p>' +
       (_journalCyclesDefaut
-        ? '<div style="background:var(--cream-dark);color:var(--text-mid);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:0.82rem;line-height:1.45;">Horaires pas encore notés : change les heures ci-dessous, sinon cette nuit restera « non notée ».<br>' +
-          '<button onclick="confirmerHorairesNuit()" style="margin-top:8px;padding:8px 14px;border:none;border-radius:99px;background:var(--accent-fond);color:#fffdf3;font-size:0.8rem;cursor:pointer;">✓ J\'ai vraiment dormi de 23 h à 7 h</button></div>'
+        ? '<div style="background:var(--cream-dark);color:var(--text-mid);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:.8125rem;line-height:1.45;">Horaires pas encore notés : change les heures ci-dessous, sinon cette nuit restera « non notée ».<br>' +
+          '<button onclick="confirmerHorairesNuit()" style="margin-top:8px;padding:8px 14px;border:none;border-radius:999px;background:var(--accent-fond);color:#fffdf3;font-size:.8125rem;cursor:pointer;">✓ J\'ai vraiment dormi de 23 h à 7 h</button></div>'
         : '') +
       cyclesHTML +
-      '<button onclick="addJCycle()" style="width:100%;border:2px dashed var(--cream-dark);background:transparent;color:var(--text-light);border-radius:14px;padding:12px;font-size:0.88rem;cursor:pointer;margin:4px 0 16px;font-family:var(--font-body);">+ Ajouter un cycle</button>' +
+      '<button onclick="addJCycle()" style="width:100%;border:2px dashed var(--cream-dark);background:transparent;color:var(--text-light);border-radius:14px;padding:12px;font-size:.9375rem;cursor:pointer;margin:4px 0 16px;font-family:var(--font-body);">+ Ajouter un cycle</button>' +
       // Totaux
       '<div style="background:var(--cream);border-radius:14px;overflow:hidden;border:1px solid var(--cream-dark);">' +
-        '<div style="display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--cream-dark);font-size:0.83rem;">' +
+        '<div style="display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--cream-dark);font-size:.8125rem;">' +
           '<span style="font-size:1rem;width:22px;">😴</span>' +
           '<span style="flex:1;color:var(--text-mid);">Sommeil total cumulé</span>' +
-          '<span style="font-weight:700;color:var(--accent);font-family:var(--font-display);font-size:0.95rem;">' + fmtMin(totalSleep) + '</span>' +
+          '<span style="font-weight:700;color:var(--accent);font-family:var(--font-display);font-size:.9375rem;">' + fmtMin(totalSleep) + '</span>' +
         '</div>' +
-        '<div style="display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--cream-dark);font-size:0.83rem;">' +
+        '<div style="display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--cream-dark);font-size:.8125rem;">' +
           '<span style="font-size:1rem;width:22px;">🛏</span>' +
           '<span style="flex:1;color:var(--text-mid);">Temps total au lit</span>' +
-          '<span style="font-weight:700;color:var(--text-dark);font-size:0.9rem;">' + bedTimeStr + '</span>' +
+          '<span style="font-weight:700;color:var(--text-dark);font-size:.9375rem;">' + bedTimeStr + '</span>' +
         '</div>' +
-        '<div style="display:flex;align-items:center;gap:8px;padding:9px 14px;font-size:0.83rem;">' +
+        '<div style="display:flex;align-items:center;gap:8px;padding:9px 14px;font-size:.8125rem;">' +
           '<span style="font-size:1rem;width:22px;">🚶</span>' +
           '<span style="flex:1;color:var(--text-mid);">Nombre de levers</span>' +
-          '<span style="font-weight:700;color:var(--text-dark);font-size:0.9rem;">' + _journalLevers + 'x</span>' +
+          '<span style="font-weight:700;color:var(--text-dark);font-size:.9375rem;">' + _journalLevers + 'x</span>' +
         '</div>' +
       '</div>' +
       // Levers nocturnes
       '<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--cream-dark);">' +
-        '<div style="font-size:0.8rem;font-weight:600;color:var(--text-mid);margin-bottom:8px;">🚶 Levers nocturnes</div>' +
+        '<div style="font-size:.8125rem;font-weight:600;color:var(--text-mid);margin-bottom:8px;">🚶 Levers nocturnes</div>' +
         '<div style="display:flex;align-items:center;gap:12px;">' +
-          '<button onclick="changeJLevers(-1)" aria-label="Un lever de moins" style="width:36px;height:36px;border-radius:50%;background:var(--cream-dark);border:none;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">−</button>' +
-          '<span style="font-size:1.1rem;font-weight:700;color:var(--text-dark);min-width:28px;text-align:center;">' + _journalLevers + '</span>' +
-          '<button onclick="changeJLevers(1)" aria-label="Un lever de plus" style="width:36px;height:36px;border-radius:50%;background:var(--cream-dark);border:none;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">+</button>' +
+          '<button onclick="changeJLevers(-1)" aria-label="Un lever de moins" style="width:36px;height:36px;border-radius:50%;background:var(--cream-dark);border:none;font-size:1.125rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">−</button>' +
+          '<span style="font-size:1.125rem;font-weight:700;color:var(--text-dark);min-width:28px;text-align:center;">' + _journalLevers + '</span>' +
+          '<button onclick="changeJLevers(1)" aria-label="Un lever de plus" style="width:36px;height:36px;border-radius:50%;background:var(--cream-dark);border:none;font-size:1.125rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">+</button>' +
         '</div>' +
       '</div>' +
     '</div>' +
@@ -3486,7 +3490,7 @@ function renderJournalToday() {
     '<div class="journal-block">' +
       '<div class="jblock-title">⭐ Qualité globale de la nuit</div>' +
       '<div style="display:flex;gap:10px;justify-content:center;margin:12px 0 6px;">' + starsHTML + '</div>' +
-      '<div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-light);margin-top:4px;padding:0 4px;">' +
+      '<div style="display:flex;justify-content:space-between;font-size:.8125rem;color:var(--text-light);margin-top:4px;padding:0 4px;">' +
         '<span>Très mauvaise</span><span>Moyenne</span><span>Excellente</span>' +
       '</div>' +
     '</div>' +
@@ -3499,9 +3503,9 @@ function renderJournalToday() {
 
     // SIESTE
     '<div class="journal-block">' +
-      '<div class="jblock-title">☀️ Sieste <span style="font-size:0.75rem;color:var(--text-light);font-weight:400;">(week-end & vacances)</span></div>' +
+      '<div class="jblock-title">☀️ Sieste <span style="font-size:.8125rem;color:var(--text-light);font-weight:400;">(week-end & vacances)</span></div>' +
       '<select onchange="updateJSieste(this.value)" class="field">' + siesteOpts + '</select>' +
-      '<div style="font-size:0.8rem;color:var(--text-light);font-style:italic;margin-top:6px;">' + siesteInfo + '</div>' +
+      '<div style="font-size:.8125rem;color:var(--text-light);font-style:italic;margin-top:6px;">' + siesteInfo + '</div>' +
     '</div>' +
 
     // DOULEURS
@@ -3609,7 +3613,7 @@ function updateJDouleur(key, val) {
   else if (v <= 3)   { label = 'Légère';         color = 'var(--accent)'; }
   else if (v <= 6)   { label = 'Modérée';        color = '#d97706'; }
   else if (v <= 8)   { label = 'Intense';        color = '#d97706'; }
-  else               { label = 'Insupportable';  color = '#c0614a'; }
+  else               { label = 'Insupportable';  color = '#b4513a'; }
 
   // Update ciblé du label uniquement (pas de re-render global)
   const labelEl = document.querySelector('.douleur-label-' + key);
@@ -3767,7 +3771,7 @@ function renderJournalStats() {
         const labels = ['14 nuits','Mensuel','Comparatif'];
         const val = p === 'compare' ? 'compare' : parseInt(p);
         const active = _statsPeriod === val;
-        return '<button onclick="setJStatsPeriod(\'' + p + '\')" style="flex:1;padding:9px 4px;border:1.5px solid var(--cream-dark);border-radius:14px;background:' + (active ? 'var(--accent-fond)' : 'var(--white)') + ';font-size:0.82rem;color:' + (active ? 'var(--texte-sur-fond)' : 'var(--text-mid)') + ';cursor:pointer;font-family:var(--font-body);font-weight:' + (active ? '600' : '400') + ';">' + labels[i] + '</button>';
+        return '<button onclick="setJStatsPeriod(\'' + p + '\')" style="flex:1;padding:9px 4px;border:1.5px solid var(--cream-dark);border-radius:14px;background:' + (active ? 'var(--accent-fond)' : 'var(--white)') + ';font-size:.8125rem;color:' + (active ? 'var(--texte-sur-fond)' : 'var(--text-mid)') + ';cursor:pointer;font-family:var(--font-body);font-weight:' + (active ? '600' : '400') + ';">' + labels[i] + '</button>';
       }).join('') +
     '</div>'
   );
@@ -3819,82 +3823,82 @@ function renderJournalStats() {
   container.innerHTML = tabsHTML +
 
     // Sommeil
-    '<div style="background:var(--white);border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(45,74,62,0.12);">' +
-      '<div style="font-size:0.72rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:12px;">😴 Sommeil</div>' +
+    '<div style="background:var(--white);border-radius:24px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(90,70,40,0.12);">' +
+      '<div style="font-size:.8125rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:12px;">😴 Sommeil</div>' +
       '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;">' +
         '<div style="background:var(--cream);border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:var(--text-dark);">' + fmtH(avgSleep) + '</div>' +
-          '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">DURÉE<br>MOYENNE</div>' +
+          '<div style="font-family:var(--font-display);font-size:1.3125rem;font-weight:600;color:var(--text-dark);">' + fmtH(avgSleep) + '</div>' +
+          '<div style="font-size:.8125rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">DURÉE<br>MOYENNE</div>' +
         '</div>' +
         '<div style="background:var(--cream);border-radius:14px;padding:12px 8px;text-align:center;">' +
           '<div style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:#f0b429;">' + stars(avgQualite) + '</div>' +
-          '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">QUALITÉ ⭐</div>' +
+          '<div style="font-size:.8125rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">QUALITÉ ⭐</div>' +
         '</div>' +
         '<div style="background:var(--cream);border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:var(--text-dark);">' + (avgLevers === null ? '—' : avgLevers.toFixed(1) + 'x') + '</div>' +
-          '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">LEVERS /<br>NUIT</div>' +
+          '<div style="font-family:var(--font-display);font-size:1.3125rem;font-weight:600;color:var(--text-dark);">' + (avgLevers === null ? '—' : avgLevers.toFixed(1) + 'x') + '</div>' +
+          '<div style="font-size:.8125rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">LEVERS /<br>NUIT</div>' +
         '</div>' +
       '</div>' +
       '<div style="background:var(--cream);border-radius:14px;padding:10px 16px;text-align:center;">' +
-        '<div style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:var(--text-dark);">' + Math.round(avgSieste) + ' min</div>' +
-        '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">SIESTE MOY. 💤</div>' +
+        '<div style="font-family:var(--font-display);font-size:1.3125rem;font-weight:600;color:var(--text-dark);">' + Math.round(avgSieste) + ' min</div>' +
+        '<div style="font-size:.8125rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">SIESTE MOY. 💤</div>' +
       '</div>' +
     '</div>' +
 
     // Douleurs
-    '<div style="background:var(--white);border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(45,74,62,0.12);border:1px solid rgba(192,97,74,0.15);">' +
-      '<div style="font-size:0.72rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:12px;">🦵 Douleurs SJSR</div>' +
+    '<div style="background:var(--white);border-radius:24px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(90,70,40,0.12);border:1px solid rgba(192,97,74,0.15);">' +
+      '<div style="font-size:.8125rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:12px;">🦵 Douleurs SJSR</div>' +
       '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;">' +
         '<div style="background:#fef6f4;border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:#c0614a;">' + fmtD(avgDR) + '</div>' +
-          '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">🌅 AU<br>RÉVEIL</div>' +
+          '<div style="font-family:var(--font-display);font-size:1.3125rem;font-weight:600;color:#b4513a;">' + fmtD(avgDR) + '</div>' +
+          '<div style="font-size:.8125rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">🌅 AU<br>RÉVEIL</div>' +
         '</div>' +
         '<div style="background:#fef6f4;border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:#c0614a;">' + fmtD(avgDJ) + '</div>' +
-          '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">☀️ EN<br>JOURNÉE</div>' +
+          '<div style="font-family:var(--font-display);font-size:1.3125rem;font-weight:600;color:#b4513a;">' + fmtD(avgDJ) + '</div>' +
+          '<div style="font-size:.8125rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">☀️ EN<br>JOURNÉE</div>' +
         '</div>' +
         '<div style="background:#fef6f4;border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:#c0614a;">' + fmtD(avgDN) + '</div>' +
-          '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">🌙 LA<br>NUIT</div>' +
+          '<div style="font-family:var(--font-display);font-size:1.3125rem;font-weight:600;color:#b4513a;">' + fmtD(avgDN) + '</div>' +
+          '<div style="font-size:.8125rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">🌙 LA<br>NUIT</div>' +
         '</div>' +
       '</div>' +
       '<div style="background:#fef6f4;border-radius:14px;padding:10px 16px;text-align:center;">' +
-        '<div style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:#c0614a;">' + fmtD(avgDG) + '</div>' +
-        '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">📊 MOYENNE GLOBALE</div>' +
+        '<div style="font-family:var(--font-display);font-size:1.3125rem;font-weight:600;color:#b4513a;">' + fmtD(avgDG) + '</div>' +
+        '<div style="font-size:.8125rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">📊 MOYENNE GLOBALE</div>' +
       '</div>' +
     '</div>' +
 
     // Bien-être
-    '<div style="background:var(--white);border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(45,74,62,0.12);">' +
-      '<div style="font-size:0.72rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:12px;">✨ RESSENTI & BIEN-ÊTRE</div>' +
+    '<div style="background:var(--white);border-radius:24px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(90,70,40,0.12);">' +
+      '<div style="font-size:.8125rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:12px;">✨ RESSENTI & BIEN-ÊTRE</div>' +
       '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">' +
         '<div style="background:var(--cream);border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:var(--accent);">' + fmtH(bestNight) + '</div>' +
-          '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">MEILLEURE<br>NUIT</div>' +
+          '<div style="font-family:var(--font-display);font-size:1.3125rem;font-weight:600;color:var(--accent);">' + fmtH(bestNight) + '</div>' +
+          '<div style="font-size:.8125rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">MEILLEURE<br>NUIT</div>' +
         '</div>' +
         '<div style="background:var(--cream);border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:var(--accent);">' + goodNights + '</div>' +
-          '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">NUITS<br>≥ 7H ✅</div>' +
+          '<div style="font-family:var(--font-display);font-size:1.3125rem;font-weight:600;color:var(--accent);">' + goodNights + '</div>' +
+          '<div style="font-size:.8125rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">NUITS<br>≥ 7H ✅</div>' +
         '</div>' +
         '<div style="background:var(--cream);border-radius:14px;padding:12px 8px;text-align:center;">' +
-          '<div style="font-family:var(--font-display);font-size:1.6rem;font-weight:600;">' + topMood + '</div>' +
-          '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">HUMEUR<br>RÉVEIL</div>' +
+          '<div style="font-family:var(--font-display);font-size:1.5rem;font-weight:600;">' + topMood + '</div>' +
+          '<div style="font-size:.8125rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:4px;">HUMEUR<br>RÉVEIL</div>' +
         '</div>' +
       '</div>' +
     '</div>' +
 
-    '<div style="font-size:0.75rem;color:var(--text-light);text-align:center;padding:8px 0;">' +
+    '<div style="font-size:.8125rem;color:var(--text-light);text-align:center;padding:8px 0;">' +
       n + ' entrée' + (n > 1 ? 's' : '') + ' sur ' + days + ' jours' +
     '</div>' +
     
     // CTA vers la page Insights complète
     '<button onclick="showPage(\'insights\')" class="insights-cta-btn">' +
-      '<span style="font-size:1.4rem;">📊</span>' +
+      '<span style="font-size:1.3125rem;">📊</span>' +
       '<span style="flex:1;text-align:left;padding:0 12px;">' +
-        '<span style="display:block;font-weight:600;font-size:0.95rem;color:var(--text-dark);">Voir mes insights complets</span>' +
-        '<span style="display:block;font-size:0.78rem;color:var(--text-mid);margin-top:2px;">Corrélations alimentation ↔ symptômes</span>' +
+        '<span style="display:block;font-weight:600;font-size:.9375rem;color:var(--text-dark);">Voir mes insights complets</span>' +
+        '<span style="display:block;font-size:.8125rem;color:var(--text-mid);margin-top:2px;">Corrélations alimentation ↔ symptômes</span>' +
       '</span>' +
-      '<span style="font-size:1.2rem;color:#a0735c;">›</span>' +
+      '<span style="font-size:1.125rem;color:#8a5a3c;">›</span>' +
     '</button>';
 }
 
@@ -3931,11 +3935,11 @@ function calendarScore(entry) {
 }
 
 function calendarColor(score) {
-  if (score == null) return { bg: '#f7f3ee', border: '#ede8e0', text: '#c0c0b8' }; // vide
-  if (score <= 0.25)  return { bg: '#dcefe0', border: '#a8cfb1', text: '#2d4a3e' }; // bon
+  if (score == null) return { bg: '#fbf5e6', border: '#f1e6cc', text: '#c0c0b8' }; // vide
+  if (score <= 0.25)  return { bg: '#dcefe0', border: '#a8cfb1', text: '#4a6b3a' }; // bon
   if (score <= 0.45)  return { bg: '#f3e9c8', border: '#d9c97f', text: '#7a5e1e' }; // correct
   if (score <= 0.65)  return { bg: '#f4d6b8', border: '#d49d6b', text: '#7a4a1e' }; // modéré
-  return                { bg: '#e9b7a8', border: '#c0614a', text: '#6b2917' };       // difficile
+  return                { bg: '#e9b7a8', border: '#b4513a', text: '#6b2917' };       // difficile
 }
 
 function renderJournalCalendar() {
@@ -4005,17 +4009,17 @@ function renderJournalCalendar() {
   var html = '';
 
   // Header navigation mois
-  html += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;background:var(--white);border-radius:14px;padding:10px 14px;box-shadow:0 2px 8px rgba(45,74,62,0.08);">';
-  html +=   '<button onclick="changeJournalCalendarMonth(-1)" style="background:none;border:none;font-size:1.4rem;color:var(--accent);cursor:pointer;padding:4px 10px;" aria-label="Mois précédent">‹</button>';
-  html +=   '<div style="font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:var(--text-dark);text-transform:capitalize;">' + monthLabel + '</div>';
-  html +=   '<button onclick="changeJournalCalendarMonth(1)" style="background:none;border:none;font-size:1.4rem;color:var(--accent);cursor:pointer;padding:4px 10px;" aria-label="Mois suivant">›</button>';
+  html += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;background:var(--white);border-radius:14px;padding:10px 14px;box-shadow:0 2px 8px rgba(90,70,40,0.08);">';
+  html +=   '<button onclick="changeJournalCalendarMonth(-1)" style="background:none;border:none;font-size:1.3125rem;color:var(--accent);cursor:pointer;padding:4px 10px;" aria-label="Mois précédent">‹</button>';
+  html +=   '<div style="font-family:var(--font-display);font-size:1rem;font-weight:600;color:var(--text-dark);text-transform:capitalize;">' + monthLabel + '</div>';
+  html +=   '<button onclick="changeJournalCalendarMonth(1)" style="background:none;border:none;font-size:1.3125rem;color:var(--accent);cursor:pointer;padding:4px 10px;" aria-label="Mois suivant">›</button>';
   html += '</div>';
 
   // En-têtes jours de la semaine
   var jours = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
   html += '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px;">';
   jours.forEach(function(j) {
-    html += '<div style="text-align:center;font-size:0.7rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;padding:4px 0;">' + j + '</div>';
+    html += '<div style="text-align:center;font-size:.8125rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;padding:4px 0;">' + j + '</div>';
   });
   html += '</div>';
 
@@ -4032,7 +4036,7 @@ function renderJournalCalendar() {
     var isFuture = cur > new Date();
 
     var opacity = inMonth ? 1 : 0.35;
-    var borderStyle = isToday ? '2px solid #3d6b58' : '1px solid ' + col.border;
+    var borderStyle = isToday ? '2px solid #55783f' : '1px solid ' + col.border;
     var clickable = !isFuture;
 
     var dayNum = cur.getDate();
@@ -4062,8 +4066,8 @@ function renderJournalCalendar() {
             'padding:6px 4px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;' +
             'opacity:' + opacity + ';transition:transform 0.15s;" ' +
             (clickable ? 'onmouseover="this.style.transform=\'scale(1.04)\'" onmouseout="this.style.transform=\'scale(1)\'"' : '') + '>';
-    html +=   '<div style="font-size:0.82rem;font-weight:600;color:' + col.text + ';">' + dayNum + '</div>';
-    if (emoji) html += '<div style="font-size:0.85rem;line-height:1;margin-top:1px;">' + emoji + '</div>';
+    html +=   '<div style="font-size:.8125rem;font-weight:600;color:' + col.text + ';">' + dayNum + '</div>';
+    if (emoji) html += '<div style="font-size:.8125rem;line-height:1;margin-top:1px;">' + emoji + '</div>';
     html += '</div>';
 
     cur.setDate(cur.getDate() + 1);
@@ -4071,13 +4075,13 @@ function renderJournalCalendar() {
   html += '</div>';
 
   // Légende couleurs
-  html += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:10px 12px;background:var(--white);border-radius:12px;font-size:0.72rem;color:var(--text-mid);">';
+  html += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:10px 12px;background:var(--white);border-radius:14px;font-size:.8125rem;color:var(--text-mid);">';
   var legende = [
     { c: '#dcefe0', b: '#a8cfb1', label: 'Bon' },
     { c: '#f3e9c8', b: '#d9c97f', label: 'Correct' },
     { c: '#f4d6b8', b: '#d49d6b', label: 'Modéré' },
-    { c: '#e9b7a8', b: '#c0614a', label: 'Difficile' },
-    { c: '#f7f3ee', b: '#ede8e0', label: 'Vide' }
+    { c: '#e9b7a8', b: '#b4513a', label: 'Difficile' },
+    { c: '#fbf5e6', b: '#f1e6cc', label: 'Vide' }
   ];
   legende.forEach(function(l) {
     html += '<div style="display:flex;align-items:center;gap:5px;">';
@@ -4088,25 +4092,25 @@ function renderJournalCalendar() {
   html += '</div>';
 
   // Stats du mois
-  html += '<div style="margin-top:14px;background:var(--white);border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(45,74,62,0.08);">';
-  html +=   '<div style="font-size:0.72rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Bilan du mois</div>';
+  html += '<div style="margin-top:14px;background:var(--white);border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(90,70,40,0.08);">';
+  html +=   '<div style="font-size:.8125rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Bilan du mois</div>';
   html +=   '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;">';
   html +=     '<div style="background:var(--cream);border-radius:10px;padding:10px 6px;text-align:center;">';
-  html +=       '<div style="font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:var(--text-dark);">' + nSaisis + '/' + totalJours + '</div>';
-  html +=       '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:3px;">JOURS<br>SAISIS</div>';
+  html +=       '<div style="font-family:var(--font-display);font-size:1.125rem;font-weight:600;color:var(--text-dark);">' + nSaisis + '/' + totalJours + '</div>';
+  html +=       '<div style="font-size:.8125rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:3px;">JOURS<br>SAISIS</div>';
   html +=     '</div>';
   html +=     '<div style="background:var(--cream);border-radius:10px;padding:10px 6px;text-align:center;">';
-  html +=       '<div style="font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:#c0614a;">' + (avgDouleur ? (Math.round(avgDouleur * 10) / 10).toString().replace('.', ',') : '—') + '</div>';
-  html +=       '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:3px;">DOULEUR<br>MOY /10</div>';
+  html +=       '<div style="font-family:var(--font-display);font-size:1.125rem;font-weight:600;color:#b4513a;">' + (avgDouleur ? (Math.round(avgDouleur * 10) / 10).toString().replace('.', ',') : '—') + '</div>';
+  html +=       '<div style="font-size:.8125rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:3px;">DOULEUR<br>MOY /10</div>';
   html +=     '</div>';
   html +=     '<div style="background:var(--cream);border-radius:10px;padding:10px 6px;text-align:center;">';
-  html +=       '<div style="font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:#f0b429;">' + (avgQual ? (Math.round(avgQual * 10) / 10).toString().replace('.', ',') : '—') + '</div>';
-  html +=       '<div style="font-size:0.62rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:3px;">QUALITÉ<br>MOY /5</div>';
+  html +=       '<div style="font-family:var(--font-display);font-size:1.125rem;font-weight:600;color:#f0b429;">' + (avgQual ? (Math.round(avgQual * 10) / 10).toString().replace('.', ',') : '—') + '</div>';
+  html +=       '<div style="font-size:.8125rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-top:3px;">QUALITÉ<br>MOY /5</div>';
   html +=     '</div>';
   html +=   '</div>';
   // Répartition des jours
   if (nSaisis > 0) {
-    html += '<div style="display:flex;gap:6px;font-size:0.72rem;color:var(--text-mid);flex-wrap:wrap;">';
+    html += '<div style="display:flex;gap:6px;font-size:.8125rem;color:var(--text-mid);flex-wrap:wrap;">';
     html +=   '<span>🟢 ' + catCount.bon + ' bon' + (catCount.bon > 1 ? 's' : '') + '</span>';
     html +=   '<span>🟡 ' + catCount.correct + ' correct' + (catCount.correct > 1 ? 's' : '') + '</span>';
     html +=   '<span>🟠 ' + catCount.modere + ' modéré' + (catCount.modere > 1 ? 's' : '') + '</span>';
@@ -4115,7 +4119,7 @@ function renderJournalCalendar() {
   }
   html += '</div>';
 
-  html += '<div style="margin-top:10px;font-size:0.72rem;color:var(--text-light);text-align:center;font-style:italic;">Tape sur un jour pour ouvrir l\'entrée du journal</div>';
+  html += '<div style="margin-top:10px;font-size:.8125rem;color:var(--text-light);text-align:center;font-style:italic;">Tape sur un jour pour ouvrir l\'entrée du journal</div>';
 
   container.innerHTML = html;
 }
@@ -4398,15 +4402,15 @@ function showBadgeToast(badge) {
   var toast = document.createElement('div');
   toast.style.cssText =
     'position:fixed;top:80px;left:50%;transform:translateX(-50%);' +
-    'background:linear-gradient(135deg, #2d4a3e, #3d6b58);color:#fff;' +
+    'background:linear-gradient(135deg, #4a6b3a, #55783f);color:#fff;' +
     'padding:14px 18px;border-radius:14px;z-index:9999;' +
-    'box-shadow:0 6px 24px rgba(45,74,62,0.35);' +
+    'box-shadow:0 6px 24px rgba(90,70,40,0.35);' +
     'font-family:Georgia,serif;display:flex;align-items:center;gap:12px;' +
     'max-width:90vw;animation:badgeSlideIn 0.4s ease-out;';
   toast.innerHTML =
     '<div style="font-size:2rem;line-height:1;">' + badge.emoji + '</div>' +
     '<div>' +
-      '<div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.05em;opacity:0.85;">Badge débloqué !</div>' +
+      '<div style="font-size:.8125rem;text-transform:uppercase;letter-spacing:0.05em;opacity:0.85;">Badge débloqué !</div>' +
       '<div style="font-weight:600;font-size:1rem;">' + badge.titre + '</div>' +
     '</div>';
   document.body.appendChild(toast);
@@ -4441,23 +4445,23 @@ function renderBadges() {
   var html = '';
 
   // En-tête progression
-  html += '<div style="background:linear-gradient(135deg,#2d4a3e,#3d6b58);color:#fff;border-radius:18px;padding:18px;margin-bottom:18px;">';
+  html += '<div style="background:#4a6b3a;color:#fffdf3;border-radius:18px;padding:18px;margin-bottom:18px;">';
   html +=   '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">';
   html +=     '<div>';
-  html +=       '<div style="font-family:var(--font-display);font-size:1.3rem;">' + done + ' / ' + total + '</div>';
-  html +=       '<div style="font-size:0.8rem;opacity:0.85;">badges débloqués</div>';
+  html +=       '<div style="font-family:var(--font-display);font-size:1.3125rem;">' + done + ' / ' + total + '</div>';
+  html +=       '<div style="font-size:.8125rem;opacity:0.85;">badges débloqués</div>';
   html +=     '</div>';
   html +=     '<div style="font-size:2.4rem;">🏅</div>';
   html +=   '</div>';
-  html +=   '<div style="background:rgba(255,255,255,0.2);height:8px;border-radius:99px;overflow:hidden;">';
-  html +=     '<div style="background:#f0d896;height:100%;width:' + progressPct + '%;border-radius:99px;transition:width 0.4s;"></div>';
+  html +=   '<div style="background:rgba(255,255,255,0.2);height:8px;border-radius:999px;overflow:hidden;">';
+  html +=     '<div style="background:#f0d896;height:100%;width:' + progressPct + '%;border-radius:999px;transition:width 0.4s;"></div>';
   html +=   '</div>';
   html += '</div>';
 
   // Liste par catégorie
   Object.keys(byCat).forEach(function(cat) {
     html += '<div style="margin-bottom:18px;">';
-    html +=   '<div style="font-size:0.72rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:10px;padding-left:4px;">' + cat + '</div>';
+    html +=   '<div style="font-size:.8125rem;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:10px;padding-left:4px;">' + cat + '</div>';
     html +=   '<div style="display:grid;grid-template-columns:1fr;gap:8px;">';
 
     byCat[cat].forEach(function(b) {
@@ -4468,19 +4472,19 @@ function renderBadges() {
         unlockDate = ' · ' + dt.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
       }
       var bg     = unlocked ? 'var(--white)' : 'var(--cream)';
-      var emo    = unlocked ? b.emoji : '🔒';
+      var emo    = unlocked ? b.emoji : (typeof floraIcone === 'function' ? floraIcone('cadenas') : '');
       var titreCol  = unlocked ? 'var(--text-dark)' : 'var(--text-light)';
       var descCol   = unlocked ? 'var(--text-mid)' : 'var(--text-light)';
       var border = unlocked ? '1px solid var(--selection)' : '1px solid var(--cream-dark)';
       var emoBg  = unlocked ? 'var(--selection)' : 'var(--cream-dark)';
 
-      html += '<div style="background:' + bg + ';border:' + border + ';border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:14px;' + (unlocked ? 'box-shadow:0 2px 8px rgba(45,74,62,0.06);' : '') + '">';
-      html +=   '<div style="width:46px;height:46px;background:' + emoBg + ';border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">' + emo + '</div>';
+      html += '<div style="background:' + bg + ';border:' + border + ';border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:14px;' + (unlocked ? 'box-shadow:0 2px 8px rgba(90,70,40,0.06);' : '') + '">';
+      html +=   '<div class="bd-rond" style="width:46px;height:46px;background:' + emoBg + ';border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;">' + emo + '</div>';
       html +=   '<div style="flex:1;min-width:0;">';
-      html +=     '<div style="font-weight:600;color:' + titreCol + ';font-size:0.92rem;">' + b.titre;
-      if (unlocked) html += ' <span style="font-size:0.7rem;color:var(--text-light);font-weight:400;">' + unlockDate + '</span>';
+      html +=     '<div style="font-weight:600;color:' + titreCol + ';font-size:.9375rem;">' + b.titre;
+      if (unlocked) html += ' <span style="font-size:.8125rem;color:var(--text-light);font-weight:400;">' + unlockDate + '</span>';
       html +=     '</div>';
-      html +=     '<div style="font-size:0.78rem;color:' + descCol + ';margin-top:2px;line-height:1.35;">' + (unlocked ? b.description : b.hint) + '</div>';
+      html +=     '<div style="font-size:.8125rem;color:' + descCol + ';margin-top:2px;line-height:1.35;">' + (unlocked ? b.description : b.hint) + '</div>';
       html +=   '</div>';
       html += '</div>';
     });
@@ -4491,9 +4495,9 @@ function renderBadges() {
 
   // Petit message au pied
   if (done < total) {
-    html += '<div style="text-align:center;font-size:0.78rem;color:var(--text-light);font-style:italic;margin-top:14px;">Continue à prendre soin de toi à ton rythme 🌿</div>';
+    html += '<div style="text-align:center;font-size:.8125rem;color:var(--text-light);font-style:italic;margin-top:14px;">Continue à prendre soin de toi à ton rythme 🌿</div>';
   } else {
-    html += '<div style="text-align:center;font-size:0.85rem;color:var(--accent);font-weight:600;margin-top:14px;">🎉 Tu as débloqué tous les badges ! Bravo.</div>';
+    html += '<div style="text-align:center;font-size:.8125rem;color:var(--accent);font-weight:600;margin-top:14px;">🎉 Tu as débloqué tous les badges ! Bravo.</div>';
   }
 
   container.innerHTML = html;
@@ -4577,11 +4581,11 @@ function renderRecettes() {
         <button class="recette-fav-btn ${isFavori(r.id) ? 'fav-active' : ''}"
                 data-fav-id="${r.id}"
                 onclick="toggleFavori(${r.id}, event)"
-                aria-label="${isFavori(r.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'}">${isFavori(r.id) ? '❤️' : '🤍'}</button>
+                aria-label="${isFavori(r.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'}">${coeurFavori()}</button>
         <div class="recette-info">
           <div class="recette-name" role="button" tabindex="0">${r.nom}</div>
           <div class="recette-meta">
-            <span class="recette-time">⏱ ${r.temps}</span>
+            <span class="recette-time">${r.temps}</span>
           </div>
         </div>
       </div>`;
@@ -4629,7 +4633,7 @@ function renderRecettes() {
           '<div class="empty-state-title">Aucune recette trouvée</div>' +
           (window._placardFilter && window._placardFilter.length
             ? '<button onclick="window._placardFilter=null;renderRecettes();" ' +
-              'style="margin-top:12px;padding:8px 16px;border:none;border-radius:99px;background:var(--green-pale);color:var(--green-deep);font-size:0.82rem;cursor:pointer;">' +
+              'style="margin-top:12px;padding:8px 16px;border:none;border-radius:999px;background:var(--green-pale);color:var(--green-deep);font-size:.8125rem;cursor:pointer;">' +
               'Effacer le filtre placard</button>'
             : '') +
         '</div>';
@@ -4688,17 +4692,17 @@ function openRecette(id) {
       <button class="modal-fav-btn ${isFavori(r.id) ? 'fav-active' : ''}"
               data-fav-id="${r.id}"
               onclick="toggleFavori(${r.id}, event)"
-              aria-label="${isFavori(r.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'}">${isFavori(r.id) ? '❤️' : '🤍'}</button>
+              aria-label="${isFavori(r.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'}">${coeurFavori()}</button>
       <div class="modal-recipe-emoji">${recetteVisuel(r)}</div>
       <div class="modal-recipe-title">${r.nom}</div>
 
       <!-- Méta rapide -->
       <div class="recipe-meta-row">
-        <span class="chip active">⏱ ${r.temps}</span>
-        ${r.temps_actif ? `<span class="chip">✋ ${r.temps_actif} actif</span>` : ''}
+        <span class="chip active">${r.temps}</span>
+        ${r.temps_actif ? `<span class="chip">${r.temps_actif} actif</span>` : ''}
         ${r.calories ? `<span class="chip">${r.calories} kcal</span>` : ''}
         <span class="chip">${r.diff}</span>
-        ${r.portion ? `<span class="chip">🍽 ${r.portion}</span>` : ''}
+        ${r.portion ? `<span class="chip">${r.portion}</span>` : ''}
       </div>
 
       <!-- Tags alimentaires -->
@@ -4709,8 +4713,7 @@ function openRecette(id) {
 
     <!-- Bénéfices santé -->
     <div class="recipe-benefits">
-      <div class="recipe-benefits-icon">🌿</div>
-      <div>${r.benefices}</div>
+            <div>${r.benefices}</div>
     </div>
 
     <!-- Badges nutritionnels -->
@@ -4720,7 +4723,7 @@ function openRecette(id) {
 
     <!-- Ingrédients -->
     <div class="recipe-section-title">
-      <span>🛒 Ingrédients</span>
+      <span>Ingrédients</span>
       <span class="recipe-section-sub">${r.portion || '1 personne'}</span>
     </div>
     <ul class="recipe-ingredient-list">
@@ -4733,7 +4736,7 @@ function openRecette(id) {
 
     <!-- Préparation -->
     <div class="recipe-section-title">
-      <span>👩‍🍳 Préparation</span>
+      <span>Préparation</span>
       ${r.temps_actif ? `<span class="recipe-section-sub">~${r.temps_actif}</span>` : ''}
     </div>
     <div class="recipe-steps-list">${etapesHTML}</div>
@@ -4741,8 +4744,7 @@ function openRecette(id) {
     <!-- Conseil chef -->
     ${r.conseil ? `
     <div class="recipe-conseil">
-      <div class="recipe-conseil-icon">💡</div>
-      <div>
+            <div>
         <strong>Conseil</strong><br>
         <span>${r.conseil}</span>
       </div>
@@ -4854,7 +4856,7 @@ function shareRecette(id) {
   } else {
     navigator.clipboard?.writeText(text).then(() => {
       const msg = document.createElement('div');
-      msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--accent-fond);color:var(--white);padding:10px 20px;border-radius:99px;font-size:0.85rem;z-index:9999;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.2);';
+      msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--accent-fond);color:var(--white);padding:10px 20px;border-radius:999px;font-size:.8125rem;z-index:9999;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.2);';
       msg.textContent = '✅ Recette copiée !';
       document.body.appendChild(msg);
       setTimeout(() => msg.remove(), 2000);
@@ -5018,10 +5020,10 @@ function addToAgenda(recetteId) {
 
   overlay.innerHTML = `
     <div style="width:100%;background:var(--white);border-radius:24px 24px 0 0;padding:24px 20px 36px;max-height:80vh;overflow-y:auto;">
-      <div style="font-family:var(--font-display);font-size:1.1rem;color:var(--green-deep);margin-bottom:4px;">
+      <div style="font-family:var(--font-display);font-size:1.125rem;color:var(--green-deep);margin-bottom:4px;">
         Ajouter à l'agenda
       </div>
-      <div style="font-size:0.85rem;color:var(--text-mid);margin-bottom:16px;">
+      <div style="font-size:.8125rem;color:var(--text-mid);margin-bottom:16px;">
         ${r.emoji} ${r.nom} → ${repasLabel}
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;">
@@ -5029,7 +5031,7 @@ function addToAgenda(recetteId) {
           const dk = dateKey(d);
           const label = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
           return `<button onclick="quickAddToAgenda('${dk}','${repasSlug}',${recetteId},this.closest('[style*=fixed]'))"
-            style="background:var(--cream);border:1.5px solid var(--cream-dark);border-radius:var(--radius-md);padding:12px 16px;text-align:left;font-family:var(--font-body);font-size:0.88rem;color:var(--text-dark);cursor:pointer;">
+            style="background:var(--cream);border:1.5px solid var(--cream-dark);border-radius:var(--radius-md);padding:12px 16px;text-align:left;font-family:var(--font-body);font-size:.9375rem;color:var(--text-dark);cursor:pointer;">
             📅 ${label}
           </button>`;
         }).join('')}
@@ -5052,7 +5054,7 @@ function quickAddToAgenda(dk, slug, recId, overlayEl) {
   if (!enregistre) return;
 
   const msg = document.createElement('div');
-  msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--accent-fond);color:var(--white);padding:10px 20px;border-radius:99px;font-size:0.85rem;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.2);white-space:nowrap;';
+  msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--accent-fond);color:var(--white);padding:10px 20px;border-radius:999px;font-size:.8125rem;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.2);white-space:nowrap;';
   msg.textContent = '✅ Ajouté à l\'agenda !';
   document.body.appendChild(msg);
   setTimeout(() => msg.remove(), 2000);
@@ -5239,12 +5241,12 @@ function renderAgendaDayDrawer(dk) {
 
   // Mapping des tags vers labels visuels
   const tagLabels = {
-    'sg': { l: 'SG', c: '#3d6b58', bg: '#e8f5d9' },
-    'sl': { l: 'SL', c: '#3d6b58', bg: '#e8f5d9' },
-    'vg': { l: 'VG', c: '#3d6b58', bg: '#e8f5d9' },
+    'sg': { l: 'SG', c: '#55783f', bg: '#e8f5d9' },
+    'sl': { l: 'SL', c: '#55783f', bg: '#e8f5d9' },
+    'vg': { l: 'VG', c: '#55783f', bg: '#e8f5d9' },
     'fer': { l: 'FER', c: '#c2547a', bg: '#fdf0f8' },
-    'mag': { l: 'MAG', c: '#3d6b58', bg: '#e8f5d9' },
-    'omega3': { l: 'Ω3', c: '#3d6b58', bg: '#e8f5d9' },
+    'mag': { l: 'MAG', c: '#55783f', bg: '#e8f5d9' },
+    'omega3': { l: 'Ω3', c: '#55783f', bg: '#e8f5d9' },
     'dopa': { l: 'DOPA', c: '#d97706', bg: '#fef3c7' }
   };
 
@@ -5337,7 +5339,7 @@ function renderAgendaDayDrawer(dk) {
           <div class="meal-icon-circle" style="background:${r.bg};">${r.icon}</div>
           <div style="flex:1;">
             <div class="meal-card-title">${r.label}</div>
-            <div class="meal-card-time">${horaires[r.slug]} · <span style="color:#a0735c;">⏱ ${rec.temps}</span></div>
+            <div class="meal-card-time">${horaires[r.slug]} · <span style="color:#8a5a3c;">⏱ ${rec.temps}</span></div>
           </div>
           <button class="meal-clear-btn" aria-label="Retirer ce repas" onclick="event.stopPropagation();clearAgendaMeal('${dk}','${r.slug}');">✕</button>
         </div>
@@ -5422,7 +5424,7 @@ function renderAgendaWeek() {
     return '<div class="agenda-day">' +
       '<div class="agenda-day-header ' + (isToday ? 'today-header' : '') + '">' +
         '<span>' + dayName + ' ' + d.getDate() + '</span>' +
-        (isToday ? '<span style="font-size:0.7rem;opacity:0.8;">Aujourd\'hui</span>' : '') +
+        (isToday ? '<span style="font-size:.8125rem;opacity:0.8;">Aujourd\'hui</span>' : '') +
       '</div>' +
       '<div class="agenda-meals">' + repasHTML + '</div>' +
     '</div>';
@@ -5568,7 +5570,7 @@ if (typeof window.COMPLEMENTS_FLORA === 'undefined') {
       emoji: '🩸',
       nom: 'Fer (bisglycinate)',
       categorie: 'SJSR — fondamental',
-      categorieCouleur: '#c0614a',
+      categorieCouleur: '#b4513a',
       pourquoi: 'Carence en fer = cause #1 du SJSR. Une ferritine basse (< 75 ng/mL) aggrave les impatiences nocturnes. Le bisglycinate est mieux absorbé que le sulfate, sans troubles digestifs.',
       posologie: '14 à 28 mg/jour, à jeun le matin avec un verre de jus d\'orange (vitamine C améliore l\'absorption × 3).',
       duree: 'Cure de 3 mois minimum, puis bilan ferritine.',
@@ -5580,7 +5582,7 @@ if (typeof window.COMPLEMENTS_FLORA === 'undefined') {
       emoji: '💊',
       nom: 'Magnésium (bisglycinate ou malate)',
       categorie: 'SJSR — relaxation musculaire',
-      categorieCouleur: '#7a4e8a',
+      categorieCouleur: '#55783f',
       pourquoi: 'Le magnésium détend les muscles et calme le système nerveux. Particulièrement utile la nuit pour réduire crampes et impatiences. Le bisglycinate est doux pour l\'estomac.',
       posologie: 'Jusqu\'à 250 mg/jour en complément (limite de sécurité européenne, EFSA), 1h avant le coucher. Au-delà : seulement sur avis médical.',
       duree: 'En cure, à revoir avec ton médecin.',
@@ -5604,7 +5606,7 @@ if (typeof window.COMPLEMENTS_FLORA === 'undefined') {
       emoji: '☀️',
       nom: 'Vitamine D3',
       categorie: 'Sommeil & immunité',
-      categorieCouleur: '#d4a843',
+      categorieCouleur: '#e8b44f',
       pourquoi: 'Une carence en vitamine D est associée au SJSR plus sévère. Améliore aussi la qualité du sommeil profond et l\'humeur. Quasi-systématique en France l\'hiver.',
       posologie: '1000 à 2000 UI/jour en hiver (octobre à avril). Avec K2 pour optimiser la fixation osseuse.',
       duree: 'D\'octobre à avril chaque année. Bilan sanguin recommandé.',
@@ -5628,7 +5630,7 @@ if (typeof window.COMPLEMENTS_FLORA === 'undefined') {
       emoji: '🧠',
       nom: 'L-Tyrosine',
       categorie: 'TDAH — précurseur dopamine',
-      categorieCouleur: '#2d4a3e',
+      categorieCouleur: '#4a6b3a',
       pourquoi: 'Précurseur direct de la dopamine. Améliore concentration, motivation et fonction exécutive chez les profils TDAH. Utile aussi en cas de fatigue mentale.',
       posologie: '500 à 1500 mg le matin à jeun, 30 min avant le petit-déj.',
       duree: 'En cures de 4 à 6 semaines, à alterner.',
@@ -5669,32 +5671,32 @@ if (typeof window.renderComplementsList === 'undefined') {
     if (!container) return;
     var list = window.COMPLEMENTS_FLORA || [];
     if (!list.length) {
-      container.innerHTML = '<p style="text-align:center;color:var(--text-light);padding:24px;font-size:0.85rem;">Aucun complément à afficher.</p>';
+      container.innerHTML = '<p style="text-align:center;color:var(--text-light);padding:24px;font-size:.8125rem;">Aucun complément à afficher.</p>';
       return;
     }
-    container.innerHTML = '<div style="background:#fff4d6;color:#6d480f;border-left:4px solid #d4a843;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:0.85rem;line-height:1.5;"><strong>Tu prends un traitement ?</strong> Montre cette liste à ton médecin ou à ton pharmacien avant de commencer un complément : certains ne vont pas ensemble.</div>' + list.map(function(c) {
+    container.innerHTML = '<div style="background:#fff4d6;color:#6d480f;border-left:4px solid #e8b44f;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:.8125rem;line-height:1.5;"><strong>Tu prends un traitement ?</strong> Montre cette liste à ton médecin ou à ton pharmacien avant de commencer un complément : certains ne vont pas ensemble.</div>' + list.map(function(c) {
       return (
-        '<div style="background:var(--white);border-radius:16px;padding:18px 16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(45,74,62,0.06);">' +
+        '<div style="background:var(--white);border-radius:18px;padding:18px 16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(90,70,40,0.06);">' +
           '<div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px;">' +
             '<div style="font-size:2rem;line-height:1;flex-shrink:0;">' + c.emoji + '</div>' +
             '<div style="flex:1;">' +
-              '<div style="font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:var(--text-dark);line-height:1.2;margin-bottom:4px;">' + escapeHtml(c.nom) + '</div>' +
-              '<div style="display:inline-block;font-size:0.7rem;color:' + (c.categorieCouleur || '#6c8278') + ';background:' + (c.categorieCouleur || '#6c8278') + '15;padding:3px 10px;border-radius:99px;font-weight:600;letter-spacing:0.02em;">' + escapeHtml(c.categorie) + '</div>' +
+              '<div style="font-family:var(--font-display);font-size:1.125rem;font-weight:600;color:var(--text-dark);line-height:1.2;margin-bottom:4px;">' + escapeHtml(c.nom) + '</div>' +
+              '<div style="display:inline-block;font-size:.8125rem;color:' + (c.categorieCouleur || '#6b5d4b') + ';background:' + (c.categorieCouleur || '#6b5d4b') + '15;padding:3px 10px;border-radius:999px;font-weight:600;letter-spacing:0.02em;">' + escapeHtml(c.categorie) + '</div>' +
             '</div>' +
           '</div>' +
-          '<div style="font-size:0.85rem;color:var(--text-mid);line-height:1.6;margin-bottom:10px;">' + escapeHtml(c.pourquoi) + '</div>' +
-          '<div style="background:var(--cream);border-radius:10px;padding:10px 12px;font-size:0.82rem;color:var(--text-dark);line-height:1.5;margin-bottom:8px;">' +
-            '<div style="font-weight:600;font-size:0.72rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">💊 Posologie</div>' +
+          '<div style="font-size:.8125rem;color:var(--text-mid);line-height:1.6;margin-bottom:10px;">' + escapeHtml(c.pourquoi) + '</div>' +
+          '<div style="background:var(--cream);border-radius:10px;padding:10px 12px;font-size:.8125rem;color:var(--text-dark);line-height:1.5;margin-bottom:8px;">' +
+            '<div style="font-weight:600;font-size:.8125rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">💊 Posologie</div>' +
             escapeHtml(c.posologie) +
           '</div>' +
-          '<div style="background:var(--cream);border-radius:10px;padding:10px 12px;font-size:0.82rem;color:var(--text-dark);line-height:1.5;margin-bottom:8px;">' +
-            '<div style="font-weight:600;font-size:0.72rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">⏳ Durée</div>' +
+          '<div style="background:var(--cream);border-radius:10px;padding:10px 12px;font-size:.8125rem;color:var(--text-dark);line-height:1.5;margin-bottom:8px;">' +
+            '<div style="font-weight:600;font-size:.8125rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">⏳ Durée</div>' +
             escapeHtml(c.duree) +
           '</div>' +
-          '<div style="background:#fff4d6;border-left:3px solid #d4a843;border-radius:8px;padding:10px 12px;font-size:0.8rem;color:#8a5e1a;line-height:1.5;margin-bottom:8px;">' +
+          '<div style="background:#fff4d6;border-left:3px solid #e8b44f;border-radius:8px;padding:10px 12px;font-size:.8125rem;color:#8a5e1a;line-height:1.5;margin-bottom:8px;">' +
             escapeHtml(c.precaution) +
           '</div>' +
-          (c.sources ? '<div style="font-size:0.7rem;color:var(--text-light);font-style:italic;text-align:right;">Source : ' + escapeHtml(c.sources) + '</div>' : '') +
+          (c.sources ? '<div style="font-size:.8125rem;color:var(--text-light);font-style:italic;text-align:right;">Source : ' + escapeHtml(c.sources) + '</div>' : '') +
         '</div>'
       );
     }).join('');
@@ -6002,7 +6004,7 @@ function generateMenu() {
     jours.forEach(function(j) { ['pDej','dej','din','snack'].forEach(function(k) { if (j[k]) allRecettes.push(j[k].id); }); });
     var nbDistinctes = Object.keys(allRecettes.reduce(function(o, id) { o[id] = 1; return o; }, {})).length;
 
-    bilanHtml = '<div style="background:#f1f8f1;border-left:4px solid #3d6b58;border-radius:8px;padding:12px 14px;margin:12px 0;font-size:0.82rem;color:var(--text-dark);">';
+    bilanHtml = '<div style="background:#f1f8f1;border-left:4px solid #55783f;border-radius:8px;padding:12px 14px;margin:12px 0;font-size:.8125rem;color:var(--text-dark);">';
     bilanHtml +=   '<div style="font-weight:600;margin-bottom:6px;">🌿 Bilan de la semaine</div>';
     bilanHtml +=   '<div>· ' + nbDistinctes + ' recettes différentes sur ' + allRecettes.length + ' repas</div>';
     bilanHtml +=   '<div>· ' + nbPG + ' dîner' + (nbPG > 1 ? 's' : '') + ' avec poisson gras (oméga-3)</div>';
@@ -6013,7 +6015,7 @@ function generateMenu() {
   // 7. Avertissement profil restrictif
   var fallbackHtml = '';
   if (stricteFallback) {
-    fallbackHtml = '<div style="background:#fef6e7;border-left:4px solid #d4a574;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:0.78rem;color:#7a5e1e;">';
+    fallbackHtml = '<div style="background:#fef6e7;border-left:4px solid #d4a574;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:.8125rem;color:#7a5e1e;">';
     fallbackHtml +=  '⚠️ Certaines catégories n\'avaient pas assez de recettes compatibles avec ton profil. Quelques choix peuvent ne pas respecter tous tes filtres.';
     fallbackHtml += '</div>';
   }
@@ -6021,8 +6023,8 @@ function generateMenu() {
   var generated = document.getElementById('generated-menu');
   generated.innerHTML =
     '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">' +
-      '<div style="font-family:var(--font-display);color:var(--green-deep);font-size:1.1rem;">Menu généré ✨</div>' +
-      '<button class="btn-primary" onclick="generateMenu()" style="padding:8px 16px;font-size:0.82rem;">🔄 Régénérer</button>' +
+      '<div style="font-family:var(--font-display);color:var(--green-deep);font-size:1.125rem;">Menu généré ✨</div>' +
+      '<button class="btn-primary" onclick="generateMenu()" style="padding:8px 16px;font-size:.8125rem;">🔄 Régénérer</button>' +
     '</div>' +
     fallbackHtml +
     bilanHtml +
@@ -6067,7 +6069,7 @@ function applyMenuToAgenda() {
 
   // Toast confirmation
   const msg = document.createElement('div');
-  msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--accent-fond);color:var(--white);padding:10px 20px;border-radius:99px;font-size:0.85rem;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.2);white-space:nowrap;';
+  msg.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--accent-fond);color:var(--white);padding:10px 20px;border-radius:999px;font-size:.8125rem;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.2);white-space:nowrap;';
   msg.textContent = '✅ Menu importé dans l\'agenda !';
   document.body.appendChild(msg);
   setTimeout(() => msg.remove(), 2500);
@@ -6194,7 +6196,7 @@ function renderHabitudesBlock() {
   // Hydratation : 8 verres = jauge cliquable
   const verresHTML = Array.from({length: 8}, (_, i) => {
     const filled = i < _journalEau;
-    return '<button onclick="toggleEau(' + (i+1) + ')" aria-label="Verre ' + (i+1) + '" style="width:32px;height:42px;border:2px solid ' + (filled ? '#3b82f6' : '#d4ecf2') + ';background:' + (filled ? 'linear-gradient(to top, #60a5fa, #93c5fd)' : '#f7f3ee') + ';border-radius:6px 6px 14px 14px;cursor:pointer;padding:0;transition:all 0.18s;display:flex;align-items:flex-end;justify-content:center;font-size:0.7rem;color:' + (filled ? '#fff' : '#a4b8c4') + ';font-weight:600;">' + (filled ? '✓' : (i+1)) + '</button>';
+    return '<button onclick="toggleEau(' + (i+1) + ')" aria-label="Verre ' + (i+1) + '" style="width:32px;height:42px;border:2px solid ' + (filled ? '#3b82f6' : '#d4ecf2') + ';background:' + (filled ? 'linear-gradient(to top, #60a5fa, #93c5fd)' : '#fbf5e6') + ';border-radius:6px 6px 14px 14px;cursor:pointer;padding:0;transition:all 0.18s;display:flex;align-items:flex-end;justify-content:center;font-size:.8125rem;color:' + (filled ? '#fff' : '#a4b8c4') + ';font-weight:600;">' + (filled ? '✓' : (i+1)) + '</button>';
   }).join('');
   
   const eauLabel = _journalEau === 0 ? 'Aucun verre' 
@@ -6214,7 +6216,7 @@ function renderHabitudesBlock() {
   if (cafHeure) {
     const [h] = cafHeure.split(':').map(Number);
     if (h >= 14 && h <= 23) {
-      cafAlert = '<div style="font-size:0.75rem;color:#c0614a;margin-top:8px;padding:8px 12px;background:rgba(192,97,74,0.08);border-radius:8px;border-left:3px solid #c0614a;">⚠️ Café après 14h : peut aggraver le SJSR la nuit (demi-vie 5-6h)</div>';
+      cafAlert = '<div style="font-size:.8125rem;color:#b4513a;margin-top:8px;padding:8px 12px;background:rgba(192,97,74,0.08);border-radius:8px;border-left:3px solid #b4513a;">⚠️ Café après 14h : peut aggraver le SJSR la nuit (demi-vie 5-6h)</div>';
     }
   }
 
@@ -6254,10 +6256,10 @@ function renderHabitudesBlock() {
       '<div class="habitude-row">' +
         '<div class="habitude-label">🌸 Cycle menstruel</div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
-          '<select onchange="updateCyclePhase(this.value)" class="field" style="font-size:0.85rem;padding:8px 10px;">' + phaseOpts + '</select>' +
+          '<select onchange="updateCyclePhase(this.value)" class="field" style="font-size:.8125rem;padding:8px 10px;">' + phaseOpts + '</select>' +
           (_journalCycle.phase === 'regles' 
-            ? '<select onchange="updateCycleFlux(this.value)" class="field" style="font-size:0.85rem;padding:8px 10px;">' + fluxOpts + '</select>'
-            : '<div style="display:flex;align-items:center;font-size:0.78rem;color:var(--text-light);font-style:italic;padding-left:10px;">Phase actuelle</div>'
+            ? '<select onchange="updateCycleFlux(this.value)" class="field" style="font-size:.8125rem;padding:8px 10px;">' + fluxOpts + '</select>'
+            : '<div style="display:flex;align-items:center;font-size:.8125rem;color:var(--text-light);font-style:italic;padding-left:10px;">Phase actuelle</div>'
           ) +
         '</div>' +
       '</div>';
@@ -6270,7 +6272,7 @@ function renderHabitudesBlock() {
     '<div class="habitude-row">' +
       '<div class="habitude-label">💧 Hydratation <span style="font-weight:400;color:var(--text-light);">(verres d\'eau)</span></div>' +
       '<div style="display:flex;gap:5px;justify-content:flex-start;flex-wrap:wrap;margin-bottom:4px;">' + verresHTML + '</div>' +
-      '<div style="font-size:0.78rem;color:var(--accent);font-weight:500;">' + eauLabel + '</div>' +
+      '<div style="font-size:.8125rem;color:var(--accent);font-weight:500;">' + eauLabel + '</div>' +
     '</div>' +
     
     // CAFÉINE
@@ -6278,7 +6280,7 @@ function renderHabitudesBlock() {
       '<div class="habitude-label">☕ Caféine</div>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
         '<div>' +
-          '<label style="font-size:0.7rem;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:5px;">Tasses</label>' +
+          '<label style="font-size:.8125rem;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:5px;">Tasses</label>' +
           '<div style="display:flex;align-items:center;gap:8px;background:var(--cream);border-radius:14px;padding:6px;">' +
             '<button onclick="changeCafTasses(-1)" aria-label="Une tasse de moins" style="width:30px;height:30px;border-radius:50%;background:var(--white);border:none;font-size:1rem;cursor:pointer;">−</button>' +
             '<span style="flex:1;text-align:center;font-weight:700;color:var(--text-dark);">' + cafTassesLabel + '</span>' +
@@ -6286,8 +6288,8 @@ function renderHabitudesBlock() {
           '</div>' +
         '</div>' +
         '<div>' +
-          '<label style="font-size:0.7rem;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:5px;">Dernière prise</label>' +
-          '<input type="time" value="' + cafHeure + '" onchange="updateCafHeure(this.value)" class="field" style="font-size:0.9rem;padding:8px 10px;" ' + (cafTasses === 0 ? 'disabled' : '') + ' />' +
+          '<label style="font-size:.8125rem;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:5px;">Dernière prise</label>' +
+          '<input type="time" value="' + cafHeure + '" onchange="updateCafHeure(this.value)" class="field" style="font-size:.9375rem;padding:8px 10px;" ' + (cafTasses === 0 ? 'disabled' : '') + ' />' +
         '</div>' +
       '</div>' +
       cafAlert +
@@ -6301,7 +6303,7 @@ function renderHabitudesBlock() {
         '<span style="flex:1;text-align:center;font-weight:700;color:var(--text-dark);">' + alcoolLabel + '</span>' +
         '<button onclick="changeAlcool(1)" aria-label="Un verre de plus" style="width:30px;height:30px;border-radius:50%;background:var(--white);border:none;font-size:1rem;cursor:pointer;">+</button>' +
       '</div>' +
-      (_journalAlcool >= 2 ? '<div style="font-size:0.74rem;color:#a0735c;margin-top:6px;font-style:italic;">L\'alcool peut aggraver le SJSR la nuit même.</div>' : '') +
+      (_journalAlcool >= 2 ? '<div style="font-size:.8125rem;color:#8a5a3c;margin-top:6px;font-style:italic;">L\'alcool peut aggraver le SJSR la nuit même.</div>' : '') +
     '</div>' +
     
     // CYCLE (conditionnel)
@@ -6313,24 +6315,24 @@ function renderHabitudesBlock() {
 // === BLOC SYMPTÔMES ÉTENDUS ===
 function renderSymptomesBlock() {
   const symptomesList = [
-    { id:'fatigue', label:'😴 Fatigue', color:'#a0735c' },
-    { id:'anxiete', label:'😟 Anxiété', color:'#a0735c' },
-    { id:'brouillard', label:'🌫️ Brouillard mental', color:'#a0735c' },
-    { id:'maux-tete', label:'🤕 Maux de tête', color:'#a0735c' },
-    { id:'crampes', label:'🦵 Crampes', color:'#c0614a' },
-    { id:'fourmillements', label:'⚡ Fourmillements', color:'#c0614a' },
-    { id:'jambes-lourdes', label:'🪨 Jambes lourdes', color:'#c0614a' },
-    { id:'douleurs-articulaires', label:'🦴 Douleurs articulaires', color:'#a0735c' },
-    { id:'ballonnements', label:'🎈 Ballonnements', color:'#d4a843' },
-    { id:'rgo', label:'🔥 Reflux / RGO', color:'#d4a843' },
-    { id:'transit', label:'🌀 Transit perturbé', color:'#d4a843' },
-    { id:'irritabilite', label:'😤 Irritabilité', color:'#a0735c' },
-    { id:'concentration', label:'🎯 Concentration ↓', color:'#a0735c' },
-    { id:'surcharge-sensorielle', label:'🔊 Surcharge sensorielle', color:'#7a4e8a' },
-    { id:'hyperfocus', label:'🔍 Hyperfocus', color:'#7a4e8a' },
-    { id:'procrastination', label:'⏳ Procrastination', color:'#7a4e8a' },
-    { id:'bouffees-chaleur', label:'🔥 Bouffées de chaleur', color:'#c0614a' },
-    { id:'secheresse', label:'💧 Sécheresse oculaire/buccale', color:'#a0735c' }
+    { id:'fatigue', label:'😴 Fatigue', color:'#8a5a3c' },
+    { id:'anxiete', label:'😟 Anxiété', color:'#8a5a3c' },
+    { id:'brouillard', label:'🌫️ Brouillard mental', color:'#8a5a3c' },
+    { id:'maux-tete', label:'🤕 Maux de tête', color:'#8a5a3c' },
+    { id:'crampes', label:'🦵 Crampes', color:'#b4513a' },
+    { id:'fourmillements', label:'⚡ Fourmillements', color:'#b4513a' },
+    { id:'jambes-lourdes', label:'🪨 Jambes lourdes', color:'#b4513a' },
+    { id:'douleurs-articulaires', label:'🦴 Douleurs articulaires', color:'#8a5a3c' },
+    { id:'ballonnements', label:'🎈 Ballonnements', color:'#e8b44f' },
+    { id:'rgo', label:'🔥 Reflux / RGO', color:'#e8b44f' },
+    { id:'transit', label:'🌀 Transit perturbé', color:'#e8b44f' },
+    { id:'irritabilite', label:'😤 Irritabilité', color:'#8a5a3c' },
+    { id:'concentration', label:'🎯 Concentration ↓', color:'#8a5a3c' },
+    { id:'surcharge-sensorielle', label:'🔊 Surcharge sensorielle', color:'#55783f' },
+    { id:'hyperfocus', label:'🔍 Hyperfocus', color:'#55783f' },
+    { id:'procrastination', label:'⏳ Procrastination', color:'#55783f' },
+    { id:'bouffees-chaleur', label:'🔥 Bouffées de chaleur', color:'#b4513a' },
+    { id:'secheresse', label:'💧 Sécheresse oculaire/buccale', color:'#8a5a3c' }
   ];
   
   const chipsHTML = symptomesList.map(s => {
@@ -6348,7 +6350,7 @@ function renderSymptomesBlock() {
   
   return '<div class="journal-block">' +
     '<div class="jblock-title">🩺 Symptômes ressentis aujourd\'hui ' +
-      '<span style="font-size:0.75rem;color:var(--text-light);font-weight:400;">— ' + countLabel + '</span>' +
+      '<span style="font-size:.8125rem;color:var(--text-light);font-weight:400;">— ' + countLabel + '</span>' +
     '</div>' +
     '<div class="symptomes-grid">' + chipsHTML + '</div>' +
   '</div>';
@@ -6426,37 +6428,37 @@ function renderRepasBlock() {
     } else if (r.type === 'recette') {
       const recette = recetteParId(r.recetteId);
       const fromAgendaBadge = r.fromAgenda ?
-        '<span style="font-size:0.65rem;background:var(--accent-fond);color:#fff;padding:2px 7px;border-radius:99px;margin-left:6px;vertical-align:middle;white-space:nowrap;">📅 prévu</span>' : '';
+        '<span style="font-size:.8125rem;background:var(--accent-fond);color:#fff;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle;white-space:nowrap;">📅 prévu</span>' : '';
       contenu =
         '<div style="display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px;background:var(--cream);border-radius:10px;">' +
-          '<span style="font-size:1.4rem;">' + (recette ? recette.emoji : '🍽️') + '</span>' +
-          '<div style="flex:1;font-size:0.88rem;color:var(--text);font-weight:500;">' + (recette ? escapeHtml(recette.nom) : 'Recette inconnue') + fromAgendaBadge + '</div>' +
-          '<button onclick="clearRepas(\'' + s.key + '\')" aria-label="Retirer" style="background:none;border:none;color:var(--text-light);cursor:pointer;font-size:1.1rem;padding:4px 8px;">✕</button>' +
+          '<span style="font-size:1.3125rem;">' + (recette ? recette.emoji : '🍽️') + '</span>' +
+          '<div style="flex:1;font-size:.9375rem;color:var(--text);font-weight:500;">' + (recette ? escapeHtml(recette.nom) : 'Recette inconnue') + fromAgendaBadge + '</div>' +
+          '<button onclick="clearRepas(\'' + s.key + '\')" aria-label="Retirer" style="background:none;border:none;color:var(--text-light);cursor:pointer;font-size:1.125rem;padding:4px 8px;">✕</button>' +
         '</div>';
     } else if (r.type === 'libre') {
       const ingsTxt = (r.ingredients && r.ingredients.length) ? r.ingredients.slice(0, 4).join(' · ') + (r.ingredients.length > 4 ? '…' : '') : '';
       contenu =
         '<div style="display:flex;align-items:flex-start;gap:10px;margin-top:8px;padding:10px;background:var(--cream);border-radius:10px;">' +
-          '<span style="font-size:1.2rem;">✏️</span>' +
+          '<span style="font-size:1.125rem;">✏️</span>' +
           '<div style="flex:1;">' +
-            '<div style="font-size:0.88rem;color:var(--text);font-weight:600;">' + escapeHtml(r.titre || 'Repas libre') + '</div>' +
-            (ingsTxt ? '<div style="font-size:0.75rem;color:var(--text-light);margin-top:2px;">' + escapeHtml(ingsTxt) + '</div>' : '') +
+            '<div style="font-size:.9375rem;color:var(--text);font-weight:600;">' + escapeHtml(r.titre || 'Repas libre') + '</div>' +
+            (ingsTxt ? '<div style="font-size:.8125rem;color:var(--text-light);margin-top:2px;">' + escapeHtml(ingsTxt) + '</div>' : '') +
           '</div>' +
-          '<button onclick="openRepasLibreEdit(\'' + s.key + '\')" aria-label="Modifier" style="background:none;border:none;color:var(--green-deep);cursor:pointer;font-size:0.9rem;padding:4px 6px;">✎</button>' +
+          '<button onclick="openRepasLibreEdit(\'' + s.key + '\')" aria-label="Modifier" style="background:none;border:none;color:var(--green-deep);cursor:pointer;font-size:.9375rem;padding:4px 6px;">✎</button>' +
           '<button onclick="clearRepas(\'' + s.key + '\')" aria-label="Retirer" style="background:none;border:none;color:var(--text-light);cursor:pointer;font-size:1rem;padding:4px 6px;">✕</button>' +
         '</div>';
     } else if (r.type === 'saute') {
       contenu =
         '<div style="display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px;background:var(--cream);border-radius:10px;opacity:0.7;">' +
-          '<span style="font-size:1.2rem;">⏭️</span>' +
-          '<div style="flex:1;font-size:0.85rem;color:var(--text-light);font-style:italic;">Repas sauté</div>' +
+          '<span style="font-size:1.125rem;">⏭️</span>' +
+          '<div style="flex:1;font-size:.8125rem;color:var(--text-light);font-style:italic;">Repas sauté</div>' +
           '<button onclick="clearRepas(\'' + s.key + '\')" aria-label="Retirer" style="background:none;border:none;color:var(--text-light);cursor:pointer;font-size:1rem;padding:4px 8px;">✕</button>' +
         '</div>';
     }
     return '<div style="padding:10px 0;border-bottom:1px solid var(--cream-dark);">' +
       '<div style="display:flex;align-items:center;gap:8px;">' +
-        '<span style="font-size:1.05rem;">' + s.emoji + '</span>' +
-        '<span style="font-weight:600;color:var(--text);font-size:0.92rem;">' + s.label + '</span>' +
+        '<span style="font-size:1rem;">' + s.emoji + '</span>' +
+        '<span style="font-weight:600;color:var(--text);font-size:.9375rem;">' + s.label + '</span>' +
       '</div>' +
       contenu +
     '</div>';
@@ -6464,7 +6466,7 @@ function renderRepasBlock() {
 
   return '<div class="journal-block">' +
     '<div class="jblock-title">🍽️ Repas du jour</div>' +
-    '<div style="font-size:0.78rem;color:var(--text-light);margin-bottom:4px;">Pour aider Flōra à relier ce que tu manges à tes symptômes.</div>' +
+    '<div style="font-size:.8125rem;color:var(--text-light);margin-bottom:4px;">Pour aider Flōra à relier ce que tu manges à tes symptômes.</div>' +
     slotsHTML +
   '</div>';
 }
@@ -6485,14 +6487,14 @@ function svgEmptyFavoris() {
   return (
     '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="empty-illustration" aria-hidden="true">' +
       // Tige souple
-      '<path d="M60 110 Q58 80 60 50" stroke="#3d6b58" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M60 110 Q58 80 60 50" stroke="#55783f" stroke-width="2" fill="none" stroke-linecap="round"/>' +
       // Feuille gauche
-      '<path d="M60 75 Q40 70 38 58 Q48 60 60 70 Z" fill="#a8cfb1" stroke="#3d6b58" stroke-width="1.5" stroke-linejoin="round"/>' +
+      '<path d="M60 75 Q40 70 38 58 Q48 60 60 70 Z" fill="#a8cfb1" stroke="#55783f" stroke-width="1.5" stroke-linejoin="round"/>' +
       // Feuille droite
-      '<path d="M60 65 Q80 60 82 48 Q72 50 60 60 Z" fill="#a8cfb1" stroke="#3d6b58" stroke-width="1.5" stroke-linejoin="round"/>' +
+      '<path d="M60 65 Q80 60 82 48 Q72 50 60 60 Z" fill="#a8cfb1" stroke="#55783f" stroke-width="1.5" stroke-linejoin="round"/>' +
       // Cœur stylisé en haut
       '<path d="M60 35 C53 28, 42 28, 42 38 C42 48, 60 58, 60 58 C60 58, 78 48, 78 38 C78 28, 67 28, 60 35 Z" ' +
-        'fill="#fde8ec" stroke="#c0614a" stroke-width="1.8" stroke-linejoin="round" opacity="0.85"/>' +
+        'fill="#fde8ec" stroke="#b4513a" stroke-width="1.8" stroke-linejoin="round" opacity="0.85"/>' +
       // Petite étincelle
       '<circle cx="35" cy="25" r="1.5" fill="#f0b429"/>' +
       '<circle cx="88" cy="20" r="1.2" fill="#f0b429"/>' +
@@ -6505,17 +6507,17 @@ function svgEmptyMeals() {
   return (
     '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="empty-illustration" aria-hidden="true">' +
       // Assiette (cercle)
-      '<circle cx="60" cy="62" r="38" fill="#f7f3ee" stroke="#3d6b58" stroke-width="2"/>' +
+      '<circle cx="60" cy="62" r="38" fill="#fbf5e6" stroke="#55783f" stroke-width="2"/>' +
       // Cercle intérieur
-      '<circle cx="60" cy="62" r="30" fill="none" stroke="#3d6b58" stroke-width="1" opacity="0.5" stroke-dasharray="2 3"/>' +
+      '<circle cx="60" cy="62" r="30" fill="none" stroke="#55783f" stroke-width="1" opacity="0.5" stroke-dasharray="2 3"/>' +
       // Couverts croisés
       // Fourchette gauche
-      '<line x1="38" y1="20" x2="38" y2="48" stroke="#3d6b58" stroke-width="2" stroke-linecap="round"/>' +
-      '<line x1="35" y1="20" x2="35" y2="32" stroke="#3d6b58" stroke-width="1.5" stroke-linecap="round"/>' +
-      '<line x1="41" y1="20" x2="41" y2="32" stroke="#3d6b58" stroke-width="1.5" stroke-linecap="round"/>' +
+      '<line x1="38" y1="20" x2="38" y2="48" stroke="#55783f" stroke-width="2" stroke-linecap="round"/>' +
+      '<line x1="35" y1="20" x2="35" y2="32" stroke="#55783f" stroke-width="1.5" stroke-linecap="round"/>' +
+      '<line x1="41" y1="20" x2="41" y2="32" stroke="#55783f" stroke-width="1.5" stroke-linecap="round"/>' +
       // Cuillère droite
-      '<line x1="82" y1="32" x2="82" y2="48" stroke="#3d6b58" stroke-width="2" stroke-linecap="round"/>' +
-      '<ellipse cx="82" cy="26" rx="6" ry="9" fill="none" stroke="#3d6b58" stroke-width="2"/>' +
+      '<line x1="82" y1="32" x2="82" y2="48" stroke="#55783f" stroke-width="2" stroke-linecap="round"/>' +
+      '<ellipse cx="82" cy="26" rx="6" ry="9" fill="none" stroke="#55783f" stroke-width="2"/>' +
       // Petites étoiles décoratives
       '<text x="20" y="105" font-size="10" fill="#f0b429">✦</text>' +
       '<text x="95" y="105" font-size="8" fill="#f0b429">✦</text>' +
@@ -6527,9 +6529,9 @@ function svgEmptyJournal() {
   return (
     '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="empty-illustration" aria-hidden="true">' +
       // Carnet ouvert
-      '<rect x="20" y="35" width="80" height="55" rx="4" fill="#f7f3ee" stroke="#3d6b58" stroke-width="2"/>' +
+      '<rect x="20" y="35" width="80" height="55" rx="4" fill="#fbf5e6" stroke="#55783f" stroke-width="2"/>' +
       // Pliure centrale
-      '<line x1="60" y1="35" x2="60" y2="90" stroke="#3d6b58" stroke-width="1.5"/>' +
+      '<line x1="60" y1="35" x2="60" y2="90" stroke="#55783f" stroke-width="1.5"/>' +
       // Lignes texte (page gauche)
       '<line x1="28" y1="48" x2="54" y2="48" stroke="#a8cfb1" stroke-width="1.2" stroke-linecap="round"/>' +
       '<line x1="28" y1="58" x2="48" y2="58" stroke="#a8cfb1" stroke-width="1.2" stroke-linecap="round"/>' +
@@ -6539,8 +6541,8 @@ function svgEmptyJournal() {
       '<line x1="66" y1="58" x2="86" y2="58" stroke="#a8cfb1" stroke-width="1.2" stroke-linecap="round"/>' +
       '<line x1="66" y1="68" x2="90" y2="68" stroke="#a8cfb1" stroke-width="1.2" stroke-linecap="round"/>' +
       // Petite plume / brin
-      '<path d="M85 18 Q88 24 88 32 Q92 30 94 22 Q92 16 85 18 Z" fill="#a8cfb1" stroke="#3d6b58" stroke-width="1.5" stroke-linejoin="round"/>' +
-      '<line x1="88" y1="30" x2="86" y2="38" stroke="#3d6b58" stroke-width="1.5" stroke-linecap="round"/>' +
+      '<path d="M85 18 Q88 24 88 32 Q92 30 94 22 Q92 16 85 18 Z" fill="#a8cfb1" stroke="#55783f" stroke-width="1.5" stroke-linejoin="round"/>' +
+      '<line x1="88" y1="30" x2="86" y2="38" stroke="#55783f" stroke-width="1.5" stroke-linecap="round"/>' +
     '</svg>'
   );
 }
@@ -6599,19 +6601,19 @@ function openRepasRecetteSelector(slotKey) {
   modal.innerHTML =
     '<div style="background:var(--white);border-radius:20px 20px 0 0;width:100%;max-width:500px;max-height:85vh;display:flex;flex-direction:column;">' +
       '<div style="padding:16px 18px;border-bottom:1px solid var(--cream-dark);display:flex;align-items:center;justify-content:space-between;">' +
-        '<div style="font-family:var(--font-display);font-size:1.15rem;color:var(--green-deep);">Choisir une recette</div>' +
-        '<button onclick="closeRepasRecetteSelector()" aria-label="Fermer" style="background:none;border:none;font-size:1.4rem;color:var(--text-light);cursor:pointer;">✕</button>' +
+        '<div style="font-family:var(--font-display);font-size:1.125rem;color:var(--green-deep);">Choisir une recette</div>' +
+        '<button onclick="closeRepasRecetteSelector()" aria-label="Fermer" style="background:none;border:none;font-size:1.3125rem;color:var(--text-light);cursor:pointer;">✕</button>' +
       '</div>' +
       '<input type="text" id="repas-recette-search" placeholder="Rechercher…" oninput="filterRepasRecettes()" ' +
-        'style="margin:12px 18px 0;padding:10px 14px;border:1.5px solid var(--cream-dark);border-radius:10px;font-family:var(--font-body);font-size:0.9rem;">' +
+        'style="margin:12px 18px 0;padding:10px 14px;border:1.5px solid var(--cream-dark);border-radius:10px;font-family:var(--font-body);font-size:.9375rem;">' +
       '<div id="repas-recette-list" style="overflow-y:auto;padding:10px 18px 18px;flex:1;">' +
         recettesFiltrees.map(r =>
           '<div data-nom="' + escapeHtml(r.nom.toLowerCase()) + '" onclick="selectRepasRecette(\'' + slotKey + '\',' + r.id + ')" ' +
             'style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;cursor:pointer;margin-bottom:6px;background:var(--cream);">' +
             '<span style="font-size:1.5rem;">' + r.emoji + '</span>' +
             '<div style="flex:1;">' +
-              '<div style="font-weight:500;font-size:0.92rem;">' + escapeHtml(r.nom) + '</div>' +
-              '<div style="font-size:0.72rem;color:var(--text-light);">' + r.temps + (r.calories ? ' · ' + r.calories + ' kcal' : '') + '</div>' +
+              '<div style="font-weight:500;font-size:.9375rem;">' + escapeHtml(r.nom) + '</div>' +
+              '<div style="font-size:.8125rem;color:var(--text-light);">' + r.temps + (r.calories ? ' · ' + r.calories + ' kcal' : '') + '</div>' +
             '</div>' +
           '</div>'
         ).join('') +
@@ -6662,17 +6664,17 @@ function openRepasLibreModal(slotKey, existing) {
   modal.innerHTML =
     '<div style="background:var(--white);border-radius:20px 20px 0 0;width:100%;max-width:500px;max-height:90vh;display:flex;flex-direction:column;">' +
       '<div style="padding:16px 18px;border-bottom:1px solid var(--cream-dark);display:flex;align-items:center;justify-content:space-between;">' +
-        '<div style="font-family:var(--font-display);font-size:1.15rem;color:var(--green-deep);">Repas libre</div>' +
-        '<button onclick="closeRepasLibreModal()" aria-label="Fermer" style="background:none;border:none;font-size:1.4rem;color:var(--text-light);cursor:pointer;">✕</button>' +
+        '<div style="font-family:var(--font-display);font-size:1.125rem;color:var(--green-deep);">Repas libre</div>' +
+        '<button onclick="closeRepasLibreModal()" aria-label="Fermer" style="background:none;border:none;font-size:1.3125rem;color:var(--text-light);cursor:pointer;">✕</button>' +
       '</div>' +
       '<div style="overflow-y:auto;padding:14px 18px;flex:1;">' +
-        '<label style="font-size:0.78rem;color:var(--text-light);display:block;margin-bottom:4px;">Titre du repas</label>' +
+        '<label style="font-size:.8125rem;color:var(--text-light);display:block;margin-bottom:4px;">Titre du repas</label>' +
         '<input type="text" id="rl-titre" placeholder="Ex: Salade au resto · Restes · Pizza maison…" value="' + escapeHtml(_journalRepasCtx.titre) + '" ' +
-          'style="width:100%;padding:10px 12px;border:1.5px solid var(--cream-dark);border-radius:10px;font-family:var(--font-body);font-size:0.92rem;margin-bottom:14px;" ' +
+          'style="width:100%;padding:10px 12px;border:1.5px solid var(--cream-dark);border-radius:10px;font-family:var(--font-body);font-size:.9375rem;margin-bottom:14px;" ' +
           'oninput="_journalRepasCtx.titre=this.value">' +
-        '<label style="font-size:0.78rem;color:var(--text-light);display:block;margin-bottom:4px;">Ingrédients (optionnel — aide à la corrélation Insights)</label>' +
+        '<label style="font-size:.8125rem;color:var(--text-light);display:block;margin-bottom:4px;">Ingrédients (optionnel — aide à la corrélation Insights)</label>' +
         '<input type="text" id="rl-ing-input" placeholder="Tapez puis ↵ ou choisissez…" oninput="filterIngredientSuggestions(this.value)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();addIngredientLibre(this.value);this.value=\'\';filterIngredientSuggestions(\'\');}" ' +
-          'style="width:100%;padding:10px 12px;border:1.5px solid var(--cream-dark);border-radius:10px;font-family:var(--font-body);font-size:0.92rem;">' +
+          'style="width:100%;padding:10px 12px;border:1.5px solid var(--cream-dark);border-radius:10px;font-family:var(--font-body);font-size:.9375rem;">' +
         '<div id="rl-suggestions" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>' +
         '<div id="rl-selected-ings" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;min-height:30px;"></div>' +
       '</div>' +
@@ -6741,7 +6743,7 @@ function filterIngredientSuggestions(q) {
   filtered = filtered.filter(ing => !_journalRepasCtx.ingredients.includes(ing));
   sugBox.innerHTML = filtered.map(ing =>
     '<button onclick="addIngredientLibre(\'' + escapeHtml(ing).replace(/'/g, "\\'") + '\')" ' +
-      'style="padding:6px 12px;border:1.5px solid var(--cream-dark);border-radius:99px;background:var(--white);font-family:var(--font-body);font-size:0.78rem;cursor:pointer;color:var(--text);">+ ' +
+      'style="padding:6px 12px;border:1.5px solid var(--cream-dark);border-radius:999px;background:var(--white);font-family:var(--font-body);font-size:.8125rem;cursor:pointer;color:var(--text);">+ ' +
       escapeHtml(ing) + '</button>'
   ).join('');
 }
@@ -6768,15 +6770,15 @@ function refreshSelectedIngredientsUI() {
   const box = document.getElementById('rl-selected-ings');
   if (!box) return;
   if (_journalRepasCtx.ingredients.length === 0) {
-    box.innerHTML = '<div style="font-size:0.75rem;color:var(--text-light);font-style:italic;">Aucun ingrédient ajouté</div>';
+    box.innerHTML = '<div style="font-size:.8125rem;color:var(--text-light);font-style:italic;">Aucun ingrédient ajouté</div>';
     return;
   }
   // Bug fix : on utilise data-idx (index dans le tableau) au lieu de l'ingrédient lui-même
   // pour éviter les problèmes d'échappement avec apostrophes/accents.
   box.innerHTML = _journalRepasCtx.ingredients.map((ing, idx) =>
-    '<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;background:var(--accent-fond);color:var(--white);border-radius:99px;font-size:0.78rem;">' +
+    '<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;background:var(--accent-fond);color:var(--white);border-radius:999px;font-size:.8125rem;">' +
       escapeHtml(ing) +
-      '<button data-idx="' + idx + '" data-action="rl-remove" aria-label="Retirer" style="background:none;border:none;color:var(--white);cursor:pointer;font-size:0.95rem;padding:0;line-height:1;">×</button>' +
+      '<button data-idx="' + idx + '" data-action="rl-remove" aria-label="Retirer" style="background:none;border:none;color:var(--white);cursor:pointer;font-size:.9375rem;padding:0;line-height:1;">×</button>' +
     '</span>'
   ).join('');
   // Délégation : un seul gestionnaire pour tous les boutons ×
@@ -6848,7 +6850,7 @@ function renderInsights() {
   if (entries.length < 3) {
     container.innerHTML = periodSelector + 
       '<div class="insights-empty">' +
-        '<div class="insights-empty-icon">📊</div>' +
+        '<div class="insights-empty-icon">' + (typeof floraIcone === 'function' ? floraIcone('stats') : '') + '</div>' +
         '<div class="insights-empty-title">Pas encore assez de données</div>' +
         '<div class="insights-empty-sub">' +
           'Continue à remplir ton journal pendant ' + (3 - entries.length) + ' jour' + (3 - entries.length > 1 ? 's' : '') + ' supplémentaire' + (3 - entries.length > 1 ? 's' : '') + ' ' +
@@ -7681,9 +7683,9 @@ function showFloraDataToast(title, message, level) {
   if (existing) existing.remove();
   
   const colors = {
-    success: { bg: '#3d6b58', text: '#fff' },
-    error: { bg: '#c0614a', text: '#fff' },
-    info: { bg: '#2d4a3e', text: '#fff' }
+    success: { bg: '#55783f', text: '#fff' },
+    error: { bg: '#b4513a', text: '#fff' },
+    info: { bg: '#4a6b3a', text: '#fff' }
   };
   const c = colors[level] || colors.info;
   
@@ -7692,8 +7694,8 @@ function showFloraDataToast(title, message, level) {
   toast.className = 'flora-data-toast';
   toast.style.cssText = 'position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-20px);background:' + c.bg + ';color:' + c.text + ';padding:14px 22px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,0.2);z-index:10000;opacity:0;transition:all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);max-width:90vw;';
   toast.innerHTML = 
-    '<div style="font-weight:600;font-size:0.95rem;margin-bottom:4px;">' + title + '</div>' +
-    '<div style="font-size:0.82rem;opacity:0.92;">' + message + '</div>';
+    '<div style="font-weight:600;font-size:.9375rem;margin-bottom:4px;">' + title + '</div>' +
+    '<div style="font-size:.8125rem;opacity:0.92;">' + message + '</div>';
   
   document.body.appendChild(toast);
   
@@ -7890,14 +7892,14 @@ function renderRepasLibreModal(placardChecked) {
     categoriesHTML = '<div class="repas-libre-empty">' +
       '<div style="font-size:2rem;margin-bottom:8px;">🗄️</div>' +
       '<div style="font-weight:600;color:var(--text-dark);margin-bottom:6px;">Aucun ingrédient dans le placard</div>' +
-      '<div style="font-size:0.84rem;color:var(--text-light);">Cochez d\'abord vos ingrédients dans la page Placard pour pouvoir composer un repas libre.</div>' +
+      '<div style="font-size:.8125rem;color:var(--text-light);">Cochez d\'abord vos ingrédients dans la page Placard pour pouvoir composer un repas libre.</div>' +
     '</div>';
   }
   
   // Liste des ingrédients sélectionnés
   // Bug fix : on utilise data-idx référençant _repasLibreCtx.ingredients pour le bouton ✕
   const selectedHTML = _repasLibreCtx.ingredients.length === 0
-    ? '<div style="font-size:0.85rem;color:var(--text-light);font-style:italic;text-align:center;padding:12px 0;">Aucun ingrédient sélectionné</div>'
+    ? '<div style="font-size:.8125rem;color:var(--text-light);font-style:italic;text-align:center;padding:12px 0;">Aucun ingrédient sélectionné</div>'
     : _repasLibreCtx.ingredients.map((ing, idx) => 
         '<span class="repas-libre-selected-chip">' + escapeHtml(ing) + 
         ' <button data-action="rl-remove-selected" data-idx="' + idx + '" aria-label="Retirer">✕</button></span>'
@@ -8142,7 +8144,7 @@ const ETIREMENTS_SJSR = [
     id: 'mollet-debout',
     nom: 'Étirement du mollet debout',
     icon: '🦵',
-    color: '#4a8068',
+    color: '#55783f',
     duree: 20,
     benefice: 'Soulage les impatiences',
     instructions: [
@@ -8156,7 +8158,7 @@ const ETIREMENTS_SJSR = [
     id: 'rotations-cheville',
     nom: 'Rotations de cheville au sol',
     icon: '🔄',
-    color: '#3d6b58',
+    color: '#55783f',
     duree: 30,
     benefice: 'Active la circulation',
     instructions: [
@@ -8170,7 +8172,7 @@ const ETIREMENTS_SJSR = [
     id: 'flexion-hanche',
     nom: 'Flexion douce de hanche',
     icon: '🪑',
-    color: '#7a4e8a',
+    color: '#55783f',
     duree: 20,
     benefice: 'Détente musculaire',
     instructions: [
@@ -8184,7 +8186,7 @@ const ETIREMENTS_SJSR = [
     id: 'ischio-assis',
     nom: 'Étirement ischio-jambiers assis',
     icon: '🧘',
-    color: '#a04060',
+    color: '#55783f',
     duree: 25,
     benefice: 'Soulagement lombaire et des jambes',
     instructions: [
@@ -8198,7 +8200,7 @@ const ETIREMENTS_SJSR = [
     id: 'jambes-elevees',
     nom: 'Posture des jambes élevées',
     icon: '🛌',
-    color: '#3d6b58',
+    color: '#55783f',
     duree: 60,
     benefice: 'Active la circulation',
     instructions: [
@@ -8212,7 +8214,7 @@ const ETIREMENTS_SJSR = [
     id: 'massage-mollets',
     nom: 'Massage des mollets',
     icon: '👐',
-    color: '#a0735c',
+    color: '#8a5a3c',
     duree: 45,
     benefice: 'Soulage la tension',
     instructions: [
@@ -8235,7 +8237,7 @@ function renderEtirementsPage() {
   const cardsHTML = ETIREMENTS_SJSR.map(e => 
     '<button class="etirement-card" onclick="openEtirementDetail(\'' + e.id + '\')" ' +
       'style="--etir-color: ' + e.color + ';">' +
-      '<div class="etirement-icon" style="background: ' + e.color + '22; color: ' + e.color + ';">' + e.icon + '</div>' +
+      '<div class="etirement-icon">' + e.icon + '</div>' +
       '<div class="etirement-content">' +
         '<div class="etirement-name">' + e.nom + '</div>' +
         '<div class="etirement-benefice">' + e.benefice + '</div>' +
@@ -8255,12 +8257,12 @@ function renderEtirementsPage() {
     '</div>' +
     
     '<button class="etirements-routine-btn" onclick="startRoutineComplete()">' +
-      '<span style="font-size:1.4rem;">▶️</span>' +
+      '<span style="font-size:1.3125rem;">▶️</span>' +
       '<span style="flex:1;text-align:left;padding:0 12px;">' +
-        '<span style="display:block;font-weight:600;font-size:0.95rem;">Routine complète guidée</span>' +
-        '<span style="display:block;font-size:0.78rem;opacity:0.85;margin-top:2px;">~3 min · les 6 exercices avec timer auto</span>' +
+        '<span style="display:block;font-weight:600;font-size:.9375rem;">Routine complète guidée</span>' +
+        '<span style="display:block;font-size:.8125rem;opacity:0.85;margin-top:2px;">~3 min · les 6 exercices avec timer auto</span>' +
       '</span>' +
-      '<span style="font-size:1.2rem;">›</span>' +
+      '<span style="font-size:1.125rem;">›</span>' +
     '</button>' +
     
     '<div class="etirements-list">' + cardsHTML + '</div>' +
@@ -8321,7 +8323,7 @@ function openEtirementDetail(id) {
         '</div>' +
         
         '<div class="etirement-tip">' +
-          '<span style="font-size:1.2rem;">💡</span>' +
+          '<span style="font-size:1.125rem;">💡</span>' +
           '<span>Respirez profondément pendant l\'étirement. ' +
             'Ne forcez jamais — l\'étirement doit être confortable.</span>' +
         '</div>' +
@@ -8709,7 +8711,7 @@ function resetDouleurForm() {
 function dolToast(msg, isError) {
   var t = document.createElement('div');
   var bg = isError ? '#b85450' : '#7a9070';
-  t.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:' + bg + ';color:#fff;padding:10px 20px;border-radius:99px;font-size:0.85rem;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.2);';
+  t.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:' + bg + ';color:#fff;padding:10px 20px;border-radius:999px;font-size:.8125rem;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.2);';
   t.textContent = msg;
   document.body.appendChild(t);
   setTimeout(function() { t.remove(); }, 2400);
@@ -8861,7 +8863,7 @@ function drawDouleurChart(entries) {
   var evaPath = sorted.map(function(e, i) {
     return (i ? 'L' : 'M') + xPos(e) + ',' + yEva(e.eva);
   }).join(' ');
-  html += '<path d="' + evaPath + '" fill="none" stroke="#2d4a3e" stroke-width="2"/>';
+  html += '<path d="' + evaPath + '" fill="none" stroke="#4a6b3a" stroke-width="2"/>';
 
   // Points
   sorted.forEach(function(e) {
@@ -9011,10 +9013,10 @@ function openTicketImportModal() {
     '<div class="modal-card" style="max-width:560px;max-height:90vh;overflow-y:auto;">' +
       '<button class="modal-close" onclick="closeTicketImportModal()" aria-label="Fermer">✕</button>' +
       '<h3 style="margin-top:0;">📃 Importer un ticket</h3>' +
-      '<p style="font-size:0.85rem;color:var(--text-mid);margin-bottom:14px;">' +
+      '<p style="font-size:.8125rem;color:var(--text-mid);margin-bottom:14px;">' +
         'Colle le texte de ton ticket de caisse ci-dessous (un produit par ligne).' +
       '</p>' +
-      '<textarea id="ticket-text" class="field" rows="8" placeholder="Ex :\nFraises 3,98\nLait amande Bio 1,41\nThon blanc 4,99\n..." style="font-family:monospace;font-size:0.82rem;width:100%;margin-bottom:12px;"></textarea>' +
+      '<textarea id="ticket-text" class="field" rows="8" placeholder="Ex :\nFraises 3,98\nLait amande Bio 1,41\nThon blanc 4,99\n..." style="font-family:monospace;font-size:.8125rem;width:100%;margin-bottom:12px;"></textarea>' +
       '<div style="display:flex;gap:8px;margin-bottom:12px;">' +
         '<button class="btn-primary" style="flex:1;" onclick="analyzeTicket()">🔍 Analyser</button>' +
         '<button class="btn-link" onclick="closeTicketImportModal()">Annuler</button>' +
@@ -9100,21 +9102,21 @@ function analyzeTicket() {
   if (matched.length > 0) {
     html += '<div style="margin-bottom:12px;">' +
       '<strong style="color:var(--green-deep);">✓ ' + matched.length + ' produit(s) reconnu(s)</strong>' +
-      '<div style="font-size:0.82rem;margin-top:6px;max-height:160px;overflow-y:auto;">';
+      '<div style="font-size:.8125rem;margin-top:6px;max-height:160px;overflow-y:auto;">';
     matched.forEach(function(m) {
       html += '<div style="padding:4px 0;">→ ' + dolEscape(m.item) +
-              ' <span style="color:var(--text-mid);font-size:0.75rem;">(' + dolEscape(m.cat) + ')</span></div>';
+              ' <span style="color:var(--text-mid);font-size:.8125rem;">(' + dolEscape(m.cat) + ')</span></div>';
     });
     html += '</div></div>';
   }
 
   if (unmatched.length > 0) {
     html += '<div style="margin-bottom:8px;">' +
-      '<strong style="color:#c0614a;">+ ' + unmatched.length + ' produit(s) à ajouter en perso</strong>' +
-      '<p style="font-size:0.78rem;color:var(--text-mid);margin:4px 0 6px;">' +
+      '<strong style="color:#b4513a;">+ ' + unmatched.length + ' produit(s) à ajouter en perso</strong>' +
+      '<p style="font-size:.8125rem;color:var(--text-mid);margin:4px 0 6px;">' +
         'Catégorie : <strong>' + TICKET_OFF_PROTOCOL_CAT + '</strong>' +
       '</p>' +
-      '<div style="font-size:0.82rem;max-height:140px;overflow-y:auto;">';
+      '<div style="font-size:.8125rem;max-height:140px;overflow-y:auto;">';
     unmatched.forEach(function(u) {
       html += '<div style="padding:4px 0;">+ ' + dolEscape(u.label) + '</div>';
     });
@@ -9967,18 +9969,18 @@ function renderNuit() {
     var st = document.createElement('style');
     st.id = 'nuit-style';
     st.textContent =
-      '.nuit-carte{background:var(--white);border:1.5px solid var(--cream-dark);border-radius:22px;padding:16px;margin:0 0 16px;box-shadow:0 6px 16px var(--shadow);text-align:center;}' +
-      '.nuit-titre{font-weight:700;font-size:1.05rem;color:var(--text-dark);}' +
-      '.nuit-info{font-size:.88rem;color:var(--text-mid);margin:3px 0 12px;}' +
+      '.nuit-carte{background:var(--white);border:1.5px solid var(--cream-dark);border-radius:24px;padding:16px;margin:0 0 16px;box-shadow:0 6px 16px var(--shadow);text-align:center;}' +
+      '.nuit-titre{font-weight:700;font-size:1rem;color:var(--text-dark);}' +
+      '.nuit-info{font-size:.9375rem;color:var(--text-mid);margin:3px 0 12px;}' +
       '.nuit-rangee{display:flex;gap:10px;align-items:stretch;}' +
       '.nuit-choix{display:grid;grid-template-columns:1fr 1fr;gap:10px;}' +
-      '.nuit-btn{flex:1;width:100%;min-height:56px;padding:10px 12px;border:none;border-radius:18px;background:#4a6b3a;color:#fffdf3;font-family:inherit;font-weight:700;font-size:.98rem;line-height:1.25;cursor:pointer;}' +
+      '.nuit-btn{flex:1;width:100%;min-height:56px;padding:10px 12px;border:none;border-radius:18px;background:#4a6b3a;color:#fffdf3;font-family:inherit;font-weight:700;font-size:1rem;line-height:1.25;cursor:pointer;}' +
       '.nuit-btn:active{transform:scale(.98);}' +
       '.nuit-btn-2{background:var(--green-pale);color:var(--text-dark);}' +
       '.nuit-btn:focus-visible,.nuit-lien:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}' +
       '.nuit-liens{display:flex;justify-content:center;gap:18px;margin-top:8px;}' +
-      '.nuit-lien{background:none;border:none;color:var(--text-mid);font-family:inherit;font-size:.86rem;min-height:44px;padding:4px 8px;cursor:pointer;}' +
-      '.nuit-rangee .field{flex:1;min-width:0;font-size:1.2rem;text-align:center;margin:0;}';
+      '.nuit-lien{background:none;border:none;color:var(--text-mid);font-family:inherit;font-size:.8125rem;min-height:44px;padding:4px 8px;cursor:pointer;}' +
+      '.nuit-rangee .field{flex:1;min-width:0;font-size:1.125rem;text-align:center;margin:0;}';
     document.head.appendChild(st);
   }
   var lieux = [['nuit-accueil', document.querySelector('#page-accueil .page-hero'), 'afterend'], ['nuit-journal', document.querySelector('#jtab-today .journal-date-nav'), 'beforebegin']];

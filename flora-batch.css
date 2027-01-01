@@ -3,50 +3,50 @@
    À charger APRÈS flora-boutons.css.
    ================================================================ */
 #batch-contenu { max-width: 600px; margin: 0 auto; color: var(--text-dark); }
-#batch-contenu h3 { margin: 22px 0 10px; font: 700 1.2rem/1.3 var(--font-display); color: var(--text-dark); }
+#batch-contenu h3 { margin: 22px 0 10px; font: 700 var(--t-fort)/1.3 var(--font-display); color: var(--text-dark); }
 #batch-contenu h3:focus { outline: none; }
 #batch-contenu .full-width { width: 100%; margin: 0 0 10px; }
 #batch-contenu button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-.bc-intro { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--text-mid); }
-.bc-note { margin: 20px 0; padding: 16px; border-radius: 16px; background: var(--cream-dark); line-height: 1.5; }
+.bc-intro { margin: 0; font-size: var(--t-texte); line-height: 1.55; color: var(--text-mid); }
+.bc-note { margin: 20px 0; padding: 16px; border-radius: var(--r-carte); background: var(--cream-dark); line-height: 1.5; }
 .bc-choix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .bc-jours { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); }
-.bc-choix button { min-height: 48px; padding: 9px 6px; border: 1.5px solid var(--bt-bord); border-radius: 18px; background: var(--white); color: var(--text-dark); font: 400 1rem/1.3 var(--font-body); cursor: pointer; }
+.bc-choix button { min-height: 48px; padding: 9px 6px; border: 1.5px solid var(--bt-bord); border-radius: var(--r-carte); background: var(--white); color: var(--text-dark); font: 400 var(--t-texte)/1.3 var(--font-body); cursor: pointer; }
 .bc-choix strong, .bc-choix small { display: block; }
-.bc-choix small { font-size: .8rem; color: var(--text-mid); }
+.bc-choix small { font-size: var(--t-note); color: var(--text-mid); }
 .bc-choix button[aria-pressed="true"] { background: var(--bt-choisi); border-color: var(--bt-choisi); color: var(--bt-choisi-texte); }
 .bc-choix button[aria-pressed="true"] small { color: inherit; }
 .bc-plat { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 0; border-top: 1.5px solid var(--cream-dark); }
-.bc-plat h4 { margin: 0 0 4px; font: 700 1.05rem/1.3 var(--font-display); color: var(--text-dark); }
-.bc-plat p { margin: 0; font-size: .92rem; line-height: 1.45; color: var(--text-mid); }
-#batch-contenu .bc-quand { margin: 0 0 2px; font-size: .9rem; font-weight: 700; color: var(--accent); }
+.bc-plat h4 { margin: 0 0 4px; font: 700 var(--t-texte)/1.3 var(--font-display); color: var(--text-dark); }
+.bc-plat p { margin: 0; font-size: var(--t-petit); line-height: 1.45; color: var(--text-mid); }
+#batch-contenu .bc-quand { margin: 0 0 2px; font-size: var(--t-petit); font-weight: 700; color: var(--accent); }
 .bc-voir { padding: 0; border: 0; background: none; cursor: pointer; }
-.bc-illu { display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 14px; font-size: 2rem; }
+.bc-illu { display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: var(--r-champ); font-size: 2rem; }
 .bc-illu svg { display: block; width: 100%; height: auto; }
-.bc-lien { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: 700 .94rem var(--font-body); cursor: pointer; }
+.bc-lien { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: 700 var(--t-petit) var(--font-body); cursor: pointer; }
 .bc-discret { color: var(--text-mid); font-weight: 500; }
 .bc-message { margin: 6px 0 12px; font-weight: 600; color: var(--accent); }
 .bc-message:empty { margin: 0 0 8px; }
-.bc-avance { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: .9rem; color: var(--text-mid); white-space: nowrap; }
-.bc-avance > div { flex: 1; height: 8px; border-radius: 99px; overflow: hidden; background: var(--cream-dark); }
-.bc-avance i { display: block; height: 100%; border-radius: 99px; background: var(--bt-choisi); }
-.bc-feu { margin: 0 0 14px; padding: 12px 16px; border-radius: 16px; background: var(--cream-dark); font-size: .95rem; line-height: 1.45; }
+.bc-avance { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font-size: var(--t-petit); color: var(--text-mid); white-space: nowrap; }
+.bc-avance > div { flex: 1; height: 8px; border-radius: var(--r-plein); overflow: hidden; background: var(--cream-dark); }
+.bc-avance i { display: block; height: 100%; border-radius: var(--r-plein); background: var(--bt-choisi); }
+.bc-feu { margin: 0 0 14px; padding: 12px 16px; border-radius: var(--r-carte); background: var(--cream-dark); font-size: var(--t-petit); line-height: 1.45; }
 .bc-etape { padding: 18px 18px 10px; border: 1.5px solid var(--cream-dark); border-radius: 22px 18px 24px 20px; background: var(--white); box-shadow: 0 6px 18px var(--shadow); }
 .bc-etape .bc-illu { width: 150px; margin: 0 0 14px; }
-#batch-contenu .bc-etape h3 { margin: 0 0 8px; font-size: 1.5rem; }
-.bc-consigne { margin: 4px 0 18px; font-size: 1.14rem; line-height: 1.6; }
-.bc-etape ul { margin: 0 0 18px; padding-left: 20px; font-size: 1.05rem; line-height: 1.7; }
+#batch-contenu .bc-etape h3 { margin: 0 0 8px; font-size: var(--t-page); }
+.bc-consigne { margin: 4px 0 18px; font-size: var(--t-fort); line-height: 1.6; }
+.bc-etape ul { margin: 0 0 18px; padding-left: 20px; font-size: var(--t-texte); line-height: 1.7; }
 .bc-etape li { padding: 0; }
 .bc-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .bc-pied { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; }
 .bc-liste { margin: 0 0 14px; padding: 0; list-style: none; }
 .bc-liste li { padding: 12px 0; border-top: 1.5px solid var(--cream-dark); line-height: 1.45; }
-.bc-liste strong { display: block; color: var(--accent); font-size: .9rem; }
-.bc-liste small { display: block; font-size: .9rem; color: var(--text-mid); }
+.bc-liste strong { display: block; color: var(--accent); font-size: var(--t-petit); }
+.bc-liste small { display: block; font-size: var(--t-petit); color: var(--text-mid); }
 
 /* Profil : jour, nuit ou comme le téléphone */
 .ap-choix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 6px 0 10px; }
-.ap-choix button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 72px; padding: 8px 4px; border: 1.5px solid var(--bt-bord); border-radius: 18px; background: var(--white); color: var(--text-dark); font: 600 .9rem/1.25 var(--font-body); cursor: pointer; }
+.ap-choix button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 72px; padding: 8px 4px; border: 1.5px solid var(--bt-bord); border-radius: var(--r-carte); background: var(--white); color: var(--text-dark); font: 600 var(--t-petit)/1.25 var(--font-body); cursor: pointer; }
 .ap-choix button[aria-pressed="true"] { background: var(--bt-choisi); border-color: var(--bt-choisi); color: var(--bt-choisi-texte); }
 .ap-choix .fl-ico { width: 26px; height: 26px; }
 

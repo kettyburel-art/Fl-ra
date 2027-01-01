@@ -4,22 +4,22 @@
    ============================*/
 
 :root {
-  --green-deep:   #2d4a3e;
-  --green-mid:    #3d6b58;
-  --green-light:  #6aaa8a;
-  --green-pale:   #c8e6d4;
-  --cream:        #f7f3ee;
-  --cream-dark:   #ede8e0;
+  --green-deep:   #4a6b3a;
+  --green-mid:    #55783f;
+  --green-light:  #9cc27a;
+  --green-pale:   #dcecc8;
+  --cream:        #fbf5e6;
+  --cream-dark:   #f1e6cc;
   --earth:        #8b6f5e;
   --earth-light:  #c4a882;
-  --gold:         #d4a843;
-  --red-soft:     #c0614a;
-  --text-dark:    #1e2d26;
-  --text-mid:     #4a5e54;
-  --text-light:   #8a9e96;
+  --gold:         #e8b44f;
+  --red-soft:     #b4513a;
+  --text-dark:    #3b3024;
+  --text-mid:     #5e5040;
+  --text-light:   #6b5d4b;
   --white:        #ffffff;
-  --shadow:       rgba(45, 74, 62, 0.12);
-  --shadow-strong:rgba(45, 74, 62, 0.22);
+  --shadow:       rgba(90,70,40, 0.12);
+  --shadow-strong:rgba(90,70,40, 0.22);
 
   --radius-sm:    8px;
   --radius-md:    14px;
@@ -81,7 +81,7 @@ body {
 }
 
 .splash-sub {
-  font-size: 0.85rem;
+  font-size: var(--t-note);
   color: var(--green-pale);
   margin-top: 8px;
   letter-spacing: 0.08em;
@@ -153,14 +153,14 @@ body {
 
 .onboard-step h2 {
   font-family: var(--font-display);
-  font-size: 1.7rem;
+  font-size: var(--t-accueil);
   color: var(--green-deep);
 }
 
 .onboard-step p {
   color: var(--text-mid);
   line-height: 1.6;
-  font-size: 0.95rem;
+  font-size: var(--t-petit);
 }
 
 .checkbox-group {
@@ -170,7 +170,7 @@ body {
 
 .checkbox-group label {
   display: flex; align-items: center; gap: 6px;
-  font-size: 0.9rem;
+  font-size: var(--t-petit);
   cursor: pointer;
 }
 
@@ -196,7 +196,7 @@ body {
 
 .app-logo {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: var(--t-page);
   color: var(--cream);
   letter-spacing: 0.03em;
 }
@@ -206,13 +206,13 @@ body {
 }
 
 #header-greeting {
-  font-size: 0.8rem;
+  font-size: var(--t-note);
   color: var(--green-pale);
 }
 
 .icon-btn {
   background: none; border: none;
-  font-size: 1.2rem; cursor: pointer;
+  font-size: var(--t-fort); cursor: pointer;
   padding: 4px;
   opacity: 0.85;
   transition: opacity 0.2s;
@@ -275,8 +275,8 @@ body {
 
 .nav-btn:active { transform: scale(0.92); }
 
-.nav-icon { font-size: 1.25rem; }
-.nav-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.02em; }
+.nav-icon { font-size: var(--t-rubrique); }
+.nav-label { font-size: var(--t-note); font-weight: 500; letter-spacing: 0.02em; }
 
 /* ============================
    SHARED COMPONENTS
@@ -290,7 +290,7 @@ body {
   border-radius: var(--radius-lg);
   padding: 14px 28px;
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: var(--t-petit);
   font-weight: 500;
   cursor: pointer;
   transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
@@ -307,7 +307,7 @@ body {
   border: none;
   border-radius: var(--radius-lg);
   padding: 14px 24px;
-  font-size: 0.95rem;
+  font-size: var(--t-petit);
   font-weight: 600;
   cursor: pointer;
   transition: opacity 0.2s, transform 0.15s;
@@ -316,7 +316,7 @@ body {
   margin-top: 12px;
 }
 
-.btn-premium.large { padding: 16px 28px; font-size: 1rem; }
+.btn-premium.large { padding: 16px 28px; font-size: var(--t-texte); }
 .btn-premium:hover { opacity: 0.92; }
 
 .btn-danger {
@@ -325,7 +325,7 @@ body {
   border: 1.5px solid var(--red-soft);
   border-radius: var(--radius-lg);
   padding: 12px 24px;
-  font-size: 0.9rem;
+  font-size: var(--t-petit);
   cursor: pointer;
   width: 100%;
   margin-top: 10px;
@@ -337,7 +337,7 @@ body {
 .btn-link {
   background: none; border: none;
   color: var(--green-mid);
-  font-size: 0.88rem;
+  font-size: var(--t-petit);
   cursor: pointer;
   text-decoration: underline;
   padding: 8px;
@@ -351,7 +351,7 @@ body {
   border-radius: var(--radius-md);
   padding: 12px 14px;
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: var(--t-petit);
   color: var(--text-dark);
   outline: none;
   transition: border-color 0.2s;
@@ -369,10 +369,10 @@ textarea.field { resize: vertical; min-height: 80px; }
   align-items: center;
   gap: 4px;
   padding: 8px 16px;
-  border-radius: 99px;
+  border-radius: var(--r-plein);
   background: var(--cream-dark);
   color: var(--text-mid);
-  font-size: 0.85rem;
+  font-size: var(--t-note);
   cursor: pointer;
   transition: background 0.2s, color 0.2s, transform 0.12s;
   user-select: none;
@@ -392,7 +392,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 /* Section title */
 .section-title {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: var(--t-fort);
   color: var(--green-deep);
   margin: 24px 0 12px;
 }
@@ -405,7 +405,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .page-header-inner h2 {
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: var(--t-rubrique);
   color: var(--green-deep);
 }
 
@@ -414,7 +414,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   border: none;
   border-radius: 50%;
   width: 36px; height: 36px;
-  font-size: 1.1rem;
+  font-size: var(--t-fort);
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   transition: background 0.2s;
@@ -439,13 +439,13 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .hero-text h1 {
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: var(--t-page);
   color: var(--white);
 }
 
 #dash-date {
   color: var(--green-pale);
-  font-size: 0.82rem;
+  font-size: var(--t-note);
   margin-top: 4px;
 }
 
@@ -455,7 +455,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   border-radius: var(--radius-md);
   padding: 8px 14px;
   color: var(--white);
-  font-size: 0.9rem;
+  font-size: var(--t-petit);
   font-weight: 600;
   display: flex; align-items: center; gap: 4px;
 }
@@ -480,14 +480,14 @@ textarea.field { resize: vertical; min-height: 80px; }
 .card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px var(--shadow-strong); }
 .card:active { transform: scale(0.97); }
 
-.card-icon { font-size: 1.6rem; flex-shrink: 0; }
+.card-icon { font-size: var(--t-page); flex-shrink: 0; }
 
 .card-body { flex: 1; min-width: 0; }
-.card-title { font-weight: 600; font-size: 0.88rem; color: var(--text-dark); }
-.card-sub { font-size: 0.75rem; color: var(--text-light); margin-top: 2px;
+.card-title { font-weight: 600; font-size: var(--t-petit); color: var(--text-dark); }
+.card-sub { font-size: var(--t-note); color: var(--text-light); margin-top: 2px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-.card-arrow { color: var(--text-light); font-size: 1rem; flex-shrink: 0; }
+.card-arrow { color: var(--text-light); font-size: var(--t-texte); flex-shrink: 0; }
 
 .card-journal  { border-color: var(--green-pale); }
 .card-recette  { border-color: #fde8cf; }
@@ -522,7 +522,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 .chart-bar.filled { background: var(--green-mid); }
 
 .chart-day {
-  font-size: 0.65rem;
+  font-size: var(--t-note);
   color: var(--text-light);
   font-weight: 500;
 }
@@ -542,7 +542,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   border-radius: var(--radius-md);
   background: var(--white);
   font-family: var(--font-body);
-  font-size: 0.88rem;
+  font-size: var(--t-petit);
   cursor: pointer;
   color: var(--text-mid);
   transition: all 0.2s;
@@ -558,7 +558,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 .journal-date {
   text-align: center;
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: var(--t-texte);
   color: var(--text-mid);
   margin-bottom: 16px;
   font-style: italic;
@@ -574,7 +574,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .jblock-title {
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: var(--t-petit);
   color: var(--green-deep);
   margin-bottom: 14px;
 }
@@ -585,7 +585,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 
 .slider-row label {
-  font-size: 0.82rem;
+  font-size: var(--t-note);
   color: var(--text-mid);
   width: 100px;
   flex-shrink: 0;
@@ -598,7 +598,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 
 .slider-val {
-  font-size: 0.82rem;
+  font-size: var(--t-note);
   font-weight: 600;
   color: var(--green-deep);
   width: 56px;
@@ -613,7 +613,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   color: var(--green-mid);
   font-weight: 500;
   margin-top: 12px;
-  font-size: 0.9rem;
+  font-size: var(--t-petit);
 }
 
 /* Historique */
@@ -628,7 +628,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .hist-date {
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: var(--t-note);
   color: var(--green-deep);
   margin-bottom: 6px;
 }
@@ -638,11 +638,11 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 
 .hist-stat {
-  font-size: 0.78rem;
+  font-size: var(--t-note);
   color: var(--text-mid);
   background: var(--cream);
   padding: 2px 8px;
-  border-radius: 99px;
+  border-radius: var(--r-plein);
 }
 
 /* ============================
@@ -677,7 +677,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   cursor: pointer;
   transition: transform 0.18s, box-shadow 0.18s;
   box-shadow: 0 2px 10px var(--shadow);
-  border: 1px solid rgba(45, 74, 62, 0.04);
+  border: 1px solid rgba(90,70,40, 0.04);
   position: relative;
 }
 
@@ -694,7 +694,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   border-radius: 50%;
   border: none;
   background: rgba(255, 255, 255, 0.92);
-  font-size: 1.05rem;
+  font-size: var(--t-texte);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -719,7 +719,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   border-radius: 50%;
   border: none;
   background: rgba(255, 255, 255, 0.95);
-  font-size: 1.1rem;
+  font-size: var(--t-fort);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -820,7 +820,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .recette-name {
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: var(--t-petit);
   color: var(--text-dark);
   line-height: 1.3;
   margin-bottom: 6px;
@@ -836,11 +836,11 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 
 .recette-tag {
-  font-size: 0.7rem;
+  font-size: var(--t-note);
   background: var(--cream);
   color: var(--text-mid);
   padding: 3px 9px;
-  border-radius: 99px;
+  border-radius: var(--r-plein);
   font-weight: 500;
 }
 
@@ -850,7 +850,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 
 .recette-time {
-  font-size: 0.72rem;
+  font-size: var(--t-note);
   color: var(--text-light);
 }
 
@@ -894,7 +894,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   position: absolute; top: 16px; right: 16px;
   background: var(--cream-dark); border: none;
   border-radius: 50%; width: 32px; height: 32px;
-  font-size: 0.85rem; cursor: pointer;
+  font-size: var(--t-note); cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   color: var(--text-mid);
 }
@@ -933,7 +933,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 .modal-recipe-title {
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: var(--t-rubrique);
   color: var(--green-deep);
   margin-top: 12px;
   position: relative;
@@ -980,13 +980,13 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 .empty-state-title {
   font-family: var(--font-display, 'Playfair Display', Georgia, serif);
-  font-size: 1.05rem;
+  font-size: var(--t-texte);
   color: var(--green-deep);
   font-weight: 600;
   margin-top: 4px;
 }
 .empty-state-text {
-  font-size: 0.85rem;
+  font-size: var(--t-note);
   color: var(--text-light);
   max-width: 260px;
   line-height: 1.45;
@@ -1006,14 +1006,14 @@ textarea.field { resize: vertical; min-height: 80px; }
   font-weight: 600;
   color: var(--green-deep);
   margin: 16px 0 8px;
-  font-size: 0.95rem;
+  font-size: var(--t-petit);
 }
 
 .recipe-ingredient-list { list-style: none; }
 .recipe-ingredient-list li {
   padding: 6px 0;
   border-bottom: 1px solid var(--cream-dark);
-  font-size: 0.88rem;
+  font-size: var(--t-petit);
   color: var(--text-mid);
   display: flex; gap: 8px; align-items: center;
 }
@@ -1024,7 +1024,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   counter-increment: steps;
   padding: 10px 0 10px 36px;
   border-bottom: 1px solid var(--cream-dark);
-  font-size: 0.88rem;
+  font-size: var(--t-petit);
   color: var(--text-mid);
   line-height: 1.5;
   position: relative;
@@ -1038,7 +1038,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   color: var(--white);
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: 0.72rem; font-weight: 600;
+  font-size: var(--t-note); font-weight: 600;
 }
 
 .recipe-benefits {
@@ -1046,7 +1046,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   border-radius: var(--radius-md);
   padding: 12px 14px;
   margin-top: 16px;
-  font-size: 0.82rem;
+  font-size: var(--t-note);
   color: var(--green-deep);
   line-height: 1.5;
 }
@@ -1067,14 +1067,14 @@ textarea.field { resize: vertical; min-height: 80px; }
   background: var(--cream-dark); border: none;
   border-radius: var(--radius-sm);
   width: 36px; height: 36px;
-  font-size: 1.2rem; cursor: pointer;
+  font-size: var(--t-fort); cursor: pointer;
   transition: background 0.2s;
 }
 .week-nav button:hover { background: var(--green-pale); }
 
 #week-label {
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: var(--t-petit);
   color: var(--green-deep);
   font-style: italic;
 }
@@ -1092,7 +1092,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   background: var(--green-deep);
   color: var(--white);
   padding: 8px 14px;
-  font-size: 0.82rem;
+  font-size: var(--t-note);
   font-weight: 600;
   display: flex; justify-content: space-between; align-items: center;
 }
@@ -1112,7 +1112,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 .agenda-meal:hover { background: var(--cream); }
 
 .meal-label {
-  font-size: 0.72rem;
+  font-size: var(--t-note);
   color: var(--text-light);
   width: 52px;
   flex-shrink: 0;
@@ -1121,14 +1121,14 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .meal-content {
   flex: 1;
-  font-size: 0.82rem;
+  font-size: var(--t-note);
   color: var(--text-dark);
 }
 
 .meal-empty { color: var(--text-light); font-style: italic; }
 
 .meal-edit-btn {
-  font-size: 0.75rem;
+  font-size: var(--t-note);
   color: var(--green-light);
   background: none; border: none;
   cursor: pointer;
@@ -1151,7 +1151,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 .gen-option-row:last-child { margin-bottom: 0; }
 .gen-option-row label {
-  font-size: 0.85rem;
+  font-size: var(--t-note);
   color: var(--text-mid);
   width: 72px;
   flex-shrink: 0;
@@ -1171,15 +1171,15 @@ textarea.field { resize: vertical; min-height: 80px; }
 .gen-day-title {
   font-weight: 600;
   color: var(--green-deep);
-  font-size: 0.88rem;
+  font-size: var(--t-petit);
   margin-bottom: 10px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--cream-dark);
 }
 
 .gen-meal { display: flex; gap: 10px; padding: 5px 0; }
-.gen-meal-label { font-size: 0.78rem; color: var(--text-light); width: 52px; flex-shrink: 0; }
-.gen-meal-name { font-size: 0.82rem; color: var(--text-dark); }
+.gen-meal-label { font-size: var(--t-note); color: var(--text-light); width: 52px; flex-shrink: 0; }
+.gen-meal-name { font-size: var(--t-note); color: var(--text-dark); }
 
 .premium-wall {
   background: linear-gradient(135deg, var(--cream), #fff9ed);
@@ -1194,9 +1194,9 @@ textarea.field { resize: vertical; min-height: 80px; }
 .premium-wall h3 {
   font-family: var(--font-display);
   color: var(--green-deep);
-  font-size: 1.3rem;
+  font-size: var(--t-rubrique);
 }
-.premium-wall p { color: var(--text-mid); font-size: 0.88rem; margin: 8px 0; line-height: 1.5; }
+.premium-wall p { color: var(--text-mid); font-size: var(--t-petit); margin: 8px 0; line-height: 1.5; }
 
 /* ============================
    PROFIL
@@ -1212,7 +1212,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   font-family: var(--font-display);
-  font-size: 1.8rem;
+  font-size: var(--t-accueil);
   color: var(--white);
   margin-bottom: 10px;
   box-shadow: 0 4px 16px var(--shadow-strong);
@@ -1220,16 +1220,16 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .profil-name {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: var(--t-fort);
   color: var(--green-deep);
 }
 
 .profil-badge {
-  font-size: 0.75rem;
+  font-size: var(--t-note);
   background: var(--cream-dark);
   color: var(--text-mid);
   padding: 3px 12px;
-  border-radius: 99px;
+  border-radius: var(--r-plein);
   margin-top: 4px;
 }
 
@@ -1247,7 +1247,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 
 .settings-title {
-  font-size: 0.72rem;
+  font-size: var(--t-note);
   font-weight: 700;
   color: var(--text-light);
   letter-spacing: 0.1em;
@@ -1259,7 +1259,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   display: flex; align-items: center; gap: 12px;
   margin-bottom: 10px;
 }
-.settings-row label { font-size: 0.85rem; color: var(--text-mid); width: 72px; flex-shrink: 0; }
+.settings-row label { font-size: var(--t-note); color: var(--text-mid); width: 72px; flex-shrink: 0; }
 
 /* Toggle */
 .toggle-row {
@@ -1269,14 +1269,14 @@ textarea.field { resize: vertical; min-height: 80px; }
   border-bottom: 1px solid var(--cream);
 }
 .toggle-row:last-child { border-bottom: none; }
-.toggle-row span:first-child { font-size: 0.88rem; color: var(--text-dark); }
+.toggle-row span:first-child { font-size: var(--t-petit); color: var(--text-dark); }
 
 .toggle-input { display: none; }
 
 .toggle-slider {
   width: 44px; height: 24px;
   background: var(--cream-dark);
-  border-radius: 99px;
+  border-radius: var(--r-plein);
   position: relative;
   transition: background 0.25s;
   flex-shrink: 0;
@@ -1305,7 +1305,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .plan-name {
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: var(--t-fort);
   color: var(--green-deep);
   margin-bottom: 10px;
 }
@@ -1313,7 +1313,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 .plan-features { margin-bottom: 4px; }
 
 .pf {
-  font-size: 0.82rem;
+  font-size: var(--t-note);
   color: var(--text-mid);
   padding: 5px 0;
   border-bottom: 1px solid var(--cream-dark);
@@ -1335,20 +1335,20 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .premium-logo {
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: var(--t-rubrique);
   color: var(--gold);
   margin-bottom: 8px;
 }
 
 .premium-header h2 {
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: var(--t-page);
   color: var(--green-deep);
 }
 
 .premium-header p {
   color: var(--text-mid);
-  font-size: 0.88rem;
+  font-size: var(--t-petit);
   margin-top: 4px;
 }
 
@@ -1360,7 +1360,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 
 .pf-item {
-  font-size: 0.88rem;
+  font-size: var(--t-petit);
   color: var(--text-dark);
   padding: 7px 0;
   border-bottom: 1px solid var(--cream-dark);
@@ -1376,7 +1376,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 
 .premium-price span {
-  font-size: 1rem;
+  font-size: var(--t-texte);
   color: var(--text-mid);
 }
 
@@ -1426,19 +1426,19 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .streak-count-big {
   font-family: var(--font-display);
-  font-size: 1.8rem;
+  font-size: var(--t-accueil);
   color: var(--green-deep);
   line-height: 1;
 }
 
 .streak-label {
-  font-size: 0.78rem;
+  font-size: var(--t-note);
   color: var(--text-mid);
   margin-top: 2px;
 }
 
 .streak-message {
-  font-size: 0.75rem;
+  font-size: var(--t-note);
   color: var(--green-mid);
   font-style: italic;
   margin-top: 3px;
@@ -1463,7 +1463,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.85rem;
+  font-size: var(--t-note);
   z-index: 3;
   padding: 0;
   line-height: 1;
@@ -1484,8 +1484,8 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 .my-recipe-delete-btn {
   right: 8px;
-  color: #c0614a;
-  font-size: 1.1rem;
+  color: #b4513a;
+  font-size: var(--t-fort);
 }
 .my-recipe-delete-btn:hover {
   background: #fde8e0;
@@ -1501,7 +1501,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, var(--green-pale), var(--cream-dark));
-  border-radius: 14px;
+  border-radius: var(--r-champ);
 }
 .myr-emoji-grid {
   display: grid;
@@ -1510,14 +1510,14 @@ textarea.field { resize: vertical; min-height: 80px; }
   max-height: 140px;
   overflow-y: auto;
   padding: 6px;
-  background: #f7f3ee;
-  border-radius: 10px;
+  background: #fbf5e6;
+  border-radius: var(--r-petit);
 }
 .emoji-pick {
   background: none;
   border: 1.5px solid transparent;
   border-radius: 8px;
-  font-size: 1.3rem;
+  font-size: var(--t-rubrique);
   padding: 4px;
   cursor: pointer;
   transition: background 0.12s, border-color 0.12s;
@@ -1540,9 +1540,9 @@ textarea.field { resize: vertical; min-height: 80px; }
   align-items: center;
   gap: 6px;
   padding: 8px 12px;
-  background: #f7f3ee;
-  border-radius: 99px;
-  font-size: 0.82rem;
+  background: #fbf5e6;
+  border-radius: var(--r-plein);
+  font-size: var(--t-note);
   color: var(--text-mid);
   cursor: pointer;
   user-select: none;
@@ -1568,7 +1568,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   padding: 14px 18px;
   background: linear-gradient(135deg, #fef2e3, #fde6cc);
   border: 1.5px solid #d49d6b;
-  border-radius: 16px;
+  border-radius: var(--r-carte);
   cursor: pointer;
   margin-bottom: 16px;
   font-family: inherit;
@@ -1577,24 +1577,24 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 .journal-quick-btn:hover  { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(212, 157, 107, 0.25); }
 .journal-quick-btn:active { transform: scale(0.98); }
-.quick-btn-icon  { font-size: 1.4rem; }
+.quick-btn-icon  { font-size: var(--t-rubrique); }
 .quick-btn-label {
   flex: 1;
   text-align: left;
   font-weight: 600;
   color: #7a4a1e;
-  font-size: 0.92rem;
+  font-size: var(--t-petit);
 }
 .quick-btn-arrow {
-  color: #a0735c;
-  font-size: 1.2rem;
+  color: #8a5a3c;
+  font-size: var(--t-fort);
 }
 
 /* Overlay du modal */
 .quick-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(45, 74, 62, 0.55);
+  background: rgba(90,70,40, 0.55);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   z-index: 9000;
@@ -1606,7 +1606,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 .quick-modal {
   background: var(--white);
-  border-radius: 22px;
+  border-radius: var(--r-feuille);
   width: 100%;
   max-width: 440px;
   max-height: 92vh;
@@ -1623,23 +1623,23 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 .quick-modal-title {
   font-family: var(--font-display, Playfair Display, Georgia, serif);
-  font-size: 1.3rem;
+  font-size: var(--t-rubrique);
   color: var(--green-deep);
   font-weight: 600;
 }
 .quick-modal-close {
   background: none;
   border: none;
-  font-size: 1.4rem;
+  font-size: var(--t-rubrique);
   color: var(--text-light);
   cursor: pointer;
   padding: 4px 10px;
   border-radius: 8px;
   line-height: 1;
 }
-.quick-modal-close:hover { background: #f7f3ee; }
+.quick-modal-close:hover { background: #fbf5e6; }
 .quick-modal-sub {
-  font-size: 0.82rem;
+  font-size: var(--t-note);
   color: var(--text-light);
   margin: 0 0 18px;
   font-style: italic;
@@ -1647,7 +1647,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .quick-section { margin-bottom: 20px; }
 .quick-section-title {
-  font-size: 0.78rem;
+  font-size: var(--t-note);
   font-weight: 700;
   color: var(--text-mid);
   text-transform: uppercase;
@@ -1687,7 +1687,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   color: var(--green-deep);
 }
 .quick-douleur-max {
-  font-size: 1.3rem;
+  font-size: var(--t-rubrique);
   color: var(--text-light);
 }
 .quick-slider {
@@ -1695,8 +1695,8 @@ textarea.field { resize: vertical; min-height: 80px; }
   height: 8px;
   -webkit-appearance: none;
   appearance: none;
-  background: linear-gradient(to right, #a8cfb1 0%, #f0d896 50%, #c0614a 100%);
-  border-radius: 99px;
+  background: linear-gradient(to right, #a8cfb1 0%, #f0d896 50%, #b4513a 100%);
+  border-radius: var(--r-plein);
   outline: none;
   margin-bottom: 6px;
 }
@@ -1723,7 +1723,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 .quick-douleur-scale {
   display: flex;
   justify-content: space-between;
-  font-size: 0.7rem;
+  font-size: var(--t-note);
   color: var(--text-light);
 }
 
@@ -1739,9 +1739,9 @@ textarea.field { resize: vertical; min-height: 80px; }
   align-items: center;
   gap: 4px;
   padding: 10px 6px;
-  background: #f7f3ee;
-  border: 2px solid #ede8e0;
-  border-radius: 12px;
+  background: #fbf5e6;
+  border: 2px solid #f1e6cc;
+  border-radius: var(--r-champ);
   cursor: pointer;
   transition: transform 0.15s, background 0.15s, border-color 0.15s;
   font-family: inherit;
@@ -1752,9 +1752,9 @@ textarea.field { resize: vertical; min-height: 80px; }
   background: var(--green-pale);
   border-color: var(--green-deep);
 }
-.quick-mood-emoji { font-size: 1.6rem; line-height: 1; }
+.quick-mood-emoji { font-size: var(--t-page); line-height: 1; }
 .quick-mood-label {
-  font-size: 0.7rem;
+  font-size: var(--t-note);
   color: var(--text-mid);
   font-weight: 600;
 }
@@ -1770,19 +1770,19 @@ textarea.field { resize: vertical; min-height: 80px; }
 .quick-btn-save {
   flex: 1;
   padding: 13px;
-  border-radius: 14px;
+  border-radius: var(--r-champ);
   border: none;
-  font-size: 0.92rem;
+  font-size: var(--t-petit);
   font-weight: 600;
   cursor: pointer;
   font-family: inherit;
   transition: transform 0.15s;
 }
 .quick-btn-cancel {
-  background: #f7f3ee;
+  background: #fbf5e6;
   color: var(--text-mid);
 }
-.quick-btn-cancel:hover { background: #ede8e0; }
+.quick-btn-cancel:hover { background: #f1e6cc; }
 .quick-btn-save {
   background: var(--green-deep);
   color: var(--white);
@@ -1800,11 +1800,11 @@ textarea.field { resize: vertical; min-height: 80px; }
   background: var(--green-deep);
   color: var(--white);
   padding: 12px 20px;
-  border-radius: 99px;
-  font-size: 0.88rem;
+  border-radius: var(--r-plein);
+  font-size: var(--t-petit);
   font-weight: 500;
   z-index: 9999;
-  box-shadow: 0 4px 18px rgba(45, 74, 62, 0.35);
+  box-shadow: 0 4px 18px rgba(90,70,40, 0.35);
   transition: opacity 0.4s, transform 0.4s;
   white-space: nowrap;
 }
@@ -1826,10 +1826,10 @@ textarea.field { resize: vertical; min-height: 80px; }
   align-items: center;
   gap: 10px;
   padding: 12px 16px;
-  border-radius: 14px;
+  border-radius: var(--r-champ);
   margin: 12px 0 4px;
   cursor: pointer;
-  font-size: 0.86rem;
+  font-size: var(--t-note);
   line-height: 1.35;
   transition: transform 0.15s, box-shadow 0.15s;
   animation: nudgeAppear 0.4s ease-out;
@@ -1837,10 +1837,10 @@ textarea.field { resize: vertical; min-height: 80px; }
 .journal-nudge:hover  { transform: translateY(-1px); }
 .journal-nudge:active { transform: scale(0.98); }
 
-.nudge-icon { font-size: 1.3rem; flex-shrink: 0; }
+.nudge-icon { font-size: var(--t-rubrique); flex-shrink: 0; }
 .nudge-text { flex: 1; min-width: 0; }
 .nudge-arrow {
-  font-size: 1.2rem;
+  font-size: var(--t-fort);
   flex-shrink: 0;
   opacity: 0.7;
 }
@@ -1850,7 +1850,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   background: linear-gradient(135deg, #e8f3ec, #f0f7e8);
   color: var(--green-deep);
   border: 1px solid rgba(61, 107, 88, 0.12);
-  box-shadow: 0 2px 8px rgba(45, 74, 62, 0.06);
+  box-shadow: 0 2px 8px rgba(90,70,40, 0.06);
 }
 
 /* État urgent : streak en cours à préserver (orange chaleureux) */
@@ -1866,10 +1866,10 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 /* État done : confirmation discrète (vert profond) */
 .journal-nudge-done {
-  background: linear-gradient(135deg, var(--green-deep), var(--green-mid, #3d6b58));
+  background: linear-gradient(135deg, var(--green-deep), var(--green-mid, #55783f));
   color: #fff;
   border: 1px solid var(--green-deep);
-  box-shadow: 0 2px 8px rgba(45, 74, 62, 0.18);
+  box-shadow: 0 2px 8px rgba(90,70,40, 0.18);
   cursor: default;
 }
 .journal-nudge-done:hover { transform: none; }
@@ -1894,7 +1894,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   padding: 14px 16px 12px;
   margin: 16px 0;
   box-shadow: 0 2px 10px var(--shadow);
-  border: 1px solid rgba(45, 74, 62, 0.04);
+  border: 1px solid rgba(90,70,40, 0.04);
 }
 .today-meals-header {
   display: flex;
@@ -1904,12 +1904,12 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 .today-meals-title {
   font-family: var(--font-display, 'Playfair Display', Georgia, serif);
-  font-size: 1.05rem;
+  font-size: var(--t-texte);
   color: var(--green-deep);
   font-weight: 600;
 }
 .today-meals-link {
-  font-size: 0.78rem;
+  font-size: var(--t-note);
   color: var(--green-mid);
   cursor: pointer;
   font-weight: 500;
@@ -1927,7 +1927,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   gap: 12px;
   padding: 10px 12px;
   background: linear-gradient(135deg, var(--green-pale), var(--cream-dark));
-  border-radius: 14px;
+  border-radius: var(--r-champ);
   cursor: pointer;
   transition: transform 0.15s, box-shadow 0.15s;
 }
@@ -1938,11 +1938,11 @@ textarea.field { resize: vertical; min-height: 80px; }
 .today-meal-item:active { transform: scale(0.98); }
 
 .today-meal-emoji {
-  font-size: 1.8rem;
+  font-size: var(--t-accueil);
   width: 44px;
   height: 44px;
   background: var(--white);
-  border-radius: 12px;
+  border-radius: var(--r-champ);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1950,7 +1950,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 .today-meal-info { flex: 1; min-width: 0; }
 .today-meal-slot {
-  font-size: 0.7rem;
+  font-size: var(--t-note);
   color: var(--text-mid);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -1958,7 +1958,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   margin-bottom: 2px;
 }
 .today-meal-name {
-  font-size: 0.92rem;
+  font-size: var(--t-petit);
   color: var(--green-deep);
   font-weight: 600;
   line-height: 1.25;
@@ -1967,13 +1967,13 @@ textarea.field { resize: vertical; min-height: 80px; }
   white-space: nowrap;
 }
 .today-meal-meta {
-  font-size: 0.72rem;
+  font-size: var(--t-note);
   color: var(--text-light);
   margin-top: 2px;
 }
 .today-meal-arrow {
   color: var(--text-light);
-  font-size: 1.3rem;
+  font-size: var(--t-rubrique);
   flex-shrink: 0;
 }
 
@@ -1993,18 +1993,18 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .conseil-sjsr:active { background: var(--cream); }
 
-.conseil-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+.conseil-icon { font-size: var(--t-rubrique); flex-shrink: 0; margin-top: 2px; }
 
 .conseil-text {
   flex: 1;
-  font-size: 0.84rem;
+  font-size: var(--t-note);
   color: var(--text-dark);
   line-height: 1.55;
   transition: opacity 0.2s;
 }
 
 .conseil-next {
-  font-size: 0.75rem;
+  font-size: var(--t-note);
   color: var(--text-light);
   align-self: flex-end;
   white-space: nowrap;
@@ -2029,7 +2029,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   border: 1.5px solid var(--cream-dark);
   background: var(--white);
   color: var(--text-mid);
-  font-size: 1rem;
+  font-size: var(--t-texte);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -2061,7 +2061,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 
 .sleep-time-label {
-  font-size: 0.78rem;
+  font-size: var(--t-note);
   font-weight: 600;
   color: var(--text-mid);
 }
@@ -2072,7 +2072,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   border: 1.5px solid var(--cream-dark);
   border-radius: var(--radius-md);
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: var(--t-texte);
   color: var(--text-dark);
   background: var(--cream);
   cursor: pointer;
@@ -2087,7 +2087,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .sleep-time-arrow {
   color: var(--text-light);
-  font-size: 1.1rem;
+  font-size: var(--t-fort);
   padding-top: 18px;
   flex-shrink: 0;
 }
@@ -2097,9 +2097,9 @@ textarea.field { resize: vertical; min-height: 80px; }
   background: var(--green-pale);
   color: var(--green-deep);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: var(--t-petit);
   padding: 4px 12px;
-  border-radius: 99px;
+  border-radius: var(--r-plein);
   margin: 4px 0 12px;
 }
 
@@ -2109,7 +2109,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 
 .sleep-cycles-label {
-  font-size: 0.78rem;
+  font-size: var(--t-note);
   color: var(--text-light);
   margin-bottom: 8px;
 }
@@ -2127,7 +2127,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   border: 2px solid var(--cream-dark);
   background: var(--white);
   color: var(--text-mid);
-  font-size: 0.88rem;
+  font-size: var(--t-petit);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s;
@@ -2143,7 +2143,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 
 .sleep-cycles-info {
-  font-size: 0.78rem;
+  font-size: var(--t-note);
   color: var(--green-mid);
   margin-top: 6px;
   font-style: italic;
@@ -2164,7 +2164,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   border: 2px solid var(--cream-dark);
   background: var(--white);
   color: var(--text-dark);
-  font-size: 1.1rem;
+  font-size: var(--t-fort);
   font-weight: 700;
   cursor: pointer;
   display: flex;
@@ -2177,14 +2177,14 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .counter-val {
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: var(--t-rubrique);
   color: var(--text-dark);
   min-width: 24px;
   text-align: center;
 }
 
 .counter-info {
-  font-size: 0.78rem;
+  font-size: var(--t-note);
   color: var(--text-mid);
 }
 
@@ -2194,7 +2194,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 
 .sleep-detail-label {
-  font-size: 0.78rem;
+  font-size: var(--t-note);
   font-weight: 600;
   color: var(--text-mid);
   margin-bottom: 8px;
@@ -2208,11 +2208,11 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .sleep-chip {
   padding: 6px 12px;
-  border-radius: 99px;
+  border-radius: var(--r-plein);
   border: 1.5px solid var(--cream-dark);
   background: var(--white);
   color: var(--text-mid);
-  font-size: 0.8rem;
+  font-size: var(--t-note);
   cursor: pointer;
   transition: all 0.15s;
   user-select: none;
@@ -2232,7 +2232,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 
 .placard-cat-title {
-  font-size: 0.82rem;
+  font-size: var(--t-note);
   font-weight: 700;
   color: var(--text-mid);
   text-transform: uppercase;
@@ -2250,11 +2250,11 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .placard-item {
   padding: 5px 11px;
-  border-radius: 99px;
+  border-radius: var(--r-plein);
   border: 1.5px solid var(--cream-dark);
   background: var(--white);
   color: var(--text-mid);
-  font-size: 0.78rem;
+  font-size: var(--t-note);
   cursor: pointer;
   transition: all 0.15s;
   user-select: none;
@@ -2278,8 +2278,8 @@ textarea.field { resize: vertical; min-height: 80px; }
   width: 100%;
   padding: 11px 38px 11px 14px;
   border: 1.5px solid var(--cream-dark);
-  border-radius: 14px;
-  font-size: 0.92rem;
+  border-radius: var(--r-champ);
+  font-size: var(--t-petit);
   background: var(--white);
   color: var(--text-mid);
   font-family: inherit;
@@ -2287,7 +2287,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   transition: border-color 0.15s;
 }
 .placard-search-input:focus {
-  border-color: var(--green-mid, #3d6b58);
+  border-color: var(--green-mid, #55783f);
 }
 .placard-clear-btn {
   position: absolute;
@@ -2300,7 +2300,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   height: 24px;
   border-radius: 50%;
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: var(--t-note);
   color: var(--text-mid);
   display: flex;
   align-items: center;
@@ -2316,18 +2316,18 @@ textarea.field { resize: vertical; min-height: 80px; }
   gap: 8px;
   width: 100%;
   padding: 10px 14px;
-  background: linear-gradient(135deg, #f7f3ee, #ede8e0);
-  border: 1.5px dashed var(--green-mid, #3d6b58);
+  background: linear-gradient(135deg, #fbf5e6, #f1e6cc);
+  border: 1.5px dashed var(--green-mid, #55783f);
   color: var(--green-deep);
-  border-radius: 14px;
-  font-size: 0.86rem;
+  border-radius: var(--r-champ);
+  font-size: var(--t-note);
   font-weight: 600;
   cursor: pointer;
   font-family: inherit;
   margin-bottom: 14px;
   transition: background 0.15s, transform 0.15s;
 }
-.placard-add-btn:hover  { background: linear-gradient(135deg, #ede8e0, #ddd6cc); }
+.placard-add-btn:hover  { background: linear-gradient(135deg, #f1e6cc, #ddd6cc); }
 .placard-add-btn:active { transform: scale(0.98); }
 .placard-add-icon {
   display: inline-flex;
@@ -2338,7 +2338,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   border-radius: 50%;
   background: var(--green-deep);
   color: var(--white);
-  font-size: 1rem;
+  font-size: var(--t-texte);
   font-weight: 700;
   line-height: 1;
 }
@@ -2359,8 +2359,8 @@ textarea.field { resize: vertical; min-height: 80px; }
   border-radius: 50%;
   border: none;
   background: rgba(192, 97, 74, 0.12);
-  color: #c0614a;
-  font-size: 0.85rem;
+  color: #b4513a;
+  font-size: var(--t-note);
   cursor: pointer;
   padding: 0;
   display: flex;
@@ -2369,7 +2369,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   line-height: 1;
 }
 .placard-item-custom .placard-item-del:hover {
-  background: #c0614a;
+  background: #b4513a;
   color: var(--white);
 }
 
@@ -2385,12 +2385,12 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .budget-chip {
   padding: 7px 14px;
-  border-radius: 99px;
+  border-radius: var(--r-plein);
   border: 1.5px solid var(--cream-dark);
   background: var(--white);
   color: var(--text-mid);
   font-family: var(--font-body);
-  font-size: 0.82rem;
+  font-size: var(--t-note);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s;
@@ -2409,7 +2409,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 
 .budget-euro {
-  font-size: 0.82rem;
+  font-size: var(--t-note);
   color: var(--text-light);
   white-space: nowrap;
 }
@@ -2418,15 +2418,15 @@ textarea.field { resize: vertical; min-height: 80px; }
   background: var(--green-pale);
   color: var(--green-deep);
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: var(--t-note);
   padding: 4px 10px;
-  border-radius: 99px;
+  border-radius: var(--r-plein);
 }
 
 .shopping-category { margin-bottom: 16px; }
 
 .shopping-cat-title {
-  font-size: 0.75rem;
+  font-size: var(--t-note);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.07em;
@@ -2459,7 +2459,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
+  font-size: var(--t-note);
   color: var(--green-deep);
   flex-shrink: 0;
   background: var(--white);
@@ -2473,12 +2473,12 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .shopping-text {
   flex: 1;
-  font-size: 0.86rem;
+  font-size: var(--t-note);
   color: var(--text-dark);
 }
 
 .shopping-price {
-  font-size: 0.78rem;
+  font-size: var(--t-note);
   color: var(--text-light);
   white-space: nowrap;
 }
@@ -2490,7 +2490,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   width: 100%;
   height: 4px;
   background: var(--cream-dark);
-  border-radius: 99px;
+  border-radius: var(--r-plein);
   margin-bottom: 28px;
   overflow: hidden;
 }
@@ -2498,7 +2498,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 .onboard-progress-fill {
   height: 100%;
   background: var(--green-mid);
-  border-radius: 99px;
+  border-radius: var(--r-plein);
   transition: width 0.4s ease;
 }
 
@@ -2520,7 +2520,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   background: var(--white);
   color: var(--text-dark);
   font-family: var(--font-body);
-  font-size: 0.88rem;
+  font-size: var(--t-petit);
   cursor: pointer;
   text-align: left;
   transition: all 0.15s;
@@ -2580,7 +2580,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   align-items: center;
   justify-content: center;
   color: white;
-  font-size: 0.8rem;
+  font-size: var(--t-note);
   font-weight: 700;
   height: 100%;
 }
@@ -2594,7 +2594,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .onboard-greeting {
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: var(--t-rubrique);
   color: var(--green-deep);
   margin-bottom: 14px;
 }
@@ -2614,10 +2614,10 @@ textarea.field { resize: vertical; min-height: 80px; }
   padding: 10px 12px;
 }
 
-.onboard-rec-icon { font-size: 1.1rem; flex-shrink: 0; }
+.onboard-rec-icon { font-size: var(--t-fort); flex-shrink: 0; }
 
 .onboard-rec-text {
-  font-size: 0.83rem;
+  font-size: var(--t-note);
   color: var(--text-dark);
   line-height: 1.4;
 }
@@ -2635,10 +2635,10 @@ textarea.field { resize: vertical; min-height: 80px; }
   margin-bottom: 16px;
 }
 
-.batch-intro-icon { font-size: 1.4rem; flex-shrink: 0; }
+.batch-intro-icon { font-size: var(--t-rubrique); flex-shrink: 0; }
 
 .batch-intro-text {
-  font-size: 0.84rem;
+  font-size: var(--t-note);
   color: var(--green-deep);
   line-height: 1.5;
 }
@@ -2651,7 +2651,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   width: 100%;
   height: 6px;
   background: var(--cream-dark);
-  border-radius: 99px;
+  border-radius: var(--r-plein);
   overflow: hidden;
   margin-bottom: 6px;
 }
@@ -2659,12 +2659,12 @@ textarea.field { resize: vertical; min-height: 80px; }
 .batch-progress-fill {
   height: 100%;
   background: var(--green-mid);
-  border-radius: 99px;
+  border-radius: var(--r-plein);
   transition: width 0.4s ease;
 }
 
 .batch-progress-label {
-  font-size: 0.75rem;
+  font-size: var(--t-note);
   color: var(--text-light);
   text-align: right;
 }
@@ -2694,7 +2694,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   border-radius: 50%;
   background: var(--green-pale);
   color: var(--green-deep);
-  font-size: 0.78rem;
+  font-size: var(--t-note);
   font-weight: 700;
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
@@ -2702,12 +2702,12 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .batch-step.done .batch-step-num { background: var(--green-light); color: var(--white); }
 
-.batch-step-title { font-size: 0.92rem; font-weight: 600; color: var(--text-dark); flex: 1; }
+.batch-step-title { font-size: var(--t-petit); font-weight: 600; color: var(--text-dark); flex: 1; }
 
-.batch-step-time { font-size: 0.75rem; color: var(--text-light); white-space: nowrap; }
+.batch-step-time { font-size: var(--t-note); color: var(--text-light); white-space: nowrap; }
 
 .batch-step-body {
-  font-size: 0.84rem;
+  font-size: var(--t-note);
   color: var(--text-mid);
   line-height: 1.55;
   margin-bottom: 10px;
@@ -2717,7 +2717,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 .batch-step-body li { margin-bottom: 4px; }
 
 .batch-timer {
-  font-size: 0.75rem;
+  font-size: var(--t-note);
   color: var(--green-mid);
   font-style: italic;
   margin-bottom: 10px;
@@ -2733,7 +2733,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   border: none;
   border-radius: var(--radius-md);
   font-family: var(--font-body);
-  font-size: 0.88rem;
+  font-size: var(--t-petit);
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s;
@@ -2748,7 +2748,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   border: none;
   border-radius: var(--radius-md);
   font-family: var(--font-body);
-  font-size: 0.84rem;
+  font-size: var(--t-note);
   cursor: pointer;
 }
 
@@ -2772,10 +2772,10 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 
 .recipe-tag-pill {
-  font-size: 0.72rem;
+  font-size: var(--t-note);
   font-weight: 600;
   padding: 3px 10px;
-  border-radius: 99px;
+  border-radius: var(--r-plein);
 }
 
 .recipe-benefits {
@@ -2786,13 +2786,13 @@ textarea.field { resize: vertical; min-height: 80px; }
   border-radius: var(--radius-md);
   padding: 12px 14px;
   margin: 14px 0;
-  font-size: 0.84rem;
+  font-size: var(--t-note);
   color: var(--green-deep);
   line-height: 1.5;
   border-left: 3px solid var(--green-light);
 }
 
-.recipe-benefits-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+.recipe-benefits-icon { font-size: var(--t-fort); flex-shrink: 0; margin-top: 1px; }
 
 .nutri-badges-grid {
   display: flex;
@@ -2805,19 +2805,19 @@ textarea.field { resize: vertical; min-height: 80px; }
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.75rem;
+  font-size: var(--t-note);
   font-weight: 600;
   padding: 5px 10px;
-  border-radius: 99px;
+  border-radius: var(--r-plein);
 }
 
-.nutri-stars { font-size: 0.65rem; letter-spacing: 0.5px; opacity: 0.8; }
+.nutri-stars { font-size: var(--t-note); letter-spacing: 0.5px; opacity: 0.8; }
 
 .recipe-section-title {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.8rem;
+  font-size: var(--t-note);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.07em;
@@ -2828,7 +2828,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 
 .recipe-section-sub {
-  font-size: 0.75rem;
+  font-size: var(--t-note);
   font-weight: 500;
   text-transform: none;
   letter-spacing: 0;
@@ -2847,7 +2847,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   display: flex;
   align-items: baseline;
   gap: 8px;
-  font-size: 0.86rem;
+  font-size: var(--t-note);
   color: var(--text-dark);
   padding: 7px 0;
   border-bottom: 1px solid var(--cream-dark);
@@ -2855,7 +2855,7 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .recipe-ingredient-list li:last-child { border-bottom: none; }
 
-.ingredient-dot { color: var(--green-light); font-size: 1.1rem; flex-shrink: 0; }
+.ingredient-dot { color: var(--green-light); font-size: var(--t-fort); flex-shrink: 0; }
 
 .ingredient-locked { filter: blur(3px); user-select: none; pointer-events: none; }
 
@@ -2873,14 +2873,14 @@ textarea.field { resize: vertical; min-height: 80px; }
   border-radius: 50%;
   background: var(--green-deep);
   color: var(--white);
-  font-size: 0.78rem;
+  font-size: var(--t-note);
   font-weight: 700;
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
   margin-top: 1px;
 }
 
-.step-text { font-size: 0.86rem; color: var(--text-dark); line-height: 1.55; flex: 1; }
+.step-text { font-size: var(--t-note); color: var(--text-dark); line-height: 1.55; flex: 1; }
 
 .recipe-conseil {
   display: flex;
@@ -2891,12 +2891,12 @@ textarea.field { resize: vertical; min-height: 80px; }
   border-radius: var(--radius-md);
   padding: 12px 14px;
   margin: 14px 0;
-  font-size: 0.84rem;
+  font-size: var(--t-note);
   color: var(--text-dark);
   line-height: 1.5;
 }
 
-.recipe-conseil-icon { font-size: 1.1rem; flex-shrink: 0; }
+.recipe-conseil-icon { font-size: var(--t-fort); flex-shrink: 0; }
 
 .recipe-actions {
   display: flex;
@@ -2918,19 +2918,19 @@ textarea.field { resize: vertical; min-height: 80px; }
   backdrop-filter: blur(2px);
 }
 
-.recette-lock-icon { font-size: 1.2rem; }
-.recette-lock-label { font-size: 0.65rem; font-weight: 700; color: var(--gold); margin-top: 2px; }
+.recette-lock-icon { font-size: var(--t-fort); }
+.recette-lock-label { font-size: var(--t-note); font-weight: 700; color: var(--gold); margin-top: 2px; }
 
 .recette-tag.premium {
   background: var(--gold); color: var(--white);
-  padding: 2px 6px; border-radius: 99px;
-  font-size: 0.65rem; font-weight: 700;
+  padding: 2px 6px; border-radius: var(--r-plein);
+  font-size: var(--t-note); font-weight: 700;
 }
 
 /* Aperçu premium */
 .preview-locked-steps { position: relative; margin-bottom: 16px; }
 .preview-step-blur { padding: 12px 0; opacity: 0.35; }
-.step-blur-line { height: 10px; background: var(--cream-dark); border-radius: 99px; margin-bottom: 10px; }
+.step-blur-line { height: 10px; background: var(--cream-dark); border-radius: var(--r-plein); margin-bottom: 10px; }
 
 .preview-lock-banner {
   position: absolute; inset: 0;
@@ -2940,11 +2940,11 @@ textarea.field { resize: vertical; min-height: 80px; }
   padding: 14px 16px;
 }
 
-.preview-lock-icon { font-size: 1.4rem; }
-.preview-lock-text { font-size: 0.84rem; color: var(--text-dark); line-height: 1.4; }
+.preview-lock-icon { font-size: var(--t-rubrique); }
+.preview-lock-text { font-size: var(--t-note); color: var(--text-dark); line-height: 1.4; }
 
 .preview-cta-block { background: var(--cream); border-radius: var(--radius-md); padding: 14px; margin-top: 8px; }
-.preview-cta-perks { display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; color: var(--green-mid); margin-bottom: 12px; }
+.preview-cta-perks { display: flex; flex-direction: column; gap: 5px; font-size: var(--t-note); color: var(--green-mid); margin-bottom: 12px; }
 
 /* ============================
    STATISTIQUES
@@ -2966,12 +2966,12 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .stats-summary-val {
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: var(--t-page);
   color: var(--green-deep);
   font-weight: 600;
 }
 
-.stats-summary-label { font-size: 0.68rem; color: var(--text-light); margin-top: 2px; line-height: 1.3; }
+.stats-summary-label { font-size: var(--t-note); color: var(--text-light); margin-top: 2px; line-height: 1.3; }
 
 .stats-section {
   background: var(--white);
@@ -2981,7 +2981,7 @@ textarea.field { resize: vertical; min-height: 80px; }
   box-shadow: 0 1px 4px var(--shadow);
 }
 
-.stats-section-title { font-size: 0.8rem; font-weight: 700; color: var(--text-mid); margin-bottom: 12px; }
+.stats-section-title { font-size: var(--t-note); font-weight: 700; color: var(--text-mid); margin-bottom: 12px; }
 
 .stats-chart-wrap { overflow-x: auto; }
 
@@ -3007,10 +3007,10 @@ textarea.field { resize: vertical; min-height: 80px; }
 .stats-bar.douleur { background: var(--red-soft); opacity: 0.8; }
 .stats-bar.sjsr    { background: var(--earth-light); }
 
-.stats-day-label { font-size: 0.62rem; color: var(--text-light); text-align: center; }
+.stats-day-label { font-size: var(--t-note); color: var(--text-light); text-align: center; }
 
 .stats-legend { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
-.stats-legend-item { display: flex; align-items: center; gap: 5px; font-size: 0.75rem; color: var(--text-mid); }
+.stats-legend-item { display: flex; align-items: center; gap: 5px; font-size: var(--t-note); color: var(--text-mid); }
 .stats-legend-dot { width: 10px; height: 10px; border-radius: 50%; }
 
 .stats-premium-wall {
@@ -3033,13 +3033,13 @@ textarea.field { resize: vertical; min-height: 80px; }
   box-shadow: 0 1px 3px var(--shadow);
 }
 
-.hist-date { font-size: 0.82rem; font-weight: 600; color: var(--green-deep); margin-bottom: 6px; text-transform: capitalize; }
+.hist-date { font-size: var(--t-note); font-weight: 600; color: var(--green-deep); margin-bottom: 6px; text-transform: capitalize; }
 
 .hist-stats { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .hist-stat {
-  font-size: 0.75rem; color: var(--text-mid);
-  background: var(--cream); padding: 3px 8px; border-radius: 99px;
+  font-size: var(--t-note); color: var(--text-mid);
+  background: var(--cream); padding: 3px 8px; border-radius: var(--r-plein);
 }
 
 /* ============================
@@ -3067,28 +3067,28 @@ textarea.field { resize: vertical; min-height: 80px; }
 }
 
 .plan-jour-date { display: flex; flex-direction: column; gap: 2px; }
-.plan-jour-date strong { font-size: 0.88rem; color: var(--text-dark); }
-.plan-jour-theme { font-size: 0.72rem; color: var(--text-light); }
+.plan-jour-date strong { font-size: var(--t-petit); color: var(--text-dark); }
+.plan-jour-theme { font-size: var(--t-note); color: var(--text-light); }
 
 .plan-repas { padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
 
 .plan-meal {
   display: flex; align-items: center; gap: 8px;
   padding: 6px 8px; border-radius: var(--radius-sm);
-  cursor: pointer; font-size: 0.82rem; color: var(--text-dark);
+  cursor: pointer; font-size: var(--t-note); color: var(--text-dark);
   transition: background 0.15s;
 }
 
 .plan-meal:hover, .plan-meal:active { background: var(--cream); }
-.plan-meal-label { font-size: 0.9rem; flex-shrink: 0; width: 22px; }
+.plan-meal-label { font-size: var(--t-petit); flex-shrink: 0; width: 22px; }
 
 .plan-lock {
-  font-size: 0.72rem; background: var(--gold); color: var(--white);
-  padding: 3px 8px; border-radius: 99px; font-weight: 600;
+  font-size: var(--t-note); background: var(--gold); color: var(--white);
+  padding: 3px 8px; border-radius: var(--r-plein); font-weight: 600;
 }
 
 .plan-locked-msg {
-  padding: 12px 14px; font-size: 0.82rem; color: var(--earth);
+  padding: 12px 14px; font-size: var(--t-note); color: var(--earth);
   text-align: center; cursor: pointer; font-style: italic;
 }
 
@@ -3100,8 +3100,8 @@ textarea.field { resize: vertical; min-height: 80px; }
 .badge-nouveaute {
   position: absolute; top: 6px; left: 6px;
   background: linear-gradient(135deg, #2d7d4f, #4aad6e);
-  color: #fff; font-size: 0.65rem; font-weight: 700;
-  padding: 2px 8px; border-radius: 99px; z-index: 2;
+  color: #fff; font-size: var(--t-note); font-weight: 700;
+  padding: 2px 8px; border-radius: var(--r-plein); z-index: 2;
   box-shadow: 0 1px 4px rgba(45,125,79,0.25);
 }
 
@@ -3114,8 +3114,8 @@ textarea.field { resize: vertical; min-height: 80px; }
 
 .jd-wrap { padding: 4px 0 16px; }
 .jd-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
-.jd-date { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; color: var(--text-light); }
-.jd-theme-pill { background: var(--green-pale); color: var(--green-deep); font-size: 0.78rem; font-weight: 600; padding: 4px 12px; border-radius: 99px; }
+.jd-date { font-size: var(--t-note); font-weight: 600; letter-spacing: 0.08em; color: var(--text-light); }
+.jd-theme-pill { background: var(--green-pale); color: var(--green-deep); font-size: var(--t-note); font-weight: 600; padding: 4px 12px; border-radius: var(--r-plein); }
 
 .jd-card {
   background: var(--white); border-radius: var(--radius-md);
@@ -3128,21 +3128,21 @@ textarea.field { resize: vertical; min-height: 80px; }
 .jd-card-snack  { background: var(--cream); box-shadow: none; border: 1px solid var(--cream-dark); }
 .jd-card-soiree { background: var(--cream); box-shadow: none; border: 1px solid var(--cream-dark); cursor: default; }
 .jd-card-header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
-.jd-card-icon   { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
-.jd-card-label  { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; color: var(--text-light); text-transform: uppercase; margin-bottom: 1px; }
+.jd-card-icon   { font-size: var(--t-rubrique); flex-shrink: 0; margin-top: 2px; }
+.jd-card-label  { font-size: var(--t-note); font-weight: 700; letter-spacing: 0.07em; color: var(--text-light); text-transform: uppercase; margin-bottom: 1px; }
 .jd-contexte    { font-weight: 500; color: var(--green-mid); text-transform: none; letter-spacing: 0; }
-.jd-card-heures { font-size: 0.75rem; color: var(--text-light); }
-.jd-card-nom    { font-family: var(--font-display); font-size: 1.05rem; color: var(--text-dark); line-height: 1.3; margin-bottom: 10px; }
+.jd-card-heures { font-size: var(--t-note); color: var(--text-light); }
+.jd-card-nom    { font-family: var(--font-display); font-size: var(--t-texte); color: var(--text-dark); line-height: 1.3; margin-bottom: 10px; }
 .jd-badges-row  { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-.jd-badge       { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 99px; }
-.jd-conseil     { font-size: 0.78rem; color: var(--green-mid); font-style: italic; line-height: 1.4; padding-top: 4px; border-top: 1px solid var(--cream-dark); }
+.jd-badge       { font-size: var(--t-note); font-weight: 700; letter-spacing: 0.04em; padding: 3px 8px; border-radius: var(--r-plein); }
+.jd-conseil     { font-size: var(--t-note); color: var(--green-mid); font-style: italic; line-height: 1.4; padding-top: 4px; border-top: 1px solid var(--cream-dark); }
 
 /* ============================
    CODE ACTIVATION PREMIUM
    ============================*/
-.code-error  { color: var(--red-soft); font-size: 0.82rem; margin-top: 6px; }
-.code-success { color: var(--green-mid); font-size: 0.82rem; margin-top: 6px; font-weight: 600; }
-.code-separator { text-align: center; color: var(--text-light); font-size: 0.78rem; margin: 12px 0; }
+.code-error  { color: var(--red-soft); font-size: var(--t-note); margin-top: 6px; }
+.code-success { color: var(--green-mid); font-size: var(--t-note); margin-top: 6px; font-weight: 600; }
+.code-separator { text-align: center; color: var(--text-light); font-size: var(--t-note); margin: 12px 0; }
 
 /* ============================
    STRIPE BADGE
@@ -3150,8 +3150,8 @@ textarea.field { resize: vertical; min-height: 80px; }
 .stripe-badge {
   display: inline-flex; align-items: center; gap: 5px;
   background: #635bff; color: #fff;
-  font-size: 0.72rem; font-weight: 700;
-  padding: 3px 10px; border-radius: 99px;
+  font-size: var(--t-note); font-weight: 700;
+  padding: 3px 10px; border-radius: var(--r-plein);
 }
 
 
@@ -3162,20 +3162,20 @@ textarea.field { resize: vertical; min-height: 80px; }
 /* === Variables couleurs centralisées (re-déclarées pour le mode sombre) === */
 :root {
   /* Tons clairs (mode défaut, déjà existants) */
-  --green-deep: #2d4a3e;
-  --green-mid: #3d6b58;
-  --green-pale: #c8e6d4;
-  --cream: #f7f3ee;
-  --cream-dark: #ede8e0;
+  --green-deep: #4a6b3a;
+  --green-mid: #55783f;
+  --green-pale: #dcecc8;
+  --cream: #fbf5e6;
+  --cream-dark: #f1e6cc;
   --white: #ffffff;
-  --text-dark: #1e2d26;
-  --text-mid: #4a5e54;
-  --text-light: #6c8278; /* Foncé pour respecter contraste WCAG AA (était #8a9e96) */
-  --text-soft: #8a7e74; /* Foncé pour passer WCAG AA sur fond cream */
-  --gold: #d4a843;
-  --rust: #c0614a;
-  --shadow: rgba(45, 74, 62, 0.08);
-  --shadow-strong: rgba(45, 74, 62, 0.18);
+  --text-dark: #3b3024;
+  --text-mid: #5e5040;
+  --text-light: #6b5d4b; /* Foncé pour respecter contraste WCAG AA (était #6b5d4b) */
+  --text-soft: #6b5d4b; /* Foncé pour passer WCAG AA sur fond cream */
+  --gold: #e8b44f;
+  --rust: #b4513a;
+  --shadow: rgba(90,70,40, 0.08);
+  --shadow-strong: rgba(90,70,40, 0.18);
 }
 
 /* ================================================================
@@ -3247,7 +3247,7 @@ input:focus:not(:focus-visible),
 
 /* ================================================================
    ACTION 18 — Contrastes corrigés (WCAG AA)
-   --text-light foncé de #8a9e96 → #6c8278 (ratio 4.6:1 conforme)
+   --text-light foncé de #6b5d4b → #6b5d4b (ratio 4.6:1 conforme)
    --text-soft foncé pour passer AA aussi
    (Ces ajustements sont dans :root ci-dessus, écrasent les anciennes valeurs)
    ================================================================ */
@@ -3262,11 +3262,11 @@ input:focus:not(:focus-visible),
 .recette-time,
 .shopping-meta,
 .card-sub {
-  font-size: 0.72rem !important;
+  font-size: var(--t-note) !important;
 }
 
 .comp-tier {
-  font-size: 0.7rem !important;
+  font-size: var(--t-note) !important;
 }
 
 /* ================================================================
@@ -3300,7 +3300,7 @@ button,
    ================================================================ */
 
 [data-theme="dark"] {
-  --green-deep: #4a8068;
+  --green-deep: #55783f;
   --green-mid: #5a9078;
   --green-pale: #2b3f52;
   --cream: #1a1f1c;          /* Fond principal sombre */
@@ -3499,7 +3499,7 @@ button,
 /* Habitudes — verres d'eau */
 [data-theme="dark"] button[aria-label^="Verre"] {
   background-color: #1b2340 !important;
-  color: #6c8278 !important;
+  color: #6b5d4b !important;
 }
 
 /* Liste de courses */
@@ -3538,7 +3538,7 @@ button,
   }
   
   [data-theme="auto"] {
-    --green-deep: #4a8068;
+    --green-deep: #55783f;
     --green-mid: #5a9078;
     --green-pale: #2b3f52;
     --cream: #1a1f1c;
@@ -3576,7 +3576,7 @@ button,
   gap: 8px;
   background: var(--cream);
   padding: 6px;
-  border-radius: 14px;
+  border-radius: var(--r-champ);
 }
 
 .theme-option {
@@ -3584,7 +3584,7 @@ button,
   background: transparent;
   border: none;
   padding: 12px 8px;
-  border-radius: 10px;
+  border-radius: var(--r-petit);
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -3597,7 +3597,7 @@ button,
 }
 
 .theme-option:hover {
-  background: rgba(45, 74, 62, 0.05);
+  background: rgba(90,70,40, 0.05);
 }
 
 .theme-option.active {
@@ -3608,12 +3608,12 @@ button,
 }
 
 .theme-option-icon {
-  font-size: 1.4rem;
+  font-size: var(--t-rubrique);
   line-height: 1;
 }
 
 .theme-option-label {
-  font-size: 0.78rem;
+  font-size: var(--t-note);
   font-weight: 500;
 }
 
@@ -3679,11 +3679,11 @@ button,
    ============================================ */
 .repas-mode-btn {
   padding: 8px 12px;
-  border: 1.5px solid #ede8e0;
-  border-radius: 99px;
+  border: 1.5px solid #f1e6cc;
+  border-radius: var(--r-plein);
   background: var(--white);
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: var(--t-note);
   cursor: pointer;
   color: var(--text);
   transition: all 0.15s;
@@ -3714,10 +3714,10 @@ button,
   z-index: 2;
   background: linear-gradient(135deg, var(--green-light), var(--green-deep));
   color: #fff;
-  font-size: 0.68rem;
+  font-size: var(--t-note);
   font-weight: 600;
   padding: 3px 8px;
-  border-radius: 10px;
+  border-radius: var(--r-petit);
   letter-spacing: 0.02em;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
   pointer-events: none;
@@ -3725,6 +3725,6 @@ button,
 }
 
 [data-theme="dark"] .recette-sample-badge {
-  background: linear-gradient(135deg, #6aaa8a, #4a7a4a);
+  background: linear-gradient(135deg, #9cc27a, #4a7a4a);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
 }
