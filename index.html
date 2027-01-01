@@ -430,10 +430,10 @@
       </div>
 
       <!-- Résumé "Mes recettes" -->
-      <div id="my-recipes-summary-line" style="text-align:center;font-size:0.85rem;color:var(--text-mid);margin:8px 0 16px;cursor:pointer;" onclick="showPage('mes-recettes')"></div>
+      <div id="my-recipes-summary-line" class="profil-lien" role="button" tabindex="0" onclick="showPage('mes-recettes')"></div>
 
       <!-- Résumé badges -->
-      <div id="badges-summary-line" style="text-align:center;font-size:0.85rem;color:var(--text-mid);margin:8px 0 16px;cursor:pointer;" onclick="showPage('badges')"></div>
+      <div id="badges-summary-line" class="profil-lien" role="button" tabindex="0" onclick="showPage('badges')"></div>
 
       <div class="settings-group">
         <div class="settings-title">Informations</div>
@@ -506,13 +506,13 @@
           Flōra est une application de bien-être nutritionnel conçue pour les personnes vivant avec le <strong>Syndrome des Jambes Sans Repos (SJSR)</strong>, la douleur chronique, les inflammations et les profils neuroatypiques (TDAH).
         </p>
         <p style="font-size:0.88rem;color:var(--text-mid);line-height:1.7;">
-          La plupart des recettes sont <strong>sans gluten, sans lactose et anti-inflammatoires</strong>. Les recettes de la maison sont plus souples.
+          Les recettes sont des <strong>plats simples du quotidien</strong>. Certaines contiennent du gluten ou du lactose : la fiche indique « Sans gluten » ou « Sans lactose » quand c'est le cas.
         </p>
       </div>
       <div class="journal-block">
         <div class="jblock-title">🔒 Tes données</div>
         <p style="font-size:0.88rem;color:var(--text-mid);line-height:1.7;">
-          Ton journal, ton agenda et ton placard restent <strong>uniquement sur cet appareil</strong>. Quand tu scannes un produit, seul le numéro du code-barres est envoyé à Open Food Facts, la base libre qui donne son nom. Pense à les exporter de temps en temps : Journal → Historique → Exporter.
+          Ton journal, ton agenda et ton placard restent <strong>uniquement sur cet appareil</strong>. Quand tu scannes un produit, seul le numéro du code-barres est envoyé à Open Food Facts, la base libre qui donne son nom. Pense à les exporter de temps en temps : Journal → Historique → Sauvegarder.
         </p>
       </div>
       <div class="journal-block">
@@ -522,7 +522,7 @@
         </p>
       </div>
       <div style="text-align:center;padding:16px 0;color:var(--text-light);font-size:0.78rem;">
-        Flōra v3.1 · Application familiale, sans compte ni abonnement
+        Flōra v3.19 · Application familiale, sans compte ni abonnement
       </div>
     </section>
 
@@ -700,7 +700,7 @@
     <div id="recette-modal" class="modal hidden">
       <div class="modal-overlay" onclick="closeModal()"></div>
       <div class="modal-card">
-        <button class="modal-close" onclick="closeModal()">✕</button>
+        <button class="modal-close" onclick="closeModal()" aria-label="Fermer">✕</button>
         <div id="modal-content"></div>
       </div>
     </div>
@@ -778,7 +778,7 @@
       <div id="dtab-ajout">
         <div class="journal-block">
           <div class="jblock-title">📅 Date et heure</div>
-          <input type="datetime-local" class="field" id="dol-date" />
+          <input type="datetime-local" class="field" id="dol-date" aria-label="Date et heure" />
         </div>
 
         <div class="journal-block">
@@ -793,17 +793,17 @@
 
         <div class="journal-block">
           <div class="jblock-title">⚡ Stress du jour : <span id="dol-stress-val">5</span>/10</div>
-          <input type="range" min="1" max="10" value="5" class="dol-stress-slider" id="dol-stress" />
+          <input type="range" min="1" max="10" value="5" class="dol-stress-slider" id="dol-stress" aria-label="Stress du jour, de 1 à 10" />
         </div>
 
         <div class="journal-block">
           <div class="jblock-title">💊 Médicaments pris</div>
-          <input type="text" class="field" id="dol-meds" placeholder="Ex : paracétamol 1 g" />
+          <input type="text" class="field" id="dol-meds" aria-label="Médicaments pris" placeholder="Ex : paracétamol 1 g" />
         </div>
 
         <div class="journal-block">
           <div class="jblock-title">🏥 Action médicale</div>
-          <select class="field" id="dol-action">
+          <select class="field" id="dol-action" aria-label="Action médicale">
             <option value="">Aucune</option>
             <option value="generaliste">Généraliste</option>
             <option value="urgences">Urgences</option>
@@ -820,7 +820,7 @@
 
         <div class="journal-block">
           <div class="jblock-title">💭 Notes (déclencheurs, contexte)</div>
-          <textarea class="field" id="dol-notes" rows="3" placeholder="Ex : crise survenue après une journée stressante..."></textarea>
+          <textarea class="field" id="dol-notes" aria-label="Notes : déclencheurs, contexte" rows="3" placeholder="Ex : crise survenue après une journée stressante..."></textarea>
         </div>
 
         <button class="btn-primary full-width" onclick="saveDouleur()" style="margin-top:8px;">

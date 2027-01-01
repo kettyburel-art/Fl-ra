@@ -2345,9 +2345,9 @@ function updateMyRecipesSummary() {
   var line = document.getElementById('my-recipes-summary-line');
   if (!line) return;
   var n = floraMyRecettes.length;
-  if (n === 0)      line.textContent = 'Tes créations personnelles →';
-  else if (n === 1) line.textContent = '1 recette créée →';
-  else              line.textContent = n + ' recettes créées →';
+  if (n === 0)      line.textContent = 'Mes recettes : en créer une →';
+  else if (n === 1) line.textContent = 'Mes recettes : 1 créée →';
+  else              line.textContent = 'Mes recettes : ' + n + ' créées →';
 }
 
 function setBudget(amount) {
@@ -2774,6 +2774,39 @@ function skipBatchStep(idx) {
   completeBatchStep(idx);
 }
 
+// Repas déjà prévus : demander avant de les remplacer. Renvoie true s'il faut remplacer.
+function remplacerRepasPrevus(propositions) {
+  var deja = 0;
+  propositions.forEach(function(p) {
+    var jour = agenda[p.dk] || {};
+    Object.keys(p.repas).forEach(function(s) { if (p.repas[s] && jour[s]) deja++; });
+  });
+  if (!deja) return true;
+  return confirm(deja + (deja > 1 ? ' repas sont déjà prévus' : ' repas est déjà prévu') + ' sur ces jours.\n\nOK : remplacer par le nouveau menu.\nAnnuler : garder tes repas et remplir seulement les cases vides.');
+}
+function rangerRepas(propositions) {
+  var remplacer = remplacerRepasPrevus(propositions);
+  propositions.forEach(function(p) {
+    if (!agenda[p.dk]) agenda[p.dk] = {};
+    Object.keys(p.repas).forEach(function(s) {
+      if (p.repas[s] && (remplacer || !agenda[p.dk][s])) agenda[p.dk][s] = p.repas[s];
+    });
+  });
+}
+
+// Recherche sans tenir compte des accents ni de œ : « boeuf » trouve « bœuf »
+function sansAccents(t) {
+  return String(t || '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+// « 1 h 10 » → 70, « 20 min + 3 h » → 200
+function minutesRecette(t) {
+  var total = 0, h = /(\d+)\s*h(?:\s*(\d+)(?!\s*(?:min|h|\d)))?/gi, m = /(\d+)\s*min/gi, x;
+  t = String(t || '');
+  while ((x = h.exec(t))) total += parseInt(x[1], 10) * 60 + (parseInt(x[2], 10) || 0);
+  while ((x = m.exec(t))) total += parseInt(x[1], 10);
+  return total || 99;
+}
+
 function importBatchToAgenda() {
   // Génère un menu depuis les recettes batch et l'importe dans l'agenda
   const today = new Date();
@@ -2782,15 +2815,13 @@ function importBatchToAgenda() {
   const dins   = RECETTES.filter(r => r.cat === 'diner');
   const pick   = arr => arr[Math.floor(Math.random() * arr.length)];
 
+  const propositions = [];
   for (let i = 0; i < 5; i++) {
     const d = new Date(today);
     d.setDate(today.getDate() + i);
-    const dk = dateKey(d);
-    if (!agenda[dk]) agenda[dk] = {};
-    agenda[dk]['petitdej'] = pick(petits)?.id;
-    agenda[dk]['dejeuner'] = pick(dejs)?.id;
-    agenda[dk]['diner']    = pick(dins)?.id;
+    propositions.push({ dk: dateKey(d), repas: { petitdej: pick(petits)?.id, dejeuner: pick(dejs)?.id, diner: pick(dins)?.id } });
   }
+  rangerRepas(propositions);
 
   const enregistre = saveState();
   if (typeof checkBadges === 'function') checkBadges();
@@ -4558,7 +4589,7 @@ function checkBadges(silent) {
   if (summary) {
     var total = BADGES_CATALOG.length;
     var done = Object.keys(floraBadges).length;
-    summary.textContent = done + ' / ' + total + ' débloqués →';
+    summary.textContent = 'Mes badges : ' + done + ' sur ' + total + ' →';
   }
 
   return newlyUnlocked;
@@ -4694,7 +4725,7 @@ function recettesCle() {
 
 function renderRecettes() {
   const searchEl = document.getElementById('recette-search');
-  const search = (searchEl ? searchEl.value : '').toLowerCase();
+  const search = sansAccents(searchEl ? searchEl.value : '').trim();
   const grid   = document.getElementById('recettes-grid');
   if (!grid) return; // page Recettes pas encore montée — bug fix
 
@@ -4704,11 +4735,11 @@ function renderRecettes() {
     const famille = RECETTES_FAMILLES[currentCatFilter]; // sushis, plats mijotés, tartes : reconnus à leur nom
     if (famille ? !famille.test(r.nom) : currentCatFilter && r.cat !== currentCatFilter) return false;
     if (currentFavorisFilter && !isFavori(r.id)) return false;
-    if (search && !r.nom.toLowerCase().includes(search)) return false;
+    if (search && !(' ' + sansAccents(r.nom).replace(/[^a-z0-9]+/g, ' ')).includes(' ' + search.replace(/[^a-z0-9]+/g, ' '))) return false; // début de mot : « œuf » ne trouve pas « bœuf »
     // Filtre nutritionnel
     if (currentNutriFilter) {
       if (currentNutriFilter === 'rapide') {
-        const mins = parseInt((r.temps_actif || r.temps || '99').replace(/\D/g,'')) || 99;
+        const mins = minutesRecette(r.temps_actif || r.temps);
         if (mins >= 20) return false;
       } else {
         if (!r.nutri || !r.nutri[currentNutriFilter]) return false;
@@ -4750,7 +4781,7 @@ function renderRecettes() {
                 onclick="toggleFavori(${r.id}, event)"
                 aria-label="${isFavori(r.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'}">${isFavori(r.id) ? '❤️' : '🤍'}</button>
         <div class="recette-info">
-          <div class="recette-name">${r.nom}</div>
+          <div class="recette-name" role="button" tabindex="0">${r.nom}</div>
           <div class="recette-meta">
             <span class="recette-time">⏱ ${r.temps}</span>
           </div>
@@ -5347,7 +5378,7 @@ function renderAgendaMonth() {
       (isToday ? 'cal-today ' : '') +
       (isSelected ? 'cal-selected ' : '') +
       (hasMeals ? 'cal-has-meals ' : '') +
-      '" onclick="selectAgendaDay(\''+k+'\')">' +
+      '" role="button" tabindex="0" aria-label="' + d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) + (hasMeals ? ', repas prévus' : '') + '" onclick="selectAgendaDay(\''+k+'\')">' +
       '<span class="cal-day-num">' + day + '</span>' +
       (dotsHTML ? '<div class="cal-dots">' + dotsHTML + '</div>' : '') +
     '</div>';
@@ -6215,6 +6246,7 @@ function applyMenuToAgenda() {
   }
 
   const today = new Date();
+  const propositions = [];
   blocks.forEach((block, i) => {
     const d = new Date(today);
     d.setDate(today.getDate() + i);
@@ -6226,12 +6258,9 @@ function applyMenuToAgenda() {
     const dinId  = parseInt(block.dataset.din);
     const snId   = parseInt(block.dataset.snack);
 
-    if (!agenda[dk]) agenda[dk] = {};
-    if (pDejId) agenda[dk]['petitdej'] = pDejId;
-    if (dejId)  agenda[dk]['dejeuner'] = dejId;
-    if (dinId)  agenda[dk]['diner']    = dinId;
-    if (snId)   agenda[dk]['snack']    = snId;
+    propositions.push({ dk: dk, repas: { petitdej: pDejId, dejeuner: dejId, diner: dinId, snack: snId } });
   });
+  rangerRepas(propositions);
 
   const enregistre = saveState();
   if (typeof checkBadges === 'function') checkBadges();
@@ -6637,7 +6666,7 @@ function renderRepasBlock() {
 
   return '<div class="journal-block">' +
     '<div class="jblock-title">🍽️ Repas du jour</div>' +
-    '<div style="font-size:0.78rem;color:var(--text-light);margin-bottom:4px;">Pour aider Flōra à corréler ce que vous mangez avec vos symptômes.</div>' +
+    '<div style="font-size:0.78rem;color:var(--text-light);margin-bottom:4px;">Pour aider Flōra à relier ce que tu manges à tes symptômes.</div>' +
     slotsHTML +
   '</div>';
 }
@@ -7024,8 +7053,8 @@ function renderInsights() {
         '<div class="insights-empty-icon">📊</div>' +
         '<div class="insights-empty-title">Pas encore assez de données</div>' +
         '<div class="insights-empty-sub">' +
-          'Continuez à remplir votre journal pendant ' + (3 - entries.length) + ' jour' + (3 - entries.length > 1 ? 's' : '') + ' supplémentaire' + (3 - entries.length > 1 ? 's' : '') + ' ' +
-          'pour commencer à voir des corrélations entre vos habitudes et vos symptômes.' +
+          'Continue à remplir ton journal pendant ' + (3 - entries.length) + ' jour' + (3 - entries.length > 1 ? 's' : '') + ' supplémentaire' + (3 - entries.length > 1 ? 's' : '') + ' ' +
+          'pour commencer à voir des liens entre tes habitudes et tes symptômes.' +
         '</div>' +
         '<button class="btn-primary" style="margin-top:16px;" onclick="showPage(\'journal\')">Ouvrir mon journal →</button>' +
       '</div>';
@@ -7042,7 +7071,7 @@ function renderInsights() {
     '<div class="insights-intro-icon">🌿</div>' +
     '<div>' +
       '<div class="insights-intro-title">Vue sur ' + entries.length + ' jour' + (entries.length > 1 ? 's' : '') + '</div>' +
-      '<div class="insights-intro-sub">Analyse de vos habitudes et de vos ressentis</div>' +
+      '<div class="insights-intro-sub">Analyse de tes habitudes et de tes ressentis</div>' +
     '</div>' +
   '</div>';
   
@@ -8424,7 +8453,7 @@ function renderEtirementsPage() {
       '<div class="etirements-intro-icon">🧘‍♀️</div>' +
       '<div>' +
         '<div class="etirements-intro-title">6 étirements pour soulager le SJSR</div>' +
-        '<div class="etirements-intro-sub">Pratiquez quotidiennement, le soir avant le coucher ou pendant une crise.</div>' +
+        '<div class="etirements-intro-sub">Pratique chaque jour, le soir avant le coucher ou pendant une crise.</div>' +
       '</div>' +
     '</div>' +
     
@@ -10208,6 +10237,16 @@ document.addEventListener('visibilitychange', function() {
       return el && !el.classList.contains('hidden') && getComputedStyle(el).display !== 'none';
     });
   }
+  // Clavier : Échap ferme la fenêtre du dessus, Entrée ou Espace active les cases et les recettes
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      var f = ouvertes()[0];
+      if (f && f[0] !== 'scan-modal' && typeof window[f[1]] === 'function') window[f[1]]();
+    } else if ((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute && e.target.getAttribute('role') === 'button' && !/^(BUTTON|A|SUMMARY)$/.test(e.target.tagName) && e.target.closest('.cal-cell, .recette-name, .profil-lien')) {
+      e.preventDefault();
+      e.target.click();
+    }
+  });
   function pageActive() {
     var p = document.querySelector('.page.active');
     return p ? p.id.replace('page-', '') : 'accueil';
